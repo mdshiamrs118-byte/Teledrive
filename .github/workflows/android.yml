@@ -69,6 +69,19 @@ jobs:
           mkdir -p ~/.android
           cp .github/debug.keystore ~/.android/debug.keystore
 
+      # Always-increasing versionCode (minutes since 2026-01-01) so Android accepts each
+      # new APK as an update, even if the app version number was not changed.
+      - name: Set versionCode
+        run: |
+          export CODE=$(( ($(date +%s) - 1767225600) / 60 + 2000 ))
+          node -e '
+            const fs = require("fs");
+            const p = "src-tauri/tauri.conf.json";
+            const c = JSON.parse(fs.readFileSync(p, "utf8"));
+            c.bundle.android = { ...(c.bundle.android || {}), versionCode: Number(process.env.CODE) };
+            fs.writeFileSync(p, JSON.stringify(c, null, 2) + "\n");
+          '
+          echo "versionCode=$CODE"
       - run: npm ci
 
       - name: Build APK

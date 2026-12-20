@@ -1,5 +1,10 @@
 import { Outlet, Link, useNavigate, useLocation } from "react-router-dom";
 import { logger } from "@/lib/logger";
+import {
+  isDocumentsProviderSupported,
+  setDocumentsProviderEnabled,
+  startDocumentsProviderSync,
+} from "@/lib/runtime/documentsProvider";
 import React, { useEffect, useMemo, useState, useRef, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -207,6 +212,16 @@ const IndexQueuePill = React.memo(function IndexQueuePill() {
 });
 
 export default function DriveLayout() {
+  const documentsProviderEnabled = useUIStore((st) => st.documentsProviderEnabled);
+  useEffect(() => {
+    if (!isDocumentsProviderSupported()) return;
+    if (!documentsProviderEnabled) {
+      setDocumentsProviderEnabled(false);
+      return;
+    }
+    return startDocumentsProviderSync();
+  }, [documentsProviderEnabled]);
+
   const navigate = useNavigate();
   const location = useLocation();
   const { isCompact: isMobile, isTouchInput } = useViewportLayout();

@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.ActivityNotFoundException
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -14,6 +15,7 @@ import android.os.Environment
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
+import android.provider.DocumentsContract
 import android.provider.Settings
 import android.view.View
 import android.webkit.JavascriptInterface
@@ -47,6 +49,8 @@ class MainActivity : TauriActivity() {
     webView.addJavascriptInterface(AndroidStorageBridge(), "TeleDriveAndroidStorage")
     webView.addJavascriptInterface(AndroidTransferBridge(), "TeleDriveAndroidTransfers")
     webView.addJavascriptInterface(AndroidPlayerBridge(), "TeleDriveAndroidPlayer")
+    webView.addJavascriptInterface(AndroidDocumentsJsBridge(), "TeleDriveAndroidDocuments")
+    DocumentsBridge.webView = webView
   }
 
   override fun onResume() {
@@ -205,6 +209,61 @@ class MainActivity : TauriActivity() {
     }
   }
 
+  private inner class AndroidDocumentsJsBridge {
+    private fun providerComponent() =
+      ComponentName(this@MainActivity, TeleDriveDocumentsProvider::class.java)
+
+    private fun authority() = packageName + TeleDriveDocumentsProvider.AUTHORITY_SUFFIX
+
+    @JavascriptInterface
+    fun isSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+
+    @JavascriptInterface
+    fun isEnabled(): Boolean =
+      packageManager.getComponentEnabledSetting(providerComponent()) ==
+        PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+
+    @JavascriptInterface
+    fun setEnabled(enabled: Boolean): Boolean {
+      return try {
+        packageManager.setComponentEnabledSetting(
+          providerComponent(),
+          if (enabled) PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+          else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+          PackageManager.DONT_KILL_APP
+        )
+        contentResolver.notifyChange(DocumentsContract.buildRootsUri(authority()), null)
+        true
+      } catch (_: Exception) {
+        false
+      }
+    }
+
+    @JavascriptInterface
+    fun setIndexPath(path: String) {
+      getSharedPreferences(TeleDriveDocumentsProvider.PREFS_NAME, Context.MODE_PRIVATE)
+        .edit()
+        .putString(TeleDriveDocumentsProvider.PREF_INDEX_PATH, path)
+        .apply()
+    }
+
+    @JavascriptInterface
+    fun notifyChanged() {
+      try {
+        contentResolver.notifyChange(DocumentsContract.buildRootsUri(authority()), null)
+        contentResolver.notifyChange(
+          DocumentsContract.buildChildDocumentsUri(authority(), TeleDriveDocumentsProvider.ROOT_DOC),
+          null
+        )
+      } catch (_: Exception) {}
+    }
+
+    @JavascriptInterface
+    fun onOpenResult(requestId: String, url: String, size: Long, error: String) {
+      DocumentsBridge.onOpenResult(requestId, url, size, error)
+    }
+  }
+
   private inner class AndroidPlayerBridge {
     /** Opens a (loopback) video URL in whichever player app the user picks. */
     @JavascriptInterface
@@ -325,7 +384,7 @@ class MainActivity : TauriActivity() {
         return "granted"
       }
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        val prefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val prefs = getSharedPreferences(TeleDriveDocumentsProvider.PREFS_NAME, Context.MODE_PRIVATE)
         val alreadyRequested = prefs.getBoolean(PREF_KEY_NOTIF_REQUESTED, false)
         val canShowRationale = ActivityCompat.shouldShowRequestPermissionRationale(
           this@MainActivity,
@@ -399,7 +458,7 @@ class MainActivity : TauriActivity() {
   private fun requestNotificationPermission() {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
       if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-        getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        getSharedPreferences(TeleDriveDocumentsProvider.PREFS_NAME, Context.MODE_PRIVATE)
           .edit()
           .putBoolean(PREF_KEY_NOTIF_REQUESTED, true)
           .apply()
@@ -431,6 +490,7 @@ class MainActivity : TauriActivity() {
   }
 
   override fun onDestroy() {
+    DocumentsBridge.webView = null
     mainHandler.removeCallbacks(keepAliveRunnable)
     if (isFinishing) {
       TransferForegroundService.isTransferActive = false

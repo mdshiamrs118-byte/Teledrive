@@ -11,6 +11,8 @@ interface UIState {
   sortBy: string;
   filterType: string;
   syncIntervalMs: SyncIntervalMs;
+  /** Android: show TeleDrive as a storage root in the Files app. */
+  documentsProviderEnabled: boolean;
   setViewMode: (viewMode: "grid" | "list") => void;
   setTheme: (theme: "light" | "dark" | "system") => void;
   toggleSidebar: () => void;
@@ -18,6 +20,7 @@ interface UIState {
   setSortBy: (sortBy: string) => void;
   setFilterType: (filterType: string) => void;
   setSyncIntervalMs: (syncIntervalMs: SyncIntervalMs) => void;
+  setDocumentsProviderEnabled: (enabled: boolean) => void;
 }
 
 export const useUIStore = create<UIState>()(
@@ -29,6 +32,7 @@ export const useUIStore = create<UIState>()(
       sortBy: "name_asc",
       filterType: "All",
       syncIntervalMs: 30000,
+      documentsProviderEnabled: false,
       setViewMode: (viewMode) => set({ viewMode }),
       setTheme: (theme) => set({ theme }),
       toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen })),
@@ -36,6 +40,7 @@ export const useUIStore = create<UIState>()(
       setSortBy: (sortBy) => set({ sortBy }),
       setFilterType: (filterType) => set({ filterType }),
       setSyncIntervalMs: (syncIntervalMs) => set({ syncIntervalMs }),
+      setDocumentsProviderEnabled: (documentsProviderEnabled) => set({ documentsProviderEnabled }),
     }),
     {
       name: "teledrive-ui-storage",

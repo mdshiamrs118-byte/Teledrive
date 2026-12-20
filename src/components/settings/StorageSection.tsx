@@ -18,6 +18,7 @@ import { useAuthStore } from "@/stores/authStore";
 import { Button } from "@/components/ui/button";
 import { getErrorMessage } from "@/lib/utils";
 import { toast } from "sonner";
+import { isDocumentsProviderSupported } from "@/lib/runtime/documentsProvider";
 
 function formatBytes(bytes: number): string {
   if (!bytes || !isFinite(bytes) || bytes <= 0) return "0 Bytes";
@@ -36,6 +37,8 @@ function safeSize(raw: unknown): number {
 
 export default function StorageSection() {
   const { t } = useTranslation("settings");
+  const documentsProviderEnabled = useUIStore((st) => st.documentsProviderEnabled);
+  const setDocumentsProviderEnabledPref = useUIStore((st) => st.setDocumentsProviderEnabled);
   const files = useFileStore((state) => state.files);
   const setFiles = useFileStore((state) => state.setFiles);
   const indexQueueState = useFileStore((state) => state.indexQueueState);
@@ -507,6 +510,39 @@ export default function StorageSection() {
           </div>
         )}
       </div>
+
+      {/* Android: show TeleDrive in the system Files app */}
+      {isDocumentsProviderSupported() && (
+        <div className="p-4 rounded-2xl border border-slate-200/60 dark:border-white/[0.06] bg-white dark:bg-[#0B0C0F] flex items-start justify-between gap-4">
+          <div className="min-w-0 space-y-1">
+            <p className="text-sm font-medium">
+              {t("storage.filesApp.title", "Show in the Files app")}
+            </p>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              {t(
+                "storage.filesApp.description",
+                "Browse and open your TeleDrive files from Android's Files app and other apps, like a cloud storage provider. TeleDrive must stay running in the background, so a notification is shown while this is on.",
+              )}
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={documentsProviderEnabled}
+            aria-label={t("storage.filesApp.title", "Show in the Files app")}
+            onClick={() => setDocumentsProviderEnabledPref(!documentsProviderEnabled)}
+            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
+              documentsProviderEnabled ? "bg-[#0B57D0]" : "bg-slate-300 dark:bg-white/20"
+            }`}
+          >
+            <span
+              className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition duration-200 ease-in-out ${
+                documentsProviderEnabled ? "translate-x-5" : "translate-x-0"
+              }`}
+            />
+          </button>
+        </div>
+      )}
 
       {/* Storage Guidelines Info Box */}
       <div className="p-4 rounded-2xl border border-slate-200/60 dark:border-white/[0.06] bg-[#F0F4F9] dark:bg-[#060709] text-xs text-[#444746] dark:text-[#C4C7C5] leading-relaxed flex items-start gap-3">

@@ -73,6 +73,20 @@
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
+        <!-- Shows TeleDrive in the Files app. Disabled until the user turns it on in Settings > Storage. -->
+        <provider
+            android:name=".TeleDriveDocumentsProvider"
+            android:authorities="${applicationId}.documents"
+            android:enabled="false"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS"
+            tools:ignore="ExportedContentProvider">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+
         <provider
           android:name="androidx.core.content.FileProvider"
           android:authorities="${applicationId}.fileprovider"
