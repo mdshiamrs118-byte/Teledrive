@@ -990,8 +990,12 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                   },
                   cacheKey,
                   finalPath,
-                  onError: () => {
-                    if (current) setNoStreamFileId(file.id);
+                  onError: (streamErr) => {
+                    if (!current) return;
+                    toast.error(
+                      `Streaming failed (${String((streamErr as any)?.message ?? streamErr).slice(0, 120)}). Downloading the full file instead.`
+                    );
+                    setNoStreamFileId(file.id);
                   },
                 });
                 if (!current || abortController.signal.aborted) {
@@ -1008,6 +1012,9 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
               } catch (streamErr) {
                 if (!current || abortController.signal.aborted) return;
                 logger.warn("[FilePreviewModal] On-demand streaming unavailable, downloading:", streamErr);
+                toast.error(
+                  `Streaming unavailable (${String((streamErr as any)?.message ?? streamErr).slice(0, 120)}). Downloading the full file instead.`
+                );
               }
             }
 
@@ -1446,12 +1453,16 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
     }
   }, [currentFile, t]);
 
-  const handleMediaError = useCallback(async () => {
+  const handleMediaError = useCallback(async (evt?: React.SyntheticEvent<HTMLMediaElement>) => {
     if (!currentFile) {
       setMediaError(true);
       return;
     }
     if (mediaStreamRef.current) {
+      const mediaErr = evt?.currentTarget?.error;
+      toast.error(
+        `Stream playback failed (code ${mediaErr?.code ?? "?"}${mediaErr?.message ? `: ${mediaErr.message.slice(0, 100)}` : ""}). Downloading the full file instead.`
+      );
       // The on-demand stream could not be decoded/played: fall back to a full download.
       const stream = mediaStreamRef.current;
       mediaStreamRef.current = null;

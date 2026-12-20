@@ -425,7 +425,22 @@ pub fn handle_protocol<R: Runtime>(
 ) {
     let app: AppHandle<R> = ctx.app_handle().clone();
     tauri::async_runtime::spawn(async move {
+        let range = request
+            .headers()
+            .get(header::RANGE)
+            .and_then(|v| v.to_str().ok())
+            .unwrap_or("-")
+            .to_string();
+        let started = Instant::now();
         let response = serve(&app, &request).await;
+        eprintln!(
+            "[tdstream] {} range={} -> {} ({} bytes, {} ms)",
+            request.method(),
+            range,
+            response.status().as_u16(),
+            response.body().len(),
+            started.elapsed().as_millis()
+        );
         responder.respond(response);
     });
 }
@@ -517,6 +532,7 @@ async fn serve<R: Runtime>(app: &AppHandle<R>, request: &Request<Vec<u8>>) -> Re
         };
 
         if last_need.map_or(true, |t| t.elapsed() >= NEED_RESEND_INTERVAL) {
+            eprintln!("[tdstream] need offset {gap}");
             let _ = session.need.send(NeedEvent { offset: gap });
             last_need = Some(Instant::now());
         }

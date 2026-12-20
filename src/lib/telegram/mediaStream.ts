@@ -58,13 +58,8 @@ async function writeStreamChunk(id: string, offset: number, chunk: Uint8Array): 
       });
       return;
     } catch (err) {
-      const msg = String(err instanceof Error ? err.message : err ?? "").toLowerCase();
-      const transportProblem =
-        msg.includes("unexpected invoke body") ||
-        msg.includes("expected raw binary payload") ||
-        msg.includes("not allowed") ||
-        msg.includes("unknown command");
-      if (!transportProblem) throw err;
+      // Some Android WebViews cannot send raw binary IPC bodies; use base64 from now on.
+      logger.warn("[mediaStream] raw write failed, switching to base64:", err);
       rawWriteUnsupported = true;
     }
   }
