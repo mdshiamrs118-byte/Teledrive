@@ -45,6 +45,7 @@ import {
 } from "@/lib/utils";
 import { TeleFile } from "@/lib/types";
 import { useFileStore } from "@/stores/fileStore";
+import { setPreviewSiblings } from "@/lib/files/previewNavigation";
 import { useUIStore } from "@/stores/uiStore";
 import { useFileActions } from "@/hooks/useFileActions";
 import { FileIcon } from "./FileIcon";
@@ -1224,6 +1225,11 @@ export function FileBrowser({ folderPath = "/", mode = "drive", searchQuery = ""
       regularFiles: nextRegularFiles,
     };
   }, [dedupedActiveFiles, activeSortBy, filterType, dateRangeFilter, sizeRangeFilter, indexedFiles, mode, searchQuery]);
+
+  // Let the preview modal step through the images in the order shown here.
+  useEffect(() => {
+    setPreviewSiblings(regularFiles);
+  }, [regularFiles]);
 
   // Keep total display count ref fresh for the bounded scroll handler
   const totalDisplayCount =

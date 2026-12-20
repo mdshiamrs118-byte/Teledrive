@@ -64,6 +64,11 @@ import {
   downloadFilePrefixToBuffer,
   streamFileToLocalPath,
 } from "@/lib/telegram/downloader";
+import {
+  canStreamMedia,
+  openMediaStream,
+  type MediaStreamHandle,
+} from "@/lib/telegram/mediaStream";
 import { updateFileLocal, deleteTelegramMessage } from "@/lib/storage/metadataStore";
 import {
   isHashedUploadResult,
@@ -78,6 +83,7 @@ import {
   isCachedOffline,
 } from "@/lib/storage/offlineStorage";
 import { saveBinaryFile } from "@/lib/storage/safeFileWriter";
+import { getAdjacentImage, isNavigableImage } from "@/lib/files/previewNavigation";
 import { useFileStore } from "@/stores/fileStore";
 import { Button } from "@/components/ui/button";
 import { marked } from "marked";
@@ -207,11 +213,13 @@ interface Props {
   initialEditMode?: boolean;
   onClose: () => void;
   onFileUpdate?: (updated: TeleFile) => void;
+  /** Called to switch the preview to another file (image swipe / arrow keys). */
+  onNavigate?: (file: TeleFile) => void;
 }
 
 // ─── Component ────────────────────────────────────────────────────────────
 
-export function FilePreviewModal({ file, initialEditMode = false, onClose, onFileUpdate }: Props) {
+export function FilePreviewModal({ file, initialEditMode = false, onClose, onFileUpdate, onNavigate }: Props) {
   const { t } = useTranslation("preview");
   const isDark = useDarkMode();
 
@@ -270,6 +278,9 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
   const fileBufferRef                           = useRef<Uint8Array | null>(null);
   const cachedMediaPathRef                      = useRef<string | null>(null);
   const mediaBlobRetryRef                       = useRef(0);
+  const mediaStreamRef                          = useRef<MediaStreamHandle | null>(null);
+  // File id for which on-demand streaming failed; that file is fully downloaded instead.
+  const [noStreamFileId, setNoStreamFileId]     = useState<string | null>(null);
   const imageBlobRetryRef                       = useRef(false);
   const [pdfData, setPdfData]                   = useState<Uint8Array | null>(null);
   const [pdfUrl, setPdfUrl]                     = useState<string | null>(null);
@@ -587,6 +598,21 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
     setZoom(z => Math.min(Math.max(z * factor, 0.25), 4));
   }, []);
 
+  const zoomRef = useRef(1);
+  zoomRef.current = zoom;
+  const swipeRef = useRef<{ x: number; y: number; t: number; multi: boolean } | null>(null);
+
+  const navigateImage = useCallback((direction: -1 | 1): boolean => {
+    if (!currentFile || !onNavigate || !isNavigableImage(currentFile)) return false;
+    const next = getAdjacentImage(currentFile, direction);
+    if (!next) return false;
+    setZoom(1);
+    setPan({ x: 0, y: 0 });
+    setRotation(0);
+    onNavigate(next);
+    return true;
+  }, [currentFile, onNavigate]);
+
   // ── Touch gesture state (refs avoid stale closures across renders) ──────
   const touchStateRef = useRef<{
     mode: "none" | "pan" | "pinch";
@@ -614,6 +640,12 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
     e.preventDefault();
     const ts = touchStateRef.current;
     if (e.touches.length === 1) {
+      swipeRef.current = {
+        x: e.touches[0].clientX,
+        y: e.touches[0].clientY,
+        t: Date.now(),
+        multi: false,
+      };
       ts.mode = "pan";
       ts.lastX = e.touches[0].clientX;
       ts.lastY = e.touches[0].clientY;
@@ -624,6 +656,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
         return p; // no-op update just to capture current value
       });
     } else if (e.touches.length === 2) {
+      if (swipeRef.current) swipeRef.current.multi = true;
       ts.mode = "pinch";
       ts.lastDist = getTouchDist(e.touches);
       ts.lastX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
@@ -662,6 +695,25 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
 
   const handleTouchEnd = useCallback((e: React.TouchEvent) => {
     if (e.touches.length === 0) {
+      const swipe = swipeRef.current;
+      swipeRef.current = null;
+      const endTouch = e.changedTouches[0];
+      if (swipe && !swipe.multi && endTouch && zoomRef.current <= 1.05) {
+        const dx = endTouch.clientX - swipe.x;
+        const dy = endTouch.clientY - swipe.y;
+        const fast = Date.now() - swipe.t < 350;
+        const farEnough = Math.abs(dx) > (fast ? 40 : 90);
+        if (farEnough && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          // Swipe left -> next image, swipe right -> previous image.
+          if (navigateImage(dx < 0 ? 1 : -1)) {
+            touchStateRef.current.mode = "none";
+            setIsDragging(false);
+            return;
+          }
+        }
+        // Not a swipe: snap the image back to center when it is not zoomed in.
+        setPan({ x: 0, y: 0 });
+      }
       touchStateRef.current.mode = "none";
       setIsDragging(false);
     } else if (e.touches.length === 1) {
@@ -670,7 +722,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
       touchStateRef.current.lastX = e.touches[0].clientX;
       touchStateRef.current.lastY = e.touches[0].clientY;
     }
-  }, []);
+  }, [navigateImage]);
 
   // ── Theme-derived surface colors (Google Drive Material 3) ───────────────
   const colors = useMemo(() => isDark ? {
@@ -764,6 +816,18 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
       enc: targetFile.enc,
       plainSize: targetFile.enc?.plainSize ?? targetFile.size,
     });
+
+    const getCachedMediaPath = async (targetFile: TeleFile): Promise<string | null> => {
+      if (targetFile.offline && (await isCachedOffline(targetFile.id))) {
+        return await getOfflineFilePath(targetFile.id);
+      }
+      const safeName = targetFile.name.replace(/[/\\?%*:|"<>]/g, "_").trim() || "preview.bin";
+      const expectedPlainSize = targetFile.enc?.plainSize ?? targetFile.size;
+      return await invoke<string | null>("check_preview_cache", {
+        fileName: `${targetFile.id}_${safeName}`,
+        expectedSize: expectedPlainSize > 0 ? expectedPlainSize : null,
+      }).catch(() => null);
+    };
 
     const streamToPreviewCache = async (targetFile: TeleFile): Promise<string> => {
       if (targetFile.offline && (await isCachedOffline(targetFile.id))) {
@@ -891,6 +955,62 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
         //    files into JS/Blob RAM.
         if (isVideoFile || isAudioFile) {
           if (isTauri) {
+            // Already downloaded earlier (or offline): play straight from disk.
+            const cachedPath = await getCachedMediaPath(file);
+            if (!current || abortController.signal.aborted) return;
+            if (cachedPath) {
+              cachedMediaPathRef.current = cachedPath;
+              setProgress(100);
+              const cachedUrl = convertFileSrc(cachedPath);
+              setContentUrl((prev) => {
+                revokeIfBlob(prev);
+                return cachedUrl;
+              });
+              return;
+            }
+
+            // Otherwise stream on demand: playback starts after the first chunks
+            // and seeking jumps the download ahead (served by the native tdstream protocol).
+            if (canStreamMedia(file) && noStreamFileId !== file.id) {
+              try {
+                const safeName =
+                  file.name.replace(/[/\\?%*:|"<>]/g, "_").trim() || "preview.bin";
+                const cacheKey = `${file.id}_${safeName}`;
+                const finalPath = await invoke<string>("get_preview_cache_path", {
+                  fileName: cacheKey,
+                });
+                const stream = await openMediaStream({
+                  source: {
+                    channelId: file.channelId,
+                    messageId: file.messageId,
+                    segments: file.segments,
+                    enc: file.enc,
+                    size: file.size,
+                    mime: getMediaMimeType(file.name, file.mime, isVideoFile ? "video" : "audio"),
+                  },
+                  cacheKey,
+                  finalPath,
+                  onError: () => {
+                    if (current) setNoStreamFileId(file.id);
+                  },
+                });
+                if (!current || abortController.signal.aborted) {
+                  void stream.close();
+                  return;
+                }
+                mediaStreamRef.current = stream;
+                setProgress(100);
+                setContentUrl((prev) => {
+                  revokeIfBlob(prev);
+                  return stream.url;
+                });
+                return;
+              } catch (streamErr) {
+                if (!current || abortController.signal.aborted) return;
+                logger.warn("[FilePreviewModal] On-demand streaming unavailable, downloading:", streamErr);
+              }
+            }
+
             const localPath = await streamToPreviewCache(file);
             if (!current || abortController.signal.aborted) return;
             cachedMediaPathRef.current = localPath;
@@ -1200,8 +1320,12 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
     return () => {
       current = false;
       abortController.abort();
+      const stream = mediaStreamRef.current;
+      mediaStreamRef.current = null;
+      if (stream) void stream.close();
     };
-  }, [file]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [file, noStreamFileId]);
 
   useEffect(() => {
     return () => {
@@ -1325,6 +1449,14 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
   const handleMediaError = useCallback(async () => {
     if (!currentFile) {
       setMediaError(true);
+      return;
+    }
+    if (mediaStreamRef.current) {
+      // The on-demand stream could not be decoded/played: fall back to a full download.
+      const stream = mediaStreamRef.current;
+      mediaStreamRef.current = null;
+      void stream.close();
+      setNoStreamFileId(currentFile.id);
       return;
     }
     const localPath = cachedMediaPathRef.current;
@@ -1502,6 +1634,15 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
         void handleSave();
         return;
       }
+      if (!isEditMode && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+        const target = e.target as HTMLElement | null;
+        const typing = target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
+        if (!typing && navigateImage(e.key === "ArrowRight" ? 1 : -1)) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+      }
       if (e.key === "Escape") {
         e.preventDefault();
         e.stopPropagation();
@@ -1514,7 +1655,7 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [currentFile, isEditMode, handleCancelEdit, handleSave, onClose]);
+  }, [currentFile, isEditMode, handleCancelEdit, handleSave, onClose, navigateImage]);
 
   // ── O2 Code Editor integration ──────────────────────────────────────────
   const handleOpenInO2 = useCallback(async () => {

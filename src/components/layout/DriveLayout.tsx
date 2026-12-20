@@ -1060,6 +1060,7 @@ export default function DriveLayout() {
         file={previewFile}
         initialEditMode={previewInitialEditMode}
         onFileUpdate={(updated) => setPreviewFile(updated)}
+        onNavigate={(next) => setPreviewFile(next)}
         onClose={() => {
           setPreviewFile(null);
           setPreviewInitialEditMode(false);

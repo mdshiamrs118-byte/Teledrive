@@ -1,4 +1,4 @@
-package com.teledrive.app
+package com.teledrive.rs118
 
 import android.Manifest
 import android.app.NotificationChannel

@@ -9,6 +9,7 @@ use tokio::sync::Mutex as AsyncMutex;
 pub mod biometrics;
 use biometrics::{authenticate_device_owner, check_biometrics_available};
 mod desktop_settings;
+mod media_stream;
 mod proxy;
 
 #[tauri::command]
@@ -2301,6 +2302,8 @@ pub fn run() {
 
     builder
         .manage(proxy::ProxySocketState::default())
+        .manage(media_stream::MediaStreams::default())
+        .register_asynchronous_uri_scheme_protocol("tdstream", media_stream::handle_protocol)
         .invoke_handler(tauri::generate_handler![
             log_vault_state,
             get_vault_state,
@@ -2337,6 +2340,12 @@ pub fn run() {
             get_preview_cache_path,
             check_preview_cache,
             cleanup_preview_cache,
+            media_stream::media_stream_open,
+            media_stream::media_stream_write,
+            media_stream::media_stream_write_b64,
+            media_stream::media_stream_first_gap,
+            media_stream::media_stream_fail,
+            media_stream::media_stream_close,
             open_file_in_system_viewer,
             open_telegram_app,
             check_biometrics_available,
@@ -2526,9 +2535,9 @@ mod tests {
 
     #[test]
     fn android_storage_path_allows_shared_storage_and_blocks_private_paths() {
-        let data_dir = Path::new("/data/user/0/com.teledrive.app/files");
+        let data_dir = Path::new("/data/user/0/com.teledrive.rs118/files");
         assert!(is_allowed_android_storage_path(
-            Path::new("/data/user/0/com.teledrive.app/files/backups"),
+            Path::new("/data/user/0/com.teledrive.rs118/files/backups"),
             data_dir
         ));
         assert!(is_allowed_android_storage_path(

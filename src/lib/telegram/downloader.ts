@@ -19,6 +19,8 @@ import { toast } from "sonner";
 import i18n from "@/i18n";
 import type { TeleFileEncryption, TeleFileSegment } from "../types";
 import {
+  computeE2eeSeekPlan,
+  E2EE_HEADER_BYTES,
   EncryptionError,
   requireEncryptionKey,
   StreamDecryptor,
@@ -470,6 +472,117 @@ export async function* iterateTelegramPlainChunks(params: {
     // (e.g., prefix inspection at 64 KiB).
     void finishedAllSegments;
   }
+}
+
+/**
+ * Random-access variant of {@link iterateTelegramPlainChunks}: yields plaintext
+ * bytes from `start` (inclusive) to the end of the file without downloading the
+ * bytes before it. Works for plain and E2EE files and for multi-segment uploads,
+ * which makes it usable for seeking while streaming media.
+ *
+ * `plainTotal` is the plaintext size of the whole file (required for E2EE).
+ */
+export async function* iteratePlainByteRange(params: {
+  peer: any;
+  segments: ResolvedDownloadSegment[];
+  enc?: TeleFileEncryption;
+  encryptionKey?: CryptoKey | null;
+  plainTotal: number;
+  start: number;
+  requestSize?: number;
+  signal?: AbortSignal;
+}): AsyncGenerator<Uint8Array> {
+  const client = getClient();
+  const requestSize = params.requestSize ?? DOWNLOAD_CHUNK_SIZE;
+  const start = Math.max(0, Math.floor(params.start));
+
+  // Wire bytes [wireStart, wireEnd] spread over the concatenated segments.
+  async function* wireRange(
+    wireStart: number,
+    wireEnd?: number
+  ): AsyncGenerator<Uint8Array> {
+    let segBase = 0;
+    for (const seg of params.segments) {
+      const segFirst = segBase;
+      const segLast = segBase + seg.size - 1;
+      segBase += seg.size;
+      if (seg.size <= 0) continue;
+      if (wireEnd !== undefined && wireEnd < segFirst) break;
+      if (wireStart > segLast) continue;
+      const localStart = Math.max(0, wireStart - segFirst);
+      const localEnd =
+        wireEnd === undefined ? undefined : Math.min(seg.size - 1, wireEnd - segFirst);
+      yield* iteratePipelinedDownloadParts({
+        client,
+        media: seg.media,
+        peer: params.peer,
+        messageId: seg.messageId,
+        fileSize: seg.size,
+        startOffset: localStart,
+        endOffset: localEnd,
+        requestSize,
+        concurrency: DEFAULT_DOWNLOAD_CONCURRENCY,
+        signal: params.signal,
+      });
+    }
+  }
+
+  const throwIfAborted = () => {
+    if (params.signal?.aborted) {
+      throw new DOMException("Download aborted", "AbortError");
+    }
+  };
+
+  if (!params.enc || params.enc.v !== 1) {
+    for await (const chunk of wireRange(start)) {
+      throwIfAborted();
+      if (chunk.length > 0) yield chunk;
+    }
+    return;
+  }
+
+  if (params.plainTotal <= 0) {
+    throw new Error("Plaintext size is required to seek inside an encrypted file.");
+  }
+  if (start >= params.plainTotal) return;
+
+  const key = params.encryptionKey ?? (await requireEncryptionKey(params.enc.s));
+
+  // The first 32 bytes hold the salt + block size needed to locate any block.
+  const headerParts: Uint8Array[] = [];
+  let headerLen = 0;
+  for await (const chunk of wireRange(0, E2EE_HEADER_BYTES - 1)) {
+    headerParts.push(chunk);
+    headerLen += chunk.length;
+    if (headerLen >= E2EE_HEADER_BYTES) break;
+  }
+  if (headerLen < E2EE_HEADER_BYTES) {
+    throw new EncryptionError("truncated_stream", "Encrypted file header is incomplete.");
+  }
+  const header = concatChunks(headerParts, headerLen).subarray(0, E2EE_HEADER_BYTES);
+  throwIfAborted();
+
+  const plan = computeE2eeSeekPlan(header, params.plainTotal, start, params.plainTotal - 1);
+  const decryptor = new StreamDecryptor(key);
+  decryptor.initSeekState(plan.fileSalt, plan.blockSize, plan.startBlock);
+
+  let skip = plan.firstBlockSkipBytes;
+  for await (const wireChunk of wireRange(plan.wireStartOffset)) {
+    throwIfAborted();
+    let out = await decryptor.pushChunk(wireChunk);
+    if (out.length === 0) continue;
+    if (skip > 0) {
+      if (out.length <= skip) {
+        skip -= out.length;
+        continue;
+      }
+      out = out.subarray(skip);
+      skip = 0;
+    }
+    yield out;
+  }
+  throwIfAborted();
+  decryptor.finish();
 }
 
 /**

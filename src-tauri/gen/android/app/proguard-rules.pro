@@ -1,7 +1,7 @@
 # Tauri Android keep rules
 -keep class app.tauri.** { *; }
 -keep interface app.tauri.** { *; }
--keep class com.teledrive.app.** { *; }
+-keep class com.teledrive.rs118.** { *; }
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }

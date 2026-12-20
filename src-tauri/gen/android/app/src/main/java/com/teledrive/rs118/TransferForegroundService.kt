@@ -1,4 +1,4 @@
-package com.teledrive.app
+package com.teledrive.rs118
 
 import android.app.Notification
 import android.app.NotificationManager
@@ -26,8 +26,8 @@ class TransferForegroundService : Service() {
     const val NOTIFICATION_ID = 4101
     const val COMPLETION_NOTIFICATION_ID = 4102
 
-    const val ACTION_UPDATE_STATE = "com.teledrive.app.action.UPDATE_TRANSFER_STATE"
-    const val ACTION_STOP = "com.teledrive.app.action.STOP_TRANSFER_SERVICE"
+    const val ACTION_UPDATE_STATE = "com.teledrive.rs118.action.UPDATE_TRANSFER_STATE"
+    const val ACTION_STOP = "com.teledrive.rs118.action.STOP_TRANSFER_SERVICE"
 
     const val EXTRA_TITLE = "title"
     const val EXTRA_BODY = "body"
