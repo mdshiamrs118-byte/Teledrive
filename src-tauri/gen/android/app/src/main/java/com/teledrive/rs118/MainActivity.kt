@@ -46,6 +46,7 @@ class MainActivity : TauriActivity() {
     appWebView = webView
     webView.addJavascriptInterface(AndroidStorageBridge(), "TeleDriveAndroidStorage")
     webView.addJavascriptInterface(AndroidTransferBridge(), "TeleDriveAndroidTransfers")
+    webView.addJavascriptInterface(AndroidPlayerBridge(), "TeleDriveAndroidPlayer")
   }
 
   override fun onResume() {
@@ -201,6 +202,27 @@ class MainActivity : TauriActivity() {
         )
       }
       return "prompted"
+    }
+  }
+
+  private inner class AndroidPlayerBridge {
+    /** Opens a (loopback) video URL in whichever player app the user picks. */
+    @JavascriptInterface
+    fun openVideoStream(url: String, title: String, mime: String): Boolean {
+      if (url.isBlank()) return false
+      runOnUiThread {
+        try {
+          val viewIntent = Intent(Intent.ACTION_VIEW).apply {
+            setDataAndType(Uri.parse(url), if (mime.isBlank()) "video/*" else mime)
+            putExtra("title", title)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+          }
+          startActivity(Intent.createChooser(viewIntent, title.ifBlank { "Play with" }))
+        } catch (_: Exception) {
+          // No player available: nothing else to do.
+        }
+      }
+      return true
     }
   }
 

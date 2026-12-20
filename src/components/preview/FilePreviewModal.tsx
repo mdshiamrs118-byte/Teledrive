@@ -84,6 +84,7 @@ import {
 } from "@/lib/storage/offlineStorage";
 import { saveBinaryFile } from "@/lib/storage/safeFileWriter";
 import { getAdjacentImage, isNavigableImage } from "@/lib/files/previewNavigation";
+import { isExternalPlayerSupported, openFileInExternalPlayer } from "@/lib/telegram/externalPlayer";
 import { useFileStore } from "@/stores/fileStore";
 import { Button } from "@/components/ui/button";
 import { marked } from "marked";
@@ -1452,6 +1453,18 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
       ).catch(() => {});
     }
   }, [currentFile, t]);
+
+  const handleOpenInExternalPlayer = useCallback(async () => {
+    if (!currentFile) return;
+    // Already on disk: hand the real file to the system, no streaming needed.
+    if (cachedMediaPathRef.current) {
+      await handleOpenInSystemApp();
+      return;
+    }
+    videoRef.current?.pause();
+    const mime = getMediaMimeType(currentFile.name, currentFile.mime, "video");
+    await openFileInExternalPlayer(currentFile, mime);
+  }, [currentFile, handleOpenInSystemApp]);
 
   const handleMediaError = useCallback(async (evt?: React.SyntheticEvent<HTMLMediaElement>) => {
     if (!currentFile) {
@@ -2855,6 +2868,16 @@ export function FilePreviewModal({ file, initialEditMode = false, onClose, onFil
                           </div>
                         )}
                       </div>
+
+                      {isExternalPlayerSupported() && (
+                        <button
+                          onClick={() => void handleOpenInExternalPlayer()}
+                          title={t("media.playInOtherApp", "Play in another app")}
+                          className="p-1 hover:bg-white/10 rounded-lg transition-colors cursor-pointer text-white/85 hover:text-white"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                        </button>
+                      )}
 
                       <button
                         onClick={handleVideoFullscreen}

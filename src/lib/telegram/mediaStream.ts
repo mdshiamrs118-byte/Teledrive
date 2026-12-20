@@ -22,6 +22,8 @@ export interface MediaStreamSource {
 export interface MediaStreamHandle {
   /** URL for the `<video>` / `<audio>` element. */
   url: string;
+  /** Loopback `http://127.0.0.1` URL that other apps (VLC, MX Player...) can open. */
+  httpUrl: (fileName: string) => Promise<string>;
   /** Stops downloading; keeps the file in the preview cache when it finished. */
   close: () => Promise<boolean>;
 }
@@ -34,6 +36,8 @@ export interface OpenMediaStreamOptions {
   finalPath: string;
   /** Called once if downloading fails for good. */
   onError?: (err: unknown) => void;
+  /** Called once when every byte has been downloaded. */
+  onComplete?: () => void;
 }
 
 /** True when the file can be served by byte range (size must be known). */
@@ -153,7 +157,10 @@ export async function openMediaStream(opts: OpenMediaStreamOptions): Promise<Med
         if (closed || myGeneration !== generation) return;
         // Reached the end of the file; fill any holes left by earlier seeks.
         const gap = await invoke<number | null>("media_stream_first_gap", { id });
-        if (gap === null || gap === undefined) break;
+        if (gap === null || gap === undefined) {
+          opts.onComplete?.();
+          break;
+        }
         pos = gap;
         runStart = gap;
         cursor = gap;
@@ -197,6 +204,8 @@ export async function openMediaStream(opts: OpenMediaStreamOptions): Promise<Med
 
   return {
     url: convertFileSrc(id, "tdstream"),
+    httpUrl: (fileName: string) =>
+      invoke<string>("media_stream_http_url", { id, name: fileName }),
     close: async () => {
       if (closed) return false;
       closed = true;

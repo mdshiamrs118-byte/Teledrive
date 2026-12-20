@@ -2346,6 +2346,7 @@ pub fn run() {
             media_stream::media_stream_first_gap,
             media_stream::media_stream_fail,
             media_stream::media_stream_close,
+            media_stream::media_stream_http_url,
             open_file_in_system_viewer,
             open_telegram_app,
             check_biometrics_available,

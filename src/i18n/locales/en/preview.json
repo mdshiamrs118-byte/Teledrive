@@ -72,7 +72,8 @@
     "skipForward": "Skip forward 10s",
     "audioTrack": "Audio Track",
     "decodeErrorDescription": "This media format or codec cannot be played in the built-in player. You can open it directly in your system media player (e.g., VLC or Windows Media Player) or download it.",
-    "openInSystemPlayer": "Open in System Player"
+    "openInSystemPlayer": "Open in System Player",
+    "playInOtherApp": "Play in another app"
   },
   "archive": {
     "badge": "{{ext}} ARCHIVE",

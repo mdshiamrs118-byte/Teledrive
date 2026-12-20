@@ -25,6 +25,8 @@ use std::time::{Duration, Instant};
 use tauri::http::{header, Method, Request, Response, StatusCode};
 use tauri::ipc::Channel;
 use tauri::{AppHandle, Manager, Runtime, UriSchemeContext, UriSchemeResponder};
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::net::{TcpListener, TcpStream};
 use tokio::sync::Notify;
 
 /// Largest body returned for a single range request. The player simply asks again.
@@ -59,6 +61,8 @@ struct Session {
 #[derive(Default)]
 pub struct MediaStreams {
     sessions: Mutex<HashMap<String, Arc<Session>>>,
+    /// Port of the loopback HTTP server used by external player apps.
+    http_port: tokio::sync::Mutex<Option<u16>>,
 }
 
 impl MediaStreams {
@@ -574,6 +578,200 @@ async fn serve<R: Runtime>(app: &AppHandle<R>, request: &Request<Vec<u8>>) -> Re
         .header(header::CACHE_CONTROL, "no-store")
         .body(body)
         .unwrap_or_else(|_| Response::new(Vec::new()))
+}
+
+
+// ── Loopback HTTP server for external player apps (VLC, MX Player, ...) ─────
+//
+// Unlike the WebView protocol above, external players expect the response to
+// cover the whole requested range, so the body is streamed to the socket while
+// data keeps arriving instead of being cut off after a few megabytes.
+
+const HTTP_READ_CHUNK: u64 = 1024 * 1024;
+const HTTP_STALL_TIMEOUT: Duration = Duration::from_secs(180);
+
+fn sanitize_url_name(name: &str) -> String {
+    let cleaned: String = name
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() || c == '.' || c == '-' || c == '_' { c } else { '_' })
+        .collect();
+    if cleaned.is_empty() {
+        "video".to_string()
+    } else {
+        cleaned
+    }
+}
+
+/// Starts (once) the loopback server and returns the URL external apps can open.
+#[tauri::command]
+pub async fn media_stream_http_url(app: AppHandle, id: String, name: String) -> Result<String, String> {
+    if !valid_stream_id(&id) {
+        return Err("Invalid media stream id.".to_string());
+    }
+    let streams = app.state::<MediaStreams>();
+    if streams.get(&id).is_none() {
+        return Err("Unknown media stream.".to_string());
+    }
+    let mut guard = streams.http_port.lock().await;
+    let port = match *guard {
+        Some(port) => port,
+        None => {
+            let listener = TcpListener::bind(("127.0.0.1", 0))
+                .await
+                .map_err(|e| format!("Failed to start local stream server: {e}"))?;
+            let port = listener
+                .local_addr()
+                .map_err(|e| format!("Failed to read stream server address: {e}"))?
+                .port();
+            *guard = Some(port);
+            let server_app = app.clone();
+            tauri::async_runtime::spawn(async move {
+                loop {
+                    match listener.accept().await {
+                        Ok((socket, _)) => {
+                            let conn_app = server_app.clone();
+                            tauri::async_runtime::spawn(async move {
+                                let _ = handle_http_connection(conn_app, socket).await;
+                            });
+                        }
+                        Err(_) => tokio::time::sleep(Duration::from_millis(200)).await,
+                    }
+                }
+            });
+            port
+        }
+    };
+    Ok(format!("http://127.0.0.1:{port}/{id}/{}", sanitize_url_name(&name)))
+}
+
+async fn write_status_only(socket: &mut TcpStream, status: &str) -> std::io::Result<()> {
+    let head = format!("HTTP/1.1 {status}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
+    socket.write_all(head.as_bytes()).await?;
+    socket.shutdown().await
+}
+
+async fn handle_http_connection(app: AppHandle, mut socket: TcpStream) -> std::io::Result<()> {
+    // Read the request head.
+    let mut buf: Vec<u8> = Vec::with_capacity(2048);
+    let mut tmp = [0u8; 2048];
+    let head_end = loop {
+        if let Some(pos) = buf.windows(4).position(|w| w == b"\r\n\r\n") {
+            break pos;
+        }
+        if buf.len() > 16 * 1024 {
+            return write_status_only(&mut socket, "431 Request Header Fields Too Large").await;
+        }
+        let n = match tokio::time::timeout(Duration::from_secs(15), socket.read(&mut tmp)).await {
+            Ok(Ok(0)) | Err(_) => return Ok(()),
+            Ok(Ok(n)) => n,
+            Ok(Err(e)) => return Err(e),
+        };
+        buf.extend_from_slice(&tmp[..n]);
+    };
+    let head = String::from_utf8_lossy(&buf[..head_end]).to_string();
+    let mut lines = head.split("\r\n");
+    let request_line = lines.next().unwrap_or("");
+    let mut parts = request_line.split_whitespace();
+    let method = parts.next().unwrap_or("").to_string();
+    let target = parts.next().unwrap_or("").to_string();
+    let range_value = lines
+        .filter_map(|l| l.split_once(':'))
+        .find(|(k, _)| k.trim().eq_ignore_ascii_case("range"))
+        .map(|(_, v)| v.trim().to_string());
+
+    if method != "GET" && method != "HEAD" {
+        return write_status_only(&mut socket, "405 Method Not Allowed").await;
+    }
+    let path = target.split('?').next().unwrap_or("");
+    let id = path.trim_start_matches('/').split('/').next().unwrap_or("").to_string();
+    if !valid_stream_id(&id) {
+        return write_status_only(&mut socket, "404 Not Found").await;
+    }
+    let Some(session) = app.state::<MediaStreams>().get(&id) else {
+        return write_status_only(&mut socket, "404 Not Found").await;
+    };
+    let total = session.total;
+
+    let parsed = match parse_range(range_value.as_deref(), total) {
+        Ok(r) => r,
+        Err(()) => {
+            let head = format!(
+                "HTTP/1.1 416 Range Not Satisfiable\r\nContent-Range: bytes */{total}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+            );
+            socket.write_all(head.as_bytes()).await?;
+            return socket.shutdown().await;
+        }
+    };
+    let (start, end, partial) = match parsed {
+        Some((s, e)) => (s, e.unwrap_or(total - 1).min(total - 1), true),
+        None => (0, total - 1, false),
+    };
+    let len = end - start + 1;
+
+    let status_line = if partial { "206 Partial Content" } else { "200 OK" };
+    let mut head = format!(
+        "HTTP/1.1 {status_line}\r\nContent-Type: {}\r\nAccept-Ranges: bytes\r\nContent-Length: {len}\r\nConnection: close\r\n",
+        session.mime
+    );
+    if partial {
+        head.push_str(&format!("Content-Range: bytes {start}-{end}/{total}\r\n"));
+    }
+    head.push_str("\r\n");
+    socket.write_all(head.as_bytes()).await?;
+    if method == "HEAD" {
+        return socket.shutdown().await;
+    }
+
+    let mut pos = start;
+    let mut last_progress = Instant::now();
+    let mut last_need: Option<Instant> = None;
+    while pos <= end {
+        if session.closed.load(Ordering::SeqCst) {
+            break;
+        }
+        if session.failed.lock().map(|f| f.is_some()).unwrap_or(true) {
+            break;
+        }
+        let avail_end = match session.ranges.lock() {
+            Ok(r) => contiguous_end(&r, pos),
+            Err(_) => break,
+        };
+        if avail_end <= pos {
+            if last_need.map_or(true, |t| t.elapsed() >= NEED_RESEND_INTERVAL) {
+                eprintln!("[tdstream/http] need offset {pos}");
+                let _ = session.need.send(NeedEvent { offset: pos });
+                last_need = Some(Instant::now());
+            }
+            if last_progress.elapsed() > HTTP_STALL_TIMEOUT {
+                break;
+            }
+            let _ = tokio::time::timeout(POLL_INTERVAL, session.notify.notified()).await;
+            continue;
+        }
+        let chunk_end = avail_end.min(end + 1).min(pos + HTTP_READ_CHUNK);
+        let want = (chunk_end - pos) as usize;
+        let path = match session.path.lock() {
+            Ok(p) => p.clone(),
+            Err(_) => break,
+        };
+        let read = tauri::async_runtime::spawn_blocking(move || -> std::io::Result<Vec<u8>> {
+            let mut f = std::fs::File::open(&path)?;
+            f.seek(SeekFrom::Start(pos))?;
+            let mut data = vec![0u8; want];
+            f.read_exact(&mut data)?;
+            Ok(data)
+        })
+        .await;
+        let Ok(Ok(data)) = read else { break };
+        if socket.write_all(&data).await.is_err() {
+            // The player went away (seek or closed).
+            return Ok(());
+        }
+        pos += data.len() as u64;
+        last_progress = Instant::now();
+    }
+    let _ = socket.shutdown().await;
+    Ok(())
 }
 
 #[cfg(test)]
