@@ -1,0 +1,162 @@
+{
+  "logoAlt": "TeleDrive 圖示",
+  "actions": {
+    "close": "關閉"
+  },
+  "splash": {
+    "connecting": "正在連線到 Telegram..."
+  },
+  "nav": {
+    "myDrive": "我的雲端硬碟",
+    "recent": "最近項目",
+    "starred": "已加上星號",
+    "archived": "已存檔",
+    "trash": "垃圾桶",
+    "backups": "備份",
+    "settings": "設定"
+  },
+  "header": {
+    "switchToLight": "切換到淺色主題",
+    "switchToDark": "切換到黑暗主題",
+    "settings": "設定",
+    "searchPlaceholder": "在雲端硬碟中搜尋"
+  },
+  "indexQueue": {
+    "saveFailedTitle": "索引儲存失敗 — 單擊重試",
+    "liveSyncTitle": "即時多裝置同步",
+    "backupSnapshotTitle": "備份快照正在進行中",
+    "saveFailed": "儲存失敗",
+    "retryingIn": "{{秒}}秒後重試",
+    "synced": "已同步",
+    "backupInProgress": "備份正在進行中",
+    "syncing": "正在同步",
+    "retry": "重試"
+  },
+  "dropOverlay": {
+    "title": "拖放要上傳到“我的雲端硬碟”的檔案",
+    "description": "釋放立即開始上傳",
+    "titleWithFolders": "拖放檔案或資料夾到此處上傳"
+  },
+  "offlineBanner": "您目前處於離線狀態。某些功能可能不可用。",
+  "shortcuts": {
+    "title": "鍵盤快捷鍵",
+    "navigationGroup": "導航與搜尋",
+    "focusSearch": "焦點搜尋",
+    "focusSearchKeys": "/ 或 {{modKey}}F",
+    "clearSelection": "清晰選擇/模糊",
+    "scrollToTop": "滾動到頂部",
+    "scrollToBottom": "滾動到底部",
+    "showHelp": "顯示快捷方式幫助",
+    "selectionGroup": "選擇行動",
+    "selectAll": "選擇所有專案",
+    "moveToTrash": "移至垃圾桶",
+    "rename": "重新命名專案",
+    "download": "下載檔案"
+  },
+  "sidebar": {
+    "storage": "貯存",
+    "usedOfUnlimited": "<strong>{{size}}</strong> 無限使用",
+    "telegramCloudStorage": "Telegram雲端儲存"
+  },
+  "newMenu": {
+    "ariaLabel": "新商品",
+    "new": "新的",
+    "newFolder": "新建資料夾",
+    "fileUpload": "檔案上傳",
+    "folderUpload": "資料夾上傳"
+  },
+  "search": {
+    "placeholder": "在雲端硬碟中搜索",
+    "matchingHeader": "匹配檔案和資料夾",
+    "folder": "資料夾",
+    "fileIn": "檔案 • {{位置}}",
+    "noResults": "沒有找到匹配的檔案"
+  },
+  "upload": {
+    "failed_one": "{{count}} 上傳失敗",
+    "failed_other": "{{count}} 個上傳失敗",
+    "complete_one": "{{count}} 上傳完成",
+    "complete_other": "{{count}} 個上傳已完成",
+    "uploadingItems_one": "正在上傳 {{count}} 項 ({{percent}}%)",
+    "uploadingItems_other": "正在上傳 {{count}} 項 ({{percent}}%)",
+    "expand": "擴張",
+    "collapse": "坍塌",
+    "close": "關閉",
+    "queued": "排隊",
+    "uploading": "正在上傳...",
+    "retry": "重試上傳",
+    "remove": "移除",
+    "retryAllFailed": "重試失敗項目 ({{count}})"
+  },
+  "backup": {
+    "scanning": "正在掃描資料夾...",
+    "backingUp": "正在備份 — {{上傳}} / {{總計}}",
+    "completeUploaded_one": "備份完成 — 已上傳 {{count}} 個檔案",
+    "completeUploaded_other": "備份完成 — 已上傳 {{count}} 個檔案",
+    "completeNothingChanged": "備份完成 — 沒有任何變化",
+    "cancelled": "備份已取消",
+    "failed": "備份失敗",
+    "retryRateLimit": "重試 {{attempt}}/{{maxAttempts}} — Telegram 速率限制，等待 {{seconds}} 秒",
+    "retryNetwork": "重試 {{attempt}}/{{maxAttempts}} — 網路故障，等待 {{seconds}} 秒",
+    "readingFolders": "從磁碟讀取資料夾內容",
+    "summaryUploaded_one": "已上傳 {{count}} 個",
+    "summaryUploaded_other": "已上傳 {{count}} 個",
+    "summaryUnchanged_one": "{{count}} 不變",
+    "summaryUnchanged_other": "{{count}} 不變",
+    "summaryFailed_one": "{{count}} 失敗",
+    "summaryFailed_other": "{{count}} 失敗",
+    "resumeAnytime": "您可以隨時恢復。",
+    "dismiss": "解僱",
+    "partial": "備份完成（有警告）",
+    "summaryMissing_one": "{{count}} 個資料夾無法使用",
+    "summaryMissing_other": "{{count}} 個資料夾無法使用",
+    "cancel": "取消備份",
+    "phase": {
+      "connecting": "正在連線 Telegram…",
+      "scanning": "正在掃描資料夾…",
+      "comparing": "正在檢查變更…",
+      "saving": "正在儲存備份目錄…"
+    },
+    "comparingProgress": "已檢查 {{processed}} / {{total}} 個檔案",
+    "catalogRetry": "Telegram 要求等待 — 距離下次儲存目錄還有 {{remaining}}",
+    "fileTransfer": "目前檔案：已傳送 {{percent}}%",
+    "waitingTelegram": "等待 Telegram 至 {{time}}（剩餘 {{remaining}}）。備份將自動繼續。",
+    "summaryDeleted_one": "已從磁碟刪除 {{count}} 個",
+    "summaryDeleted_other": "已從磁碟刪除 {{count}} 個"
+  },
+  "errorBoundary": {
+    "title": "出了點問題",
+    "description": "出現意外問題。請重新載入應用程式以繼續。",
+    "reload": "重新載入應用程式"
+  },
+  "notFound": {
+    "title": "404 - 找不到頁面",
+    "description": "您要查詢的頁面不存在。",
+    "goToMyDrive": "前往我的雲端硬碟"
+  },
+  "transfers": {
+    "active_one": "{{count}} 個傳輸進行中",
+    "active_other": "{{count}} 個傳輸進行中",
+    "complete_one": "{{count}} 個傳輸完成",
+    "complete_other": "{{count}} 個傳輸完成",
+    "failed_one": "{{count}} 個傳輸失敗",
+    "failed_other": "{{count}} 個傳輸失敗",
+    "downloads": "下載項目",
+    "uploads": "上傳項目",
+    "pause": "暫停",
+    "resume": "繼續",
+    "cancel": "取消下載",
+    "remove": "移除",
+    "downloading": "下載中",
+    "paused": "已暫停",
+    "done": "已下載",
+    "cancelled": "已取消",
+    "failedStatus": "失敗",
+    "retry": "重試下載",
+    "androidBatteryHint": "允許無限制電池權限以在背景持續傳輸",
+    "androidAllow": "允許",
+    "batchActive": "正在上傳 {{done}}/{{total}} ({{percent}}%)",
+    "uploadsBatchHeader": "上傳清單 ({{done}}/{{total}})",
+    "moreItems": "佇列中還有 +{{count}} 項"
+  }
+}

@@ -1,0 +1,570 @@
+{
+  "page": {
+    "title": "सेटिंग्स",
+    "backToDrive": "ड्राइव पर वापस जाएं"
+  },
+  "nav": {
+    "account": "Telegram खाता",
+    "backup": "डिवाइस बैकअप",
+    "appearance": "दिखावट",
+    "language": "भाषा",
+    "storage": "स्टोरेज",
+    "about": "परिचय",
+    "encryption": "एन्क्रिप्शन",
+    "security": "Security & App Lock",
+    "general": "सामान्य",
+    "network": "नेटवर्क और प्रॉक्सी"
+  },
+  "language": {
+    "title": "भाषा",
+    "description": "TeleDrive इंटरफ़ेस, मेनू और सूचनाओं में उपयोग की जाने वाली भाषा चुनें।",
+    "activeLanguage": "सक्रिय भाषा",
+    "cardDescription": "अपनी पसंदीदा भाषा चुनें। परिवर्तन तुरंत पूरे एप्लिकेशन में लागू होते हैं।",
+    "callout": "<strong>त्वरित सिंक:</strong> TeleDrive आपकी भाषा पसंद को स्थानीय रूप से सहेजता है और इसे स्वचालित रूप से सभी विंडो और सत्रों में लागू करता है।"
+  },
+  "logout": {
+    "button": "लॉग आउट करें",
+    "title": "लॉग आउट करें",
+    "description": "आप अपने Telegram खाते से साइन आउट हो जाएंगे। आपकी फ़ाइलें आपके स्टोरेज चैनल में सुरक्षित रहेंगी।",
+    "cancel": "रद्द करें",
+    "confirm": "लॉग आउट करें",
+    "loggingOut": "लॉग आउट हो रहा है…"
+  },
+  "account": {
+    "title": "Telegram खाता",
+    "description": "अपने कनेक्टेड Telegram क्रेडेंशियल और क्लाउड स्टोरेज चैनल का प्रबंधन करें।",
+    "notConnected": {
+      "title": "कनेक्ट नहीं है",
+      "description": "अपने निजी स्टोरेज चैनल में असीमित फ़ाइलें सहेजना शुरू करने के लिए अपना Telegram खाता कनेक्ट करें।",
+      "connect": "Telegram खाता कनेक्ट करें"
+    },
+    "activeSession": "सक्रिय सत्र",
+    "connectedVia": "Telegram MTProto क्लाइंट के माध्यम से कनेक्टेड",
+    "disconnect": "खाता डिस्कनेक्ट करें",
+    "channel": {
+      "title": "सक्रिय स्टोरेज चैनल",
+      "description": "आपकी फ़ाइलें, फ़ोल्डर और मेटाडेटा इस निजी चैनल में सुरक्षित रूप से रखे जाते हैं।",
+      "name": "चैनल का नाम",
+      "id": "Telegram चैनल आईडी",
+      "loading": "लोड हो रहा है...",
+      "copyId": "चैनल आईडी कॉपी करें"
+    },
+    "syncing": "सिंक हो रहा है...",
+    "syncNow": "अभी सिंक करें",
+    "switchChannel": "चैनल बदलें",
+    "architecture": "<strong>विकेंद्रीकृत क्लाउड स्टोरेज:</strong> आपकी फ़ाइलें दस्तावेज़ों के रूप में सीधे आपके निजी Telegram चैनल पर अपलोड की जाती हैं। TeleDrive इस चैनल में पिन किए गए अनुक्रमित मैनिफ़ेस्ट को बनाए रखता है।",
+    "switchDialog": {
+      "title": "स्टोरेज चैनल बदलें",
+      "description": "TeleDrive फ़ाइलों के लिए उपयोग करने के लिए एक अलग निजी Telegram चैनल चुनें।",
+      "warning": "<strong>चेतावनी:</strong> स्टोरेज चैनल बदलने से स्थानीय कैश रीसेट हो जाता है।",
+      "cancel": "रद्द करें",
+      "confirm": "पुष्टि करें",
+      "selectDescription": "अपना कोई एडमिन चैनल चुनें या खातों के बीच फ़ाइलें साझा करने के लिए चैनल ID दर्ज करें।"
+    },
+    "toasts": {
+      "channelIdCopied": "चैनल आईडी क्लिपबोर्ड पर कॉपी हो गई",
+      "syncSuccess": "फ़ाइलें सफलतापूर्वक सिंक हो गईं!",
+      "alreadyUpToDate": "आपका ड्राइव पहले से ही अप-टू-डेट है।",
+      "syncFailed": "सिंक विफल",
+      "disconnected": "Telegram खाता सफलतापूर्वक डिस्कनेक्ट हो गया।",
+      "disconnectFailed": "खाता डिस्कनेक्ट करने में विफल।",
+      "channelReset": "स्टोरेज चैनल रीसेट हो गया। ऐप पुनः प्रारंभ करें।",
+      "channelResetFailed": "स्टोरेज चैनल रीसेट करने में विफल।",
+      "transfersInProgress": "खाता बदलने से पहले चल रहे अपलोड, डाउनलोड या बैकअप पूरे होने दें।",
+      "switchedAccount": "{{account}} पर स्विच किया गया",
+      "switchFailed": "Telegram खाता स्विच नहीं किया जा सका।",
+      "switchedAfterSignOut": "साइन आउट हुआ और {{account}} पर स्विच किया गया",
+      "removedAccount": "{{account}} हटाया गया"
+    },
+    "accounts": {
+      "title": "साइन-इन किए गए खाते",
+      "description": "एक साथ कई Telegram खाते जोड़ें और एक क्लिक में उनके स्टोरेज चैनल के बीच स्विच करें।",
+      "add": "खाता जोड़ें",
+      "switch": "स्विच करें",
+      "switching": "स्विच हो रहा है…",
+      "remove": "खाता हटाएँ",
+      "removeShort": "हटाएँ",
+      "sharedChannelTip": "दो खातों के बीच एक ही चैनल साझा करने के लिए (जैसे 4 GB अपलोड के लिए Premium खाता), दोनों खातों को उसी चैनल का एडमिन बनाएँ और Switch Channel से लिंक करें।"
+    }
+  },
+  "backup": {
+    "title": "डिवाइस बैकअप",
+    "description": "अपने निजी Telegram स्टोरेज चैनल पर स्वचालित रूप से मिरर करने के लिए इस कंप्यूटर पर फ़ोल्डर चुनें।",
+    "folders": {
+      "title": "स्रोत फ़ोल्डर",
+      "saving": "सहेजा जा रहा है…",
+      "description": "फ़ोल्डर आपके डिवाइस बैकअप रूट के तहत मिरर किए जाते हैं और सिंक में रहते हैं।",
+      "empty": "अभी तक कोई फ़ोल्डर नहीं जोड़ा गया। नीचे \"फ़ोल्डर जोड़ें\" पर क्लिक करें।",
+      "add": "फ़ोल्डर जोड़ें",
+      "pickerTitle": "बैकअप के लिए फ़ोल्डर चुनें"
+    },
+    "excludes": {
+      "title": "अपवर्जन पैटर्न",
+      "description": "स्रोत फ़ोल्डर के सापेक्ष ग्लॉब पैटर्न। <code>*</code>, <code>**</code>, और <code>?</code> का समर्थन करता है।",
+      "empty": "कोई अपवर्जन नहीं। आपके स्रोत फ़ोल्डर में सब कुछ बैकअप किया जाएगा।",
+      "placeholder": "उदा. *.tmp या node_modules",
+      "add": "जोड़ें"
+    },
+    "remove": "{{item}} हटाएं",
+    "cadence": {
+      "title": "बैकअप अंतराल",
+      "active": "सक्रिय",
+      "description": "TeleDrive को आपके स्रोत फ़ोल्डरों को कितनी बार पुनः स्कैन करना चाहिए।",
+      "off": "बंद",
+      "every6h": "प्रत्येक 6 घंटे",
+      "every12h": "प्रत्येक 12 घंटे",
+      "every24h": "प्रत्येक 24 घंटे",
+      "onChange": "फ़ाइलें बदलने पर"
+    },
+    "lastBackup": "अंतिम बैकअप:",
+    "lastBackupAgo": "{{time}} पहले",
+    "never": "कभी नहीं",
+    "runNow": "अभी बैकअप लें",
+    "running": "बैकअप जारी है…",
+    "toasts": {
+      "folderAdded": "स्रोत फ़ोल्डर जोड़ा गया",
+      "folderRemoved": "स्रोत फ़ोल्डर हटाया गया",
+      "patternAdded": "अपवर्जन पैटर्न जोड़ा गया",
+      "patternRemoved": "अपवर्जन पैटर्न हटाया गया",
+      "patternEmpty": "कृपया एक गैर-रिक्त पैटर्न दर्ज करें।",
+      "cadenceUpdated": "बैकअप अंतराल अपडेट किया गया",
+      "maxFolders_one": "अधिकतम {{count}} स्रोत फ़ोल्डर।",
+      "maxFolders_other": "अधिकतम {{count}} स्रोत फ़ोल्डर।",
+      "maxExcludes_one": "अधिकतम {{count}} अपवर्जन पैटर्न।",
+      "maxExcludes_other": "अधिकतम {{count}} अपवर्जन पैटर्न।",
+      "pickerFailed": "फ़ोल्डर चयनकर्ता नहीं खोला जा सका",
+      "noFolders": "पहले कम से कम एक स्रोत फ़ोल्डर चुनें"
+    },
+    "lastResult": {
+      "uploaded_one": "{{count}} अपलोड किया गया, ",
+      "uploaded_other": "{{count}} अपलोड किए गए, ",
+      "unchanged_one": "{{count}} अपरिवर्तित, ",
+      "unchanged_other": "{{count}} अपरिवर्तित, ",
+      "failed_one": "{{count}} विफल",
+      "failed_other": "{{count}} विफल",
+      "deleted_one": "{{count}} डिस्क से हटाई गई",
+      "deleted_other": "{{count}} डिस्क से हटाई गईं"
+    },
+    "progressHint": "नीचे दाएं कोने में प्रगति पैनल देखें।",
+    "cancel": "रद्द करें",
+    "howItWorks": "<strong>बैकअप कैसे काम करता है:</strong> TeleDrive आपके द्वारा चुने गए फ़ोल्डरों को स्कैन करता है, स्थानीय मैनिफ़ेस्ट से तुलना करता है, और केवल नई या बदली गई फ़ाइलों को अपलोड करता है।",
+    "viewBackups": "बैकअप देखें",
+    "lastAttempt": "अंतिम प्रयास:",
+    "lastAttemptAgo": "{{time}} पहले",
+    "runStatus": {
+      "success": "सफल",
+      "partial": "चेतावनियों के साथ पूर्ण",
+      "failed": "असफल",
+      "cancelled": "रद्द — अगले रन पर फिर से शुरू होगा"
+    },
+    "missingRoots_one": "{{count}} स्रोत फ़ोल्डर अनुपलब्ध है। अन्य फ़ोल्डरों का बैकअप लिया गया।",
+    "missingRoots_other": "{{count}} स्रोत फ़ोल्डर अनुपलब्ध हैं। अन्य फ़ोल्डरों का बैकअप लिया गया।",
+    "editFolders": "फ़ोल्डर संपादित करें",
+    "autoDelete": {
+      "title": "बैकअप के बाद डिस्क से हटाएँ",
+      "description": "हर बैकअप के बाद, आपके बैकअप फ़ोल्डरों की वे फ़ाइलें जो Telegram में सुरक्षित हैं, इस कंप्यूटर से हटा दी जाती हैं। केवल ऊपर सूचीबद्ध फ़ोल्डरों की फ़ाइलें प्रभावित होती हैं, और अपलोड के बाद बदली गई फ़ाइल दोबारा बैकअप होने तक रखी जाती है।",
+      "activeWarning": "चालू: बैकअप हुई फ़ाइलें इस कंप्यूटर से हटाई जा रही हैं। ज़रूरत पड़ने पर उन्हें TeleDrive से पुनर्स्थापित करें।",
+      "confirmTitle": "बैकअप हुई फ़ाइलें इस कंप्यूटर से हटाएँ?",
+      "confirmBody": "अगले बैकअप से, इन फ़ोल्डरों की हर वह फ़ाइल जो पहले से Telegram में है, आपकी डिस्क से हटा दी जाएगी। TeleDrive इसे पूर्ववत नहीं कर सकता: बची हुई एकमात्र प्रति Telegram वाली होगी।",
+      "confirm": "चालू करें और हटाएँ",
+      "cancel": "रद्द करें"
+    },
+    "waitingTelegram": "{{time}} तक Telegram की प्रतीक्षा ({{remaining}} शेष)। बैकअप अपने आप फिर शुरू होगा।",
+    "manifestCorrupt": "इस डिवाइस का बैकअप रिकॉर्ड खराब है, इसलिए बैकअप रुके हुए हैं।",
+    "rebuildManifest": "Telegram से फिर से बनाएँ",
+    "rebuildManifestDone": "बैकअप रिकॉर्ड फिर से बन गया। जो फ़ाइलें पहले से Telegram में हैं, वे दोबारा अपलोड किए बिना फिर से जोड़ी जाएँगी।",
+    "rebuildManifestFailed": "बैकअप रिकॉर्ड फिर से नहीं बनाया जा सका।",
+    "watch": {
+      "error": "फ़ोल्डर निगरानी काम नहीं कर रही है। बदलाव नियमित स्कैन में पकड़े जाएँगे।",
+      "degraded_one": "{{count}} फ़ोल्डर की निगरानी नहीं हो रही (गायब या पहुँच से बाहर)। हर 5 मिनट में फिर से प्रयास।",
+      "degraded_other": "{{count}} फ़ोल्डरों की निगरानी नहीं हो रही (गायब या पहुँच से बाहर)। हर 5 मिनट में फिर से प्रयास।",
+      "nextRetry": "कुछ फ़ाइलें विफल रहीं। अगला स्वचालित प्रयास {{time}} पर।"
+    }
+  },
+  "appearance": {
+    "title": "दिखावट",
+    "description": "अपने डिवाइस पर TeleDrive के दृश्य स्वरूप को अनुकूलित करें।",
+    "theme": {
+      "title": "इंटरफ़ेस थीम",
+      "description": "लाइट और डार्क मोड के बीच चुनें, या अपने ऑपरेटिंग सिस्टम के साथ सिंक करें।",
+      "light": "लाइट",
+      "lightDesc": "स्वच्छ और उज्ज्वल इंटरफ़ेस",
+      "dark": "डार्क",
+      "darkDesc": "अंधेरे में आंखों के लिए आसान",
+      "system": "सिस्टम",
+      "systemDesc": "आपके सिस्टम की सेटिंग्स का अनुसरण करता है"
+    },
+    "themeMode": {
+      "title": "थीम मोड",
+      "description": "चुनें कि क्या TeleDrive हल्का, गहरा या सिस्टम-अनुकूलित रूप उपयोग करता है।"
+    },
+    "themes": {
+      "light": {
+        "label": "लाइट",
+        "description": "साफ़, उच्च-कंट्रास्ट लाइट थीम Google Drive कैनवास के साथ"
+      },
+      "dark": {
+        "label": "डार्क",
+        "description": "कम रोशनी वाले वातावरण के लिए अनुकूलित आकर्षक डार्क थीम"
+      },
+      "system": {
+        "label": "सिस्टम",
+        "description": "स्वचालित रूप से आपके ऑपरेटिंग सिस्टम के रूप के साथ समन्वयित होता है"
+      }
+    },
+    "callout": "<strong>थीम सिंक्रनाइज़ेशन:</strong> TeleDrive Google Drive के चुनिंदा HSL रंग टोकन का उपयोग करता है, जो उच्च कंट्रास्ट सुनिश्चित करता है और आंखों का तनाव कम करता है।"
+  },
+  "storage": {
+    "title": "स्टोरेज और कैश",
+    "description": "स्थानीय डिस्क उपयोग और ऑफ़लाइन डेटा का प्रबंधन करें।",
+    "cloud": {
+      "title": "क्लाउड क्षमता",
+      "unlimited": "असीमित",
+      "description": "बिना किसी कोटा सीमा के आपके निजी Telegram चैनल द्वारा संचालित।",
+      "stored": "Telegram पर संग्रहीत"
+    },
+    "local": {
+      "title": "स्थानीय स्टोरेज",
+      "description": "इस कंप्यूटर पर स्थानीय कैश और डेटाबेस का स्थान।",
+      "path": "ऐप डेटा पथ",
+      "openFolder": "फ़ोल्डर खोलें",
+      "clearCache": "स्थानीय कैश साफ़ करें",
+      "clearing": "सफाई जारी है…",
+      "confirmClearTitle": "स्थानीय कैश साफ़ करें?",
+      "confirmClearDesc": "सभी स्थानीय पूर्वावलोकन और अस्थायी फ़ाइलें हटा दी जाएंगी। आपकी फ़ाइलें सुरक्षित रहेंगी।",
+      "cancel": "रद्द करें",
+      "confirm": "कैश साफ़ करें"
+    },
+    "toasts": {
+      "cacheCleared": "स्थानीय कैश सफलतापूर्वक साफ़ किया गया।",
+      "cacheClearFailed": "स्थानीय कैश साफ़ करने में विफल।",
+      "channelNotInitialised": "संग्रहण चैनल अभी प्रारंभ नहीं हुआ है।",
+      "refreshed": "Telegram से स्टोरेज रीफ़्रेश किया गया।",
+      "refreshFailed": "संग्रहण डेटा रीफ़्रेश करने में विफल।",
+      "indexIncomplete": "एक पूर्ण इंडेक्स सत्यापित नहीं किया जा सका। कैश्ड फ़ाइलें अभी भी दिखाई जा रही हैं।"
+    },
+    "totalUsed": "कुल उपयोग किया गया संग्रहण",
+    "calculating": "गणना की जा रही है…",
+    "ofUnlimited": "असीमित में से",
+    "unlimitedBadge": "असीमित क्लाउड स्टोरेज",
+    "meterLabel": "Telegram चैनल स्टोरेज (असीमित)",
+    "stats": {
+      "files": "फ़ाइलें संग्रहीत",
+      "folders": "फ़ोल्डर बनाए गए",
+      "trash": "कचरे में आइटम"
+    },
+    "recalculating": "पुनर्गणना…",
+    "recalculate": "स्टोरेज की पुनर्गणना करें",
+    "info": {
+      "noLimit": "Telegram निजी चैनलों में संग्रहीत डेटा की कुल मात्रा पर कोई सीमा नहीं लगाता है।",
+      "fileLimits": "व्यक्तिगत फ़ाइल सीमा: मानक खातों के लिए प्रति फ़ाइल <strong>2 GB</strong> तक, और Telegram Premium ग्राहकों के लिए <strong>4 GB</strong> तक।"
+    },
+    "indexSave": {
+      "saving": "Telegram पर अपडेट की गई फ़ाइल सूची सहेजी जा रही है…",
+      "retrying": "Telegram फ़ाइल-सूची सहेजने को सीमित कर रहा है। {{seconds}}s में स्वतः पुनः प्रयास। आपकी फ़ाइलें सुरक्षित हैं।"
+    },
+    "recovery": {
+      "button": "गायब फ़ाइलें पुनर्स्थापित करें",
+      "title": "फ़ाइलें पुनर्प्राप्त करें",
+      "description": "पुराने इंडेक्स स्नैपशॉट और अपने चैनल में अपलोड की गई फ़ाइलों की जांच करके अपनी ड्राइव से गायब फ़ाइलों को खोजें। आपकी वर्तमान फ़ाइलें सुरक्षित रहेंगी।",
+      "warning": "पुनर्प्राप्त फ़ाइलें आपकी वर्तमान ड्राइव में जोड़ी जाती हैं — कुछ भी हटाया नहीं जाता है।",
+      "scanning": "चैनल इतिहास स्कैन किया जा रहा है…",
+      "empty": "कोई पुनर्प्राप्त करने योग्य फ़ाइल नहीं मिली।",
+      "epochUnknown": "अज्ञात तिथि",
+      "channelFiles": "चैनल इतिहास में मिली फ़ाइलें",
+      "selectAll": "सभी चुनें",
+      "selectNone": "सभी अचयनित करें",
+      "selectedCount": "{{total}} में से {{selected}} चयनित",
+      "filesCount_one": "{{count}} फ़ाइल",
+      "filesCount_other": "{{count}} फ़ाइलें",
+      "restore": "चयनित जोड़ें ({{count}})",
+      "restoring": "फ़ाइलें जोड़ी जा रही हैं…",
+      "restored_one": "आपकी ड्राइव में {{count}} फ़ाइल जोड़ी गई",
+      "restored_other": "आपकी ड्राइव में {{count}} फ़ाइलें जोड़ी गईं",
+      "restoredPartial_one": "{{count}} फ़ाइल जोड़ी गई; {{skipped}} अनुपलब्ध संदेश छोड़ दिया गया",
+      "restoredPartial_other": "{{count}} फ़ाइलें जोड़ी गईं; {{skipped}} अनुपलब्ध संदेश छोड़ दिए गए",
+      "nothingNew": "जोड़ने के लिए कुछ नया नहीं है — वे फ़ाइलें पहले से आपकी ड्राइव में हैं।",
+      "failed": "फ़ाइलें पुनर्स्थापित नहीं की जा सकीं",
+      "cancel": "रद्द करें",
+      "scanningHint": "आपके स्टोरेज चैनल में अनइंडेक्स्ड फ़ाइलों और पुराने कैटलॉग स्नैपशॉट को खोजा जा रहा है…",
+      "rateLimited": "Telegram दर सीमा पूरी हुई — {{seconds}} सेकंड में पुनः प्रयास…"
+    },
+    "channel": {
+      "title": "Telegram स्टोरेज चैनल",
+      "connectedId": "कनेक्टेड चैनल ID: {{id}}",
+      "switchButton": "चैनल बदलें",
+      "switchHint": "यदि आपकी फ़ाइलें किसी अन्य TeleDrive या कस्टम चैनल में हैं, तो नीचे चुनें या उसका लिंक, @username, या -100 ID पेस्ट करें।",
+      "inputPlaceholder": "लिंक, @username, या -100 ID पेस्ट करें",
+      "connectButton": "कनेक्ट करें",
+      "loadingList": "आपके Telegram चैनल लोड हो रहे हैं…",
+      "activeBadge": "सक्रिय",
+      "ownerBadge": "मालिक",
+      "adminBadge": "एडमिन",
+      "switchedToast": "स्टोरेज चैनल बदला गया और फ़ाइलें सिंक हो गईं।",
+      "switchFailed": "स्टोरेज चैनल नहीं बदला जा सका।"
+    }
+  },
+  "about": {
+    "title": "TeleDrive के बारे में",
+    "description": "एप्लिकेशन जानकारी, लाइसेंस और योगदानकर्ता।",
+    "appTitle": "TeleDrive Desktop",
+    "tagline": "आपके अपने निजी Telegram चैनल द्वारा संचालित असीमित व्यक्तिगत क्लाउड स्टोरेज।",
+    "version": "संस्करण {{version}}",
+    "starOnGithub": "GitHub पर Star दें",
+    "githubRepository": "GitHub रिपॉजिटरी",
+    "reportIssue": "समस्या की रिपोर्ट करें",
+    "watchDemo": "Demo देखें",
+    "joinBeta": "Beta Testing में शामिल हों",
+    "website": "आधिकारिक वेबसाइट",
+    "github": "GitHub रिपॉजिटरी",
+    "license": "GPL-3.0 लाइसेंस",
+    "checkForUpdates": "अपडेट के लिए जांचें",
+    "checking": "जांच जारी है…",
+    "upToDate": "आपके पास नवीनतम संस्करण है।",
+    "newVersionAvailable": "एक नया संस्करण उपलब्ध है: {{version}}",
+    "downloadUpdate": "अपडेट डाउनलोड करें",
+    "disclaimer": {
+      "title": "अस्वीकरण",
+      "body": "TeleDrive एक स्वतंत्र ओपन-सोर्स क्लाइंट एप्लिकेशन है और यह Telegram FZ-LLC या इसके किसी सहयोगी द्वारा संबद्ध, अधिकृत, अनुरक्षित, प्रायोजित या समर्थित नहीं है।"
+    },
+    "logoAlt": "TeleDrive लोगो",
+    "summary": "TeleDrive एक ओपन-सोर्स, क्रॉस-प्लेटफ़ॉर्म क्लाउड ड्राइव क्लाइंट है जो Telegram द्वारा संचालित है। यह आपके फ़ाइल संग्रहण को एक निजी Telegram चैनल में मैप करता है और आपकी फ़ाइलों को तेज़ खोज, पूर्वावलोकन और रीयल-टाइम सिंक्रनाइज़ेशन के साथ व्यवस्थित करता है।",
+    "architecture": "चैनल-आधारित क्लाउड स्टोरेज आर्किटेक्चर",
+    "checkingUpdates": "अपडेट की जांच की जा रही है...",
+    "checkUpdates": "अपडेट के लिए जांचें",
+    "toasts": {
+      "openLinkFailed": "लिंक खोलने में विफल।",
+      "upToDate": "आप अप टू डेट हैं!",
+      "latestVersion": "TeleDrive v{{version}} नवीनतम संस्करण है।"
+    }
+  },
+  "encryption": {
+    "title": "ज़ीरो-नॉलेज एन्क्रिप्शन (E2EE)",
+    "description": "Telegram पर भेजने से पहले अपने डिवाइस पर AES-256-GCM से फ़ाइलों को एन्क्रिप्ट करें।",
+    "setupTitle": "अपना एन्क्रिप्शन पासफ़्रेज़ सेट करें",
+    "setupHint": "TeleDrive आपका पासफ़्रेज़ कभी कहीं भेजता नहीं है। खोया हुआ पासफ़्रेज़ वापस नहीं लाया जा सकता।",
+    "newPassphrasePlaceholder": "पासफ़्रेज़ बनाएं (कम से कम 6 अक्षर)",
+    "confirmPassphrasePlaceholder": "पासफ़्रेज़ की पुष्टि करें",
+    "passphrasePlaceholder": "एन्क्रिप्शन पासफ़्रेज़ दर्ज करें",
+    "encryptNewByDefault": "सभी नए अपलोड अपने आप एन्क्रिप्ट करें",
+    "rememberOnDevice": "इस डिवाइस पर कुंजी सुरक्षित याद रखें",
+    "enableButton": "एन्क्रिप्शन सक्षम करें",
+    "statusUnlocked": "एन्क्रिप्शन वॉल्ट अनलॉक है",
+    "statusLocked": "एन्क्रिप्शन वॉल्ट लॉक है",
+    "unlockedSubtitle": "प्रीव्यू और डाउनलोड पर एन्क्रिप्टेड फ़ाइलें अपने आप डिक्रिप्ट होंगी।",
+    "lockedSubtitle": "एन्क्रिप्टेड फ़ाइलें खोलने या अपलोड करने के लिए पासफ़्रेज़ दर्ज करें।",
+    "lockButton": "वॉल्ट लॉक करें",
+    "unlockButton": "अनलॉक करें",
+    "encryptNewTitle": "नए अपलोड एन्क्रिप्ट करें",
+    "encryptNewHelp": "नई फ़ाइलें AES-256-GCM में गुमनाम नाम के साथ अपलोड होती हैं।",
+    "rememberTitle": "इस डिवाइस पर कुंजी याद रखें",
+    "rememberHelp": "TeleDrive खोलने पर वॉल्ट अपने आप अनलॉक हो जाता है।",
+    "on": "सक्षम",
+    "off": "अक्षम",
+    "disableButton": "एन्क्रिप्शन सेटअप अक्षम करें",
+    "disableConfirm": "अक्षम करें",
+    "unlockDialog": {
+      "title": "एन्क्रिप्टेड फ़ाइलें अनलॉक करें",
+      "description": "इस फ़ाइल को अपने डिवाइस पर डिक्रिप्ट करने के लिए अपना E2EE पासफ़्रेज़ दर्ज करें।"
+    },
+    "disableDialog": {
+      "title": "स्थानीय एन्क्रिप्शन वॉल्ट अक्षम करें?",
+      "description": "पहले से एन्क्रिप्टेड फ़ाइलें सुरक्षित रहेंगी और खोलने पर मूल पासफ़्रेज़ माँगेंगी।"
+    },
+    "errors": {
+      "tooShort": "पासफ़्रेज़ कम से कम 6 अक्षरों का होना चाहिए।",
+      "mismatch": "पासफ़्रेज़ मेल नहीं खाते।",
+      "wrongPassphrase": "गलत पासफ़्रेज़। कृपया पुनः प्रयास करें।",
+      "setupFailed": "एन्क्रिप्शन सेट करने में विफल।",
+      "unlockFailed": "वॉल्ट अनलॉक नहीं हो सका।"
+    },
+    "toasts": {
+      "enabled": "ज़ेरो-नॉलेज एन्क्रिप्शन सक्षम किया गया।",
+      "unlocked": "एन्क्रिप्शन वॉल्ट अनलॉक हुआ।",
+      "locked": "एन्क्रिप्शन वॉल्ट लॉक हुआ।",
+      "disabled": "स्थानीय एन्क्रिप्शन सेटअप हटाया गया।"
+    }
+  },
+  "security": {
+    "title": "Security & App Lock",
+    "description": "Protect TeleDrive on this device when you step away.",
+    "enableLock": "Enable App Lock",
+    "enableLockDesc": "Require authentication whenever TeleDrive is opened or idle.",
+    "methodHeader": "Unlock Method",
+    "methods": {
+      "biometricTitle": "Device Password & Biometrics",
+      "biometricDesc": "Unlock using Touch ID, Face ID, Windows Hello, or your computer login password. No new password to memorize.",
+      "biometricRecommended": "Recommended",
+      "customTitle": "Custom TeleDrive Passcode",
+      "customDesc": "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for TeleDrive.",
+      "changePasscode": "Change Passcode"
+    },
+    "cadenceHeader": "Locking Cadence",
+    "cadence": {
+      "title": "Auto-Lock Timeout",
+      "desc": "Automatically lock after a period of inactivity.",
+      "immediate": "Immediately when minimized",
+      "1m": "After 1 minute of inactivity",
+      "5m": "After 5 minutes of inactivity (Recommended)",
+      "15m": "After 15 minutes of inactivity",
+      "1h": "After 1 hour of inactivity",
+      "never": "Never (Only manual lock)"
+    },
+    "options": {
+      "lockOnMinimize": "Lock on Minimize",
+      "lockOnMinimizeDesc": "Lock immediately when the application window is minimized or hidden.",
+      "privacyShield": "Window Privacy Shield",
+      "privacyShieldDesc": "Obfuscate content preview in Mission Control, Alt-Tab, and mobile recents."
+    },
+    "shortcutHint": "Tip: You can quickly lock TeleDrive at any time by pressing Cmd+L (macOS) or Ctrl+L (Windows/Linux).",
+    "toasts": {
+      "enabled": "App lock enabled!",
+      "disabled": "App lock disabled.",
+      "switchedBio": "Using device credentials & biometrics.",
+      "passcodeSaved": "App lock passcode updated successfully!"
+    },
+    "dialog": {
+      "setTitle": "Set App Lock Passcode",
+      "changeTitle": "Change Passcode",
+      "pinHint": "Enter a 4-to-6 digit numeric PIN.",
+      "passphraseHint": "Enter a master passphrase.",
+      "currentPass": "Current Passcode",
+      "newPass": "New Passcode",
+      "confirmPass": "Confirm New Passcode",
+      "cancel": "Cancel",
+      "save": "Save Passcode"
+    },
+    "errors": {
+      "wrongCurrentPass": "Current passcode is incorrect.",
+      "pinFormat": "PIN must be between 4 and 6 digits.",
+      "passphraseLength": "Passphrase must be at least 6 characters.",
+      "mismatch": "Passcodes do not match.",
+      "saveFailed": "Failed to save new passcode."
+    },
+    "lockScreen": {
+      "title": "TeleDrive is Locked",
+      "lockedBadge": "Locked",
+      "touchId": "Unlock with Touch ID",
+      "faceId": "Unlock with Face ID",
+      "windowsHello": "Unlock with Windows Hello",
+      "deviceCreds": "Unlock with Device Password",
+      "biometricHint": "Touch your fingerprint sensor or enter your device password.",
+      "enterPassphrase": "Enter master passphrase",
+      "unlockBtn": "Unlock",
+      "wrongPin": "Incorrect PIN. Please try again.",
+      "wrongPasscode": "Incorrect passcode. Please try again.",
+      "cooldown": "Too many failed attempts. Try again in {{seconds}}s.",
+      "forgot": "Forgot passcode?",
+      "forgotTitle": "Forgot Your Passcode?",
+      "forgotDescription": "To protect your privacy, TeleDrive cannot recover a forgotten passcode. Resetting it will sign you out of this device and remove the lock. All your files and backups remain completely safe and untouched in your Telegram cloud.",
+      "cancel": "Cancel",
+      "resetAndLogout": "Sign Out & Reset Lock"
+    }
+  },
+  "general": {
+    "title": "सामान्य",
+    "description": "कॉन्फ़िगर करें कि TeleDrive आपके कंप्यूटर के साथ कैसे प्रारंभ होता है और सिस्टम ट्रे में कैसे चलता है।",
+    "startup": {
+      "title": "स्टार्टअप और सिस्टम ट्रे",
+      "description": "लॉगिन ऑटोस्टार्ट और बैकग्राउंड ट्रे व्यवहार को स्वतंत्र रूप से नियंत्रित करें।",
+      "launchAtLogin": {
+        "title": "लॉगिन पर लॉन्च करें",
+        "description": "साइन इन करते ही TeleDrive को स्वचालित रूप से शुरू करें ताकि शेड्यूल किए गए बैकअप और फ़ोल्डर सिंक सक्रिय रहें।"
+      },
+      "startMinimized": {
+        "title": "ट्रे में मिनिमाइज़ करके प्रारंभ करें",
+        "description": "लॉन्च होने पर मुख्य विंडो को सिस्टम ट्रे में छिपाकर रखें ताकि आपके डेस्कटॉप में कोई बाधा न आए।"
+      }
+    },
+    "callout": "<strong>बैकग्राउंड ट्रे संचालन:</strong> जब TeleDrive चुपचाप शुरू होता है, तो यह शेड्यूल्ड बैकअप और सिंक के साथ सिस्टम ट्रे में सक्रिय रहता है। विंडो को सामने लाने के लिए ट्रे आइकन पर क्लिक करें या TeleDrive को फिर से खोलें।",
+    "toasts": {
+      "launchAtLoginEnabled": "TeleDrive अब लॉगिन पर स्वचालित रूप से लॉन्च होगा।",
+      "launchAtLoginDisabled": "लॉगिन स्टार्टअप से TeleDrive को हटा दिया गया।",
+      "launchAtLoginFailed": "लॉगिन पर लॉन्च सेटिंग अपडेट नहीं की जा सकी।",
+      "startMinimizedEnabled": "TeleDrive अब सिस्टम ट्रे में मिनिमाइज़ होकर शुरू होगा।",
+      "startMinimizedDisabled": "TeleDrive अब स्टार्टअप पर मुख्य विंडो खोलेगा।",
+      "startMinimizedFailed": "स्टार्टअप विंडो सेटिंग अपडेट नहीं की जा सकी।"
+    },
+    "android": {
+      "description": "अपलोड, डाउनलोड और डिवाइस बैकअप को बैकग्राउंड में विश्वसनीय रूप से चालू रखें।",
+      "cardTitle": "बैकग्राउंड ट्रांसफ़र और बैटरी",
+      "cardDescription": "अनरिस्ट्रिक्टेड बैटरी मोड चालू न होने पर ऐप बदलने या स्क्रीन लॉक करने पर Android ट्रांसफ़र रोक सकता है।",
+      "batteryTitle": "अनरिस्ट्रिक्टेड बैकग्राउंड गतिविधि",
+      "batteryDescription": "TeleDrive को Android Doze से छूट दें ताकि स्क्रीन बंद होने पर भी बड़े अपलोड, डाउनलोड और बैकअप जारी रहें।",
+      "statusUnrestricted": "अनरिस्ट्रिक्टेड",
+      "statusOptimized": "बैटरी ऑप्टिमाइज़्ड",
+      "allowUnrestricted": "अनरिस्ट्रिक्टेड अनुमति दें",
+      "notificationsTitle": "सिस्टम ट्रांसफ़र सूचनाएँ",
+      "notificationsDescription": "Android नोटिफ़िकेशन बार में लाइव अपलोड और डाउनलोड प्रगति दिखाएँ।",
+      "enableNotifications": "सूचनाएँ सक्षम करें",
+      "batteryGrantedToast": "अनरिस्ट्रिक्टेड बैकग्राउंड निष्पादन पहले से सक्षम है।",
+      "batterySettingsOpened": "बैटरी प्रतिबंधों के बिना बैकग्राउंड में चलने की अनुमति दें।",
+      "callout": "<strong>फ़ोरग्राउंड ट्रांसफ़र सेवा:</strong> सक्रिय ट्रांसफ़र और बैकअप Wi-Fi और CPU लॉक के साथ नेटिव Android फ़ोरग्राउंड सेवा में चलते हैं।"
+    },
+    "notifications": {
+      "title": "सिस्टम सूचनाएँ",
+      "sectionDescription": "ट्रांसफ़र और डिवाइस बैकअप के लिए सिस्टम सूचनाएँ कॉन्फ़िगर करें।",
+      "description": "Windows, macOS, Linux, Android और iOS पर ट्रांसफ़र या बैकअप पूरा होने पर नेटिव सूचनाएँ प्राप्त करें।",
+      "statusAllowed": "अनुमत",
+      "statusBlocked": "अवरुद्ध",
+      "statusUnsupported": "अनुपलब्ध",
+      "statusPrompt": "अनुमति आवश्यक",
+      "allowBtn": "सूचनाओं की अनुमति दें",
+      "testBtn": "परीक्षण सूचना भेजें",
+      "enabledTitle": "ट्रांसफ़र और बैकअप अलर्ट",
+      "enabledDescription": "अपलोड, डाउनलोड या शेड्यूल बैकअप पूरा होने या त्रुटि आने पर सिस्टम सूचना भेजें।",
+      "backgroundOnlyTitle": "केवल बैकग्राउंड में सूचित करें",
+      "backgroundOnlyDescription": "जब TeleDrive खुला और सक्रिय हो तो अतिरिक्त सिस्टम बैनर न दिखाएँ।",
+      "testBody": "इस डिवाइस पर सिस्टम सूचनाएँ सक्रिय हैं।",
+      "testSent": "आपके डिवाइस पर परीक्षण सूचना भेजी गई।",
+      "testFailed": "परीक्षण सूचना नहीं भेजी जा सकी। सिस्टम अनुमतियाँ जांचें।",
+      "permissionDeniedToast": "सिस्टम सेटिंग्स में सूचनाएँ अवरुद्ध हैं।"
+    }
+  },
+  "network": {
+    "title": "नेटवर्क और प्रॉक्सी",
+    "dialogTitle": "Telegram प्रॉक्सी सेटअप",
+    "description": "यदि आपके क्षेत्र में Telegram का सीधा कनेक्शन प्रतिबंधित है, तो MTProto, SOCKS5 या HTTP प्रॉक्सी कॉन्फ़िगर करें।",
+    "autoFallbackNote": "कोई कस्टम प्रॉक्सी न होने पर, TeleDrive अपने आप Telegram WebSocket, सीधे MTProto TCP और सिस्टम SOCKS5/HTTP प्रॉक्सी के बीच स्विच करता है।",
+    "desktopOnlyHint": "कस्टम प्रॉक्सी टनल के लिए नेटिव TeleDrive ऐप (Desktop, Android, या iOS) आवश्यक है।",
+    "status": {
+      "direct": "डायरेक्ट / स्वचालित रूट",
+      "testing": "प्रॉक्सी कनेक्शन जाँचा जा रहा है…",
+      "connected": "{{protocol}} प्रॉक्सी सक्रिय"
+    },
+    "linkInput": {
+      "label": "प्रॉक्सी लिंक से तुरंत कनेक्ट करें",
+      "placeholder": "tg://proxy?server=...&port=...&secret=... या t.me/proxy...",
+      "hint": "tg://proxy, t.me/proxy (Fake-TLS सहित), tg://socks, socks5:// और http:// समर्थित हैं।"
+    },
+    "manual": {
+      "toggle": "मैन्युअल सर्वर कॉन्फ़िगरेशन",
+      "protocol": "प्रॉक्सी प्रकार",
+      "host": "सर्वर / होस्टनेम",
+      "port": "पोर्ट",
+      "secret": "MTProto सीक्रेट",
+      "username": "यूज़रनेम (वैकल्पिक)",
+      "password": "पासवर्ड (वैकल्पिक)"
+    },
+    "actions": {
+      "paste": "प्रॉक्सी लिंक पेस्ट करें",
+      "connect": "जाँचें और कनेक्ट करें",
+      "testAndSave": "जाँचें और सहेजें",
+      "useDirect": "डायरेक्ट उपयोग करें",
+      "saveAnyway": "फिर भी सहेजें"
+    },
+    "toasts": {
+      "connectedWithLatency": "प्रॉक्सी कनेक्ट हो गया ({{ms}} ms)",
+      "saved": "प्रॉक्सी सेटिंग्स सहेजी गईं",
+      "clipboardEmpty": "फ़ील्ड में प्रॉक्सी लिंक पेस्ट करें।",
+      "directRestored": "वापस डायरेक्ट कनेक्शन पर स्विच किया गया"
+    },
+    "errors": {
+      "linkRequired": "पहले प्रॉक्सी लिंक पेस्ट करें।",
+      "invalidLink": "अमान्य प्रॉक्सी लिंक।",
+      "invalidFields": "सर्वर, पोर्ट और सीक्रेट जांचें।",
+      "saveFailed": "प्रॉक्सी लागू नहीं हो सका।",
+      "clearFailed": "प्रॉक्सी बंद नहीं हो सका।"
+    }
+  }
+}

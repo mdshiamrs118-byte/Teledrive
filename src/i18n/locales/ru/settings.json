@@ -1,0 +1,525 @@
+{
+  "page": {
+    "title": "Настройки",
+    "backToDrive": "Вернуться на диск"
+  },
+  "nav": {
+    "account": "Аккаунт Telegram",
+    "backup": "Резервное копирование",
+    "appearance": "Внешний вид",
+    "language": "Язык",
+    "storage": "Хранилище",
+    "about": "О программе",
+    "encryption": "Шифрование",
+    "security": "Security & App Lock",
+    "general": "Общие",
+    "network": "Сеть и прокси"
+  },
+  "language": {
+    "title": "Язык",
+    "description": "Выберите язык интерфейса TeleDrive, меню и уведомлений.",
+    "activeLanguage": "Текущий язык",
+    "cardDescription": "Выберите предпочитаемый язык. Изменения вступают в силу немедленно.",
+    "callout": "<strong>Мгновенная синхронизация:</strong> TeleDrive сохраняет ваш выбор языка локально и автоматически применяет его во всех окнах и сессиях."
+  },
+  "logout": {
+    "button": "Выйти",
+    "title": "Выход из аккаунта",
+    "description": "Вы выйдете из своего аккаунта Telegram. Ваши файлы останутся в безопасности в вашем приватном канале хранилища.",
+    "cancel": "Отмена",
+    "confirm": "Выйти",
+    "loggingOut": "Выход…"
+  },
+  "account": {
+    "title": "Аккаунт Telegram",
+    "description": "Управление подключенными учетными данными Telegram и каналом облачного хранилища.",
+    "notConnected": {
+      "title": "Не подключено",
+      "description": "Подключите свой аккаунт Telegram, чтобы начать сохранять неограниченное количество файлов в личном хранилище.",
+      "connect": "Подключить аккаунт Telegram"
+    },
+    "activeSession": "Активная сессия",
+    "connectedVia": "Подключено через клиент Telegram MTProto",
+    "disconnect": "Отключить аккаунт",
+    "channel": {
+      "title": "Активный канал хранилища",
+      "description": "Ваши файлы, папки и метаданные надежно хранятся в этом приватном канале.",
+      "name": "Название канала",
+      "id": "ID канала Telegram",
+      "loading": "Загрузка...",
+      "copyId": "Скопировать ID канала"
+    },
+    "syncing": "Синхронизация...",
+    "syncNow": "Синхронизировать сейчас",
+    "switchChannel": "Сменить канал",
+    "architecture": "<strong>Децентрализованное облачное хранилище:</strong> Ваши файлы загружаются в виде документов прямо в ваш приватный канал Telegram. TeleDrive хранит индексированный манифест, закрепленный в этом канале, поэтому папки и файлы синхронизируются автоматически.",
+    "switchDialog": {
+      "title": "Сменить канал хранилища",
+      "description": "Выберите другой приватный канал Telegram для использования с файлами TeleDrive.",
+      "warning": "<strong>Внимание:</strong> Смена канала хранилища сбрасывает локальный кэш. TeleDrive выполнит поиск существующего манифеста в выбранном канале или создаст новый.",
+      "cancel": "Отмена",
+      "confirm": "Подтвердить",
+      "selectDescription": "Выберите канал с правами администратора или введите ID общего канала."
+    },
+    "toasts": {
+      "channelIdCopied": "ID канала скопирован в буфер обмена",
+      "syncSuccess": "Файлы успешно синхронизированы!",
+      "alreadyUpToDate": "Ваш диск уже синхронизирован.",
+      "syncFailed": "Сбой синхронизации",
+      "disconnected": "Аккаунт Telegram успешно отключен.",
+      "disconnectFailed": "Не удалось отключить аккаунт.",
+      "channelReset": "Канал хранилища сброшен. Перезапустите приложение для повторной привязки.",
+      "channelResetFailed": "Не удалось сбросить канал хранилища.",
+      "transfersInProgress": "Дождитесь завершения текущих передач или бэкапа перед сменой аккаунта.",
+      "switchedAccount": "Переключено на {{account}}",
+      "switchFailed": "Не удалось переключить аккаунт Telegram.",
+      "switchedAfterSignOut": "Выход выполнен; переключено на {{account}}",
+      "removedAccount": "{{account}} удалён"
+    },
+    "accounts": {
+      "title": "Подключённые аккаунты",
+      "description": "Добавляйте несколько аккаунтов Telegram и переключайтесь между ними и их дисками в один клик.",
+      "add": "Добавить аккаунт",
+      "switch": "Переключить",
+      "switching": "Переключение…",
+      "remove": "Удалить аккаунт",
+      "removeShort": "Удалить",
+      "sharedChannelTip": "Чтобы использовать один общий канал с двух аккаунтов (например, Premium для загрузок до 4 ГБ и обычный аккаунт), назначьте оба аккаунта администраторами одного канала и привяжите его ниже."
+    }
+  },
+  "backup": {
+    "title": "Резервное копирование устройства",
+    "description": "Выберите папки на этом компьютере для автоматического дублирования в приватное облачное хранилище Telegram.",
+    "folders": {
+      "title": "Исходные папки",
+      "saving": "сохранение…",
+      "description": "Папки зеркалируются в резервной копии устройства и поддерживаются в синхронизированном состоянии. Сохраняется автоматически.",
+      "empty": "Папки еще не добавлены. Нажмите «Добавить папку» ниже.",
+      "add": "Добавить папку",
+      "pickerTitle": "Выберите папку для резервного копирования"
+    },
+    "excludes": {
+      "title": "Шаблоны исключений",
+      "description": "Шаблоны glob относительно исходной папки. Поддерживаются <code>*</code>, <code>**</code> и <code>?</code>. Примеры: <code>node_modules</code>, <code>*.tmp</code>.",
+      "empty": "Исключения отсутствуют. Все файлы в исходных папках будут скопированы.",
+      "placeholder": "например, *.tmp или node_modules",
+      "add": "Добавить"
+    },
+    "remove": "Удалить {{item}}",
+    "cadence": {
+      "title": "Частота резервного копирования",
+      "active": "Активно",
+      "description": "Как часто TeleDrive должен повторно сканировать исходные папки. Загружаются только измененные файлы.",
+      "off": "Выключено",
+      "every6h": "Каждые 6 часов",
+      "every12h": "Каждые 12 часов",
+      "every24h": "Каждые 24 часа",
+      "onChange": "При изменении файлов"
+    },
+    "lastBackup": "Последнее копирование:",
+    "lastBackupAgo": "{{time}} назад",
+    "never": "Никогда",
+    "lastResult": {
+      "uploaded_one": "{{count}} загружен, ",
+      "uploaded_other": "{{count}} загружено, ",
+      "unchanged_one": "{{count}} без изменений, ",
+      "unchanged_other": "{{count}} без изменений, ",
+      "failed_one": "{{count}} с ошибкой",
+      "failed_other": "{{count}} с ошибками",
+      "deleted_one": "{{count}} удалён с диска",
+      "deleted_other": "Удалено с диска: {{count}}"
+    },
+    "progressHint": "Следите за прогрессом в правом нижнем углу.",
+    "cancel": "Отмена",
+    "running": "Резервное копирование…",
+    "runNow": "Запустить резервное копирование сейчас",
+    "howItWorks": "<strong>Как работает резервное копирование:</strong> TeleDrive сканирует выбранные папки, сравнивает их с локальным манифестом и отправляет только новые или измененные файлы.",
+    "viewBackups": "Просмотреть копии",
+    "toasts": {
+      "maxFolders_one": "Максимум {{count}} исходная папка.",
+      "maxFolders_other": "Максимум {{count}} исходных папок.",
+      "maxExcludes_one": "Максимум {{count}} шаблон исключения.",
+      "maxExcludes_other": "Максимум {{count}} шаблонов исключений.",
+      "pickerFailed": "Не удалось открыть выбор папки",
+      "noFolders": "Сначала выберите хотя бы одну папку"
+    },
+    "lastAttempt": "Последняя попытка:",
+    "lastAttemptAgo": "{{time}} назад",
+    "runStatus": {
+      "success": "Успешно",
+      "partial": "Завершено с предупреждениями",
+      "failed": "Сбой",
+      "cancelled": "Отменено — возобновится при следующем запуске"
+    },
+    "missingRoots_one": "{{count}} исходная папка недоступна. Остальные папки скопированы.",
+    "missingRoots_other": "{{count}} исходных папок недоступно. Остальные папки скопированы.",
+    "editFolders": "Изменить папки",
+    "autoDelete": {
+      "title": "Удалять с диска после резервного копирования",
+      "description": "После каждого резервного копирования файлы из ваших папок, уже надёжно сохранённые в Telegram, удаляются с этого компьютера. Затрагиваются только файлы из папок, указанных выше; файл, изменённый после загрузки, остаётся на диске до следующего копирования.",
+      "activeWarning": "Включено: сохранённые файлы удаляются с этого компьютера. При необходимости восстановите их через TeleDrive.",
+      "confirmTitle": "Удалить сохранённые файлы с этого компьютера?",
+      "confirmBody": "Начиная со следующего резервного копирования, каждый файл в этих папках, уже находящийся в Telegram, будет удалён с диска. TeleDrive не сможет это отменить: единственная копия останется в Telegram.",
+      "confirm": "Включить и удалить",
+      "cancel": "Отмена"
+    },
+    "waitingTelegram": "Ожидание Telegram до {{time}} (осталось {{remaining}}). Резервное копирование продолжится само.",
+    "manifestCorrupt": "Журнал резервного копирования этого устройства повреждён, поэтому копирование приостановлено.",
+    "rebuildManifest": "Восстановить из Telegram",
+    "rebuildManifestDone": "Журнал восстановлен. Файлы, уже находящиеся в Telegram, будут связаны заново без повторной загрузки.",
+    "rebuildManifestFailed": "Не удалось восстановить журнал резервного копирования.",
+    "watch": {
+      "error": "Отслеживание папок не работает. Изменения будут обнаружены при периодической проверке.",
+      "degraded_one": "Папка не отслеживается ({{count}}): отсутствует или недоступна. Повтор каждые 5 минут.",
+      "degraded_other": "Папки не отслеживаются ({{count}}): отсутствуют или недоступны. Повтор каждые 5 минут.",
+      "nextRetry": "Некоторые файлы не отправлены. Следующая автоматическая попытка в {{time}}."
+    }
+  },
+  "appearance": {
+    "title": "Внешний вид",
+    "description": "Настройте внешний вид интерфейса и цветовую тему TeleDrive.",
+    "themeMode": {
+      "title": "Режим темы",
+      "description": "Выберите светлую, тёмную или системную тему оформления TeleDrive."
+    },
+    "themes": {
+      "light": {
+        "label": "Светлая",
+        "description": "Чистая высококонтрастная светлая тема в стиле Google Drive"
+      },
+      "dark": {
+        "label": "Тёмная",
+        "description": "Стильная тёмная тема, оптимизированная для условий слабого освещения"
+      },
+      "system": {
+        "label": "Системная",
+        "description": "Автоматически повторяет тему вашей операционной системы"
+      }
+    },
+    "callout": "<strong>Синхронизация темы:</strong> TeleDrive использует тщательно подобранную палитру цветов HSL в светлом (`#F8FAFD`) и тёмном (`#131314`) режимах, обеспечивая высокую контрастность и снижая нагрузку на глаза."
+  },
+  "storage": {
+    "title": "Хранилище",
+    "description": "Отслеживайте занятое пространство в Telegram, активные файлы и корзину.",
+    "totalUsed": "Всего занято в хранилище",
+    "calculating": "Вычисление…",
+    "ofUnlimited": "из неограниченного",
+    "unlimitedBadge": "Неограниченное облачное хранилище",
+    "meterLabel": "Хранилище канала Telegram (неограниченно)",
+    "stats": {
+      "files": "Файлов сохранено",
+      "folders": "Папок создано",
+      "trash": "Объектов в корзине"
+    },
+    "recalculating": "Пересчет…",
+    "recalculate": "Пересчитать размер",
+    "info": {
+      "noLimit": "Telegram не устанавливает ограничений на общий объем данных, хранящихся в приватных каналах.",
+      "fileLimits": "Ограничения на один файл: до <strong>2 ГБ</strong> для обычных аккаунтов и до <strong>4 ГБ</strong> для подписчиков Telegram Premium."
+    },
+    "toasts": {
+      "channelNotInitialised": "Канал хранилища еще не инициализирован.",
+      "refreshed": "Данные хранилища обновлены из Telegram.",
+      "refreshFailed": "Не удалось обновить данные хранилища.",
+      "indexIncomplete": "Не удалось проверить полный индекс. Кэшированные файлы по-прежнему отображаются; изменения приостановлены."
+    },
+    "indexSave": {
+      "saving": "Сохранение обновленного списка файлов в Telegram…",
+      "retrying": "Telegram ограничивает скорость сохранения. Автоповтор через {{seconds}}с. Ваши файлы в безопасности."
+    },
+    "recovery": {
+      "button": "Восстановить отсутствующие файлы",
+      "title": "Восстановление файлов",
+      "description": "Найдите отсутствующие файлы, проверив старые снимки индекса и файлы, загруженные в ваш канал.",
+      "warning": "Восстановленные файлы добавляются на ваш текущий диск — ничего не удаляется.",
+      "scanning": "Сканирование истории канала…",
+      "empty": "Восстанавливаемые файлы не найдены.",
+      "epochUnknown": "Неизвестная дата",
+      "channelFiles": "Файлы, найденные в истории канала",
+      "selectAll": "Выбрать все",
+      "selectNone": "Снять выбор",
+      "selectedCount": "Выбрано {{selected}} из {{total}}",
+      "filesCount_one": "{{count}} файл",
+      "filesCount_other": "{{count}} файлов",
+      "restore": "Добавить выбранные ({{count}})",
+      "restoring": "Добавление файлов…",
+      "restored_one": "Добавлен {{count}} файл на ваш диск",
+      "restored_other": "Добавлено {{count}} файлов на ваш диск",
+      "restoredPartial_one": "Добавлен {{count}} файл; {{skipped}} отсутствующее сообщение пропущено",
+      "restoredPartial_other": "Добавлено {{count}} файлов; {{skipped}} отсутствующих сообщений пропущено",
+      "nothingNew": "Нечего добавлять — эти файлы уже есть на вашем диске.",
+      "failed": "Не удалось восстановить файлы",
+      "cancel": "Отмена",
+      "scanningHint": "Поиск неиндексированных файлов и старых снимков каталога в вашем канале хранения…",
+      "rateLimited": "Достигнут лимит Telegram — повторная попытка через {{seconds}}с…"
+    },
+    "channel": {
+      "title": "Канал хранения Telegram",
+      "connectedId": "ID подключённого канала: {{id}}",
+      "switchButton": "Сменить канал",
+      "switchHint": "Если файлы находятся в другом канале TeleDrive или другом вашем канале, выберите его ниже или вставьте ссылку, @username или -100 ID.",
+      "inputPlaceholder": "Вставьте ссылку, @username или -100 ID",
+      "connectButton": "Подключить",
+      "loadingList": "Загрузка ваших каналов Telegram…",
+      "activeBadge": "Активен",
+      "ownerBadge": "Владелец",
+      "adminBadge": "Админ",
+      "switchedToast": "Канал переключён, файлы синхронизированы.",
+      "switchFailed": "Не удалось переключить канал хранения."
+    }
+  },
+  "about": {
+    "title": "О программе TeleDrive",
+    "description": "Узнайте больше о приложении, обновлениях и проекте с открытым исходным кодом.",
+    "logoAlt": "Логотип TeleDrive",
+    "tagline": "Клиент виртуального облачного хранилища на базе Telegram",
+    "summary": "TeleDrive — это кроссплатформенный клиент облачного хранилища с открытым исходным кодом на базе Telegram. Он связывает ваше хранилище с приватным каналом Telegram и организует файлы в удобный иерархический диск с быстрым поиском, встроенным предпросмотром и синхронизацией в реальном времени.",
+    "starOnGithub": "Поставить звезду на GitHub",
+    "githubRepository": "Репозиторий на GitHub",
+    "reportIssue": "Сообщить об ошибке",
+    "watchDemo": "Смотреть демо",
+    "joinBeta": "Вступить в бета-тест",
+    "website": "Официальный сайт",
+    "architecture": "Архитектура облачного хранилища на основе каналов",
+    "checkingUpdates": "Проверка обновлений...",
+    "checkUpdates": "Проверить обновления",
+    "disclaimer": {
+      "title": "Отказ от ответственности",
+      "body": "TeleDrive является независимым приложением с открытым исходным кодом и не связан, не авторизован, не поддерживается и не одобряется Telegram FZ-LLC или ее дочерними компаниями."
+    },
+    "toasts": {
+      "openLinkFailed": "Не удалось открыть ссылку.",
+      "upToDate": "У вас установлена последняя версия!",
+      "latestVersion": "TeleDrive v{{version}} — самая актуальная версия."
+    }
+  },
+  "encryption": {
+    "title": "Сквозное шифрование (E2EE)",
+    "description": "Локальное шифрование AES-256-GCM перед отправкой в Telegram — содержимое недоступно в канале.",
+    "setupTitle": "Задайте пароль шифрования",
+    "setupHint": "TeleDrive не отправляет и не хранит ваш пароль удалённо. Сохраните копию — восстановление невозможно.",
+    "newPassphrasePlaceholder": "Создайте пароль (минимум 6 символов)",
+    "confirmPassphrasePlaceholder": "Подтвердите пароль",
+    "passphrasePlaceholder": "Введите пароль шифрования",
+    "encryptNewByDefault": "Автоматически шифровать все новые загрузки",
+    "rememberOnDevice": "Запомнить ключ на этом устройстве",
+    "enableButton": "Включить шифрование",
+    "statusUnlocked": "Хранилище ключей разблокировано",
+    "statusLocked": "Хранилище ключей заблокировано",
+    "unlockedSubtitle": "Зашифрованные файлы расшифровываются локально при просмотре и скачивании.",
+    "lockedSubtitle": "Введите пароль для доступа или загрузки зашифрованных файлов.",
+    "lockButton": "Заблокировать",
+    "unlockButton": "Разблокировать",
+    "encryptNewTitle": "Шифровать новые загрузки",
+    "encryptNewHelp": "Файлы загружаются в контейнере AES-256-GCM с анонимным именем.",
+    "rememberTitle": "Запомнить ключ на устройстве",
+    "rememberHelp": "Автоматически разблокирует хранилище при запуске TeleDrive.",
+    "on": "Вкл",
+    "off": "Выкл",
+    "disableButton": "Отключить локальное шифрование",
+    "disableConfirm": "Отключить",
+    "unlockDialog": {
+      "title": "Разблокировка файлов",
+      "description": "Введите пароль E2EE для локальной расшифровки файла."
+    },
+    "disableDialog": {
+      "title": "Отключить локальное хранилище ключей?",
+      "description": "Уже зашифрованные файлы в Telegram останутся защищёнными и потребуют прежний пароль при открытии."
+    },
+    "errors": {
+      "tooShort": "Пароль должен содержать не менее 6 символов.",
+      "mismatch": "Пароли не совпадают.",
+      "wrongPassphrase": "Неверный пароль. Попробуйте ещё раз.",
+      "setupFailed": "Не удалось настроить шифрование.",
+      "unlockFailed": "Не удалось разблокировать хранилище."
+    },
+    "toasts": {
+      "enabled": "Сквозное шифрование (E2EE) включено.",
+      "unlocked": "Хранилище ключей разблокировано.",
+      "locked": "Хранилище ключей заблокировано.",
+      "disabled": "Локальная конфигурация шифрования удалена."
+    }
+  },
+  "security": {
+    "title": "Security & App Lock",
+    "description": "Protect TeleDrive on this device when you step away.",
+    "enableLock": "Enable App Lock",
+    "enableLockDesc": "Require authentication whenever TeleDrive is opened or idle.",
+    "methodHeader": "Unlock Method",
+    "methods": {
+      "biometricTitle": "Device Password & Biometrics",
+      "biometricDesc": "Unlock using Touch ID, Face ID, Windows Hello, or your computer login password. No new password to memorize.",
+      "biometricRecommended": "Recommended",
+      "customTitle": "Custom TeleDrive Passcode",
+      "customDesc": "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for TeleDrive.",
+      "changePasscode": "Change Passcode"
+    },
+    "cadenceHeader": "Locking Cadence",
+    "cadence": {
+      "title": "Auto-Lock Timeout",
+      "desc": "Automatically lock after a period of inactivity.",
+      "immediate": "Immediately when minimized",
+      "1m": "After 1 minute of inactivity",
+      "5m": "After 5 minutes of inactivity (Recommended)",
+      "15m": "After 15 minutes of inactivity",
+      "1h": "After 1 hour of inactivity",
+      "never": "Never (Only manual lock)"
+    },
+    "options": {
+      "lockOnMinimize": "Lock on Minimize",
+      "lockOnMinimizeDesc": "Lock immediately when the application window is minimized or hidden.",
+      "privacyShield": "Window Privacy Shield",
+      "privacyShieldDesc": "Obfuscate content preview in Mission Control, Alt-Tab, and mobile recents."
+    },
+    "shortcutHint": "Tip: You can quickly lock TeleDrive at any time by pressing Cmd+L (macOS) or Ctrl+L (Windows/Linux).",
+    "toasts": {
+      "enabled": "App lock enabled!",
+      "disabled": "App lock disabled.",
+      "switchedBio": "Using device credentials & biometrics.",
+      "passcodeSaved": "App lock passcode updated successfully!"
+    },
+    "dialog": {
+      "setTitle": "Set App Lock Passcode",
+      "changeTitle": "Change Passcode",
+      "pinHint": "Enter a 4-to-6 digit numeric PIN.",
+      "passphraseHint": "Enter a master passphrase.",
+      "currentPass": "Current Passcode",
+      "newPass": "New Passcode",
+      "confirmPass": "Confirm New Passcode",
+      "cancel": "Cancel",
+      "save": "Save Passcode"
+    },
+    "errors": {
+      "wrongCurrentPass": "Current passcode is incorrect.",
+      "pinFormat": "PIN must be between 4 and 6 digits.",
+      "passphraseLength": "Passphrase must be at least 6 characters.",
+      "mismatch": "Passcodes do not match.",
+      "saveFailed": "Failed to save new passcode."
+    },
+    "lockScreen": {
+      "title": "TeleDrive is Locked",
+      "lockedBadge": "Locked",
+      "touchId": "Unlock with Touch ID",
+      "faceId": "Unlock with Face ID",
+      "windowsHello": "Unlock with Windows Hello",
+      "deviceCreds": "Unlock with Device Password",
+      "biometricHint": "Touch your fingerprint sensor or enter your device password.",
+      "enterPassphrase": "Enter master passphrase",
+      "unlockBtn": "Unlock",
+      "wrongPin": "Incorrect PIN. Please try again.",
+      "wrongPasscode": "Incorrect passcode. Please try again.",
+      "cooldown": "Too many failed attempts. Try again in {{seconds}}s.",
+      "forgot": "Forgot passcode?",
+      "forgotTitle": "Forgot Your Passcode?",
+      "forgotDescription": "To protect your privacy, TeleDrive cannot recover a forgotten passcode. Resetting it will sign you out of this device and remove the lock. All your files and backups remain completely safe and untouched in your Telegram cloud.",
+      "cancel": "Cancel",
+      "resetAndLogout": "Sign Out & Reset Lock"
+    }
+  },
+  "general": {
+    "title": "Общие",
+    "description": "Настройте автозапуск TeleDrive при входе в систему и работу в системном трее.",
+    "startup": {
+      "title": "Запуск и системный трей",
+      "description": "Независимое управление автозапуском при входе и тихим запуском в фоновом режиме.",
+      "launchAtLogin": {
+        "title": "Запускать при входе в систему",
+        "description": "Автоматически запускает TeleDrive при входе, чтобы запланированные резервные копии и синхронизация работали без сбоев."
+      },
+      "startMinimized": {
+        "title": "Запускать свернутым в трей",
+        "description": "Скрывает главное окно в системном трее при запуске, не отвлекая вас от рабочего стола."
+      }
+    },
+    "callout": "<strong>Фоновая работа в трее:</strong> При тихом запуске TeleDrive остается активным в системном трее, выполняя резервное копирование и синхронизацию. Нажмите на значок в трее или запустите TeleDrive снова, чтобы открыть окно.",
+    "toasts": {
+      "launchAtLoginEnabled": "TeleDrive будет запускаться автоматически при входе в систему.",
+      "launchAtLoginDisabled": "TeleDrive удален из автозагрузки.",
+      "launchAtLoginFailed": "Не удалось обновить настройку автозапуска.",
+      "startMinimizedEnabled": "TeleDrive будет запускаться свернутым в системный трей.",
+      "startMinimizedDisabled": "При запуске TeleDrive будет открывать главное окно.",
+      "startMinimizedFailed": "Не удалось обновить настройку окна при запуске."
+    },
+    "android": {
+      "description": "Поддерживайте стабильную работу загрузок, скачиваний и резервного копирования в фоновом режиме.",
+      "cardTitle": "Фоновые передачи и батарея",
+      "cardDescription": "Android может приостанавливать передачи при переключении приложений или блокировке экрана без неограниченного режима батареи.",
+      "batteryTitle": "Работа в фоне без ограничений",
+      "batteryDescription": "Исключите TeleDrive из режима Android Doze, чтобы крупные передачи и бэкапы продолжались при выключенном экране.",
+      "statusUnrestricted": "Без ограничений",
+      "statusOptimized": "Энергосбережение",
+      "allowUnrestricted": "Разрешить без ограничений",
+      "notificationsTitle": "Системные уведомления о передачах",
+      "notificationsDescription": "Показывать прогресс в шторке уведомлений Android и поддерживать фоновую синхронизацию.",
+      "enableNotifications": "Включить уведомления",
+      "batteryGrantedToast": "Фоновая работа без ограничений уже включена.",
+      "batterySettingsOpened": "Разрешите TeleDrive работать в фоне без ограничений батареи.",
+      "callout": "<strong>Фоновая служба Android:</strong> Активные передачи и резервное копирование работают через нативный Foreground Service с удержанием Wi-Fi и CPU."
+    },
+    "notifications": {
+      "title": "Системные уведомления",
+      "sectionDescription": "Настройте системные уведомления для передач и резервных копий.",
+      "description": "Получайте системные уведомления в Windows, macOS, Linux, Android и iOS по завершении передач или бэкапов.",
+      "statusAllowed": "Разрешены",
+      "statusBlocked": "Заблокированы",
+      "statusUnsupported": "Недоступно",
+      "statusPrompt": "Нужно разрешение",
+      "allowBtn": "Разрешить уведомления",
+      "testBtn": "Тест уведомления",
+      "enabledTitle": "Уведомления о передачах и копиях",
+      "enabledDescription": "Отправлять системное уведомление при завершении или ошибке загрузки, скачивания или бэкапа.",
+      "backgroundOnlyTitle": "Уведомлять только в фоне",
+      "backgroundOnlyDescription": "Не показывать системные баннеры, пока окно TeleDrive открыто и активно.",
+      "testBody": "Системные уведомления активны на этом устройстве.",
+      "testSent": "Тестовое уведомление отправлено.",
+      "testFailed": "Не удалось отправить тестовое уведомление. Проверьте разрешения системы.",
+      "permissionDeniedToast": "Уведомления заблокированы в системных настройках."
+    }
+  },
+  "network": {
+    "title": "Сеть и прокси",
+    "dialogTitle": "Настройка прокси Telegram",
+    "description": "Укажите прокси MTProto, SOCKS5 или HTTP, если прямое подключение к Telegram ограничено в вашем регионе.",
+    "autoFallbackNote": "Без пользовательского прокси TeleDrive автоматически переключается между WebSocket, прямым MTProto TCP и системным SOCKS5/HTTP.",
+    "desktopOnlyHint": "Пользовательские прокси работают только в нативном приложении TeleDrive.",
+    "status": {
+      "direct": "Прямое / автоподключение",
+      "testing": "Проверка прокси…",
+      "connected": "Прокси {{protocol}} активен"
+    },
+    "linkInput": {
+      "label": "Быстрое подключение по ссылке",
+      "placeholder": "tg://proxy?server=...&port=...&secret=... или t.me/proxy...",
+      "hint": "Поддерживаются tg://proxy, t.me/proxy (включая Fake-TLS), tg://socks, socks5:// и http://."
+    },
+    "manual": {
+      "toggle": "Ручная настройка сервера",
+      "protocol": "Тип прокси",
+      "host": "Сервер / Хост",
+      "port": "Порт",
+      "secret": "Секрет MTProto",
+      "username": "Логин (необязательно)",
+      "password": "Пароль (необязательно)"
+    },
+    "actions": {
+      "paste": "Вставить ссылку",
+      "connect": "Проверить и подключить",
+      "testAndSave": "Проверить и сохранить",
+      "useDirect": "Отключить прокси",
+      "saveAnyway": "Сохранить всё равно"
+    },
+    "toasts": {
+      "connectedWithLatency": "Прокси подключён ({{ms}} мс)",
+      "saved": "Настройки прокси сохранены",
+      "clipboardEmpty": "Вставьте ссылку прокси в поле.",
+      "directRestored": "Восстановлено прямое подключение"
+    },
+    "errors": {
+      "linkRequired": "Сначала вставьте ссылку прокси.",
+      "invalidLink": "Некорректная ссылка прокси.",
+      "invalidFields": "Проверьте адрес, порт и секрет.",
+      "saveFailed": "Не удалось применить настройки прокси.",
+      "clearFailed": "Не удалось отключить прокси."
+    }
+  }
+}

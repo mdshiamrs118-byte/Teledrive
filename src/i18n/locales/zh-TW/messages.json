@@ -1,0 +1,93 @@
+{
+  "common": {
+    "unknownError": "未知錯誤"
+  },
+  "bootstrap": {
+    "status": {
+      "connecting": "正在連線到Telegram...",
+      "verifyingChannel": "正在驗證安全儲存通道...",
+      "loadingIndex": "正在載入檔案後設資料索引...",
+      "recoveryScan": "正在驗證您的檔案（恢復掃描）...",
+      "initializingView": "正在初始化本地儲存檢視...",
+      "indexIncomplete": "無法驗證雲端硬碟索引 — 變更已暫停。"
+    }
+  },
+  "backup": {
+    "errors": {
+      "noFolders": "首先在“設定”→“裝置備份”中至少選擇一個資料夾。",
+      "channelNotReady": "儲存通道未準備好。請完成首次登入。",
+      "clientUnreachable": "Telegram 客戶端無法訪問：{{message}}",
+      "walkerFailed": "Walker失敗：{{message}}",
+      "manifestCorrupt": "備份清單已損毀 - 在經過稽核之前拒絕上傳。",
+      "cancelled": "已被使用者取消。",
+      "sessionExpired": "Telegram會話已過期。在“設定”→“Telegram帳戶”中重新連線您的帳戶，然後再次執行備份。",
+      "rateLimited": "Telegram 要求暫停上傳約 {{minutes}} 分鐘。剩餘檔案稍後將重試。"
+    }
+  },
+  "upload": {
+    "channelNotConfigured": "未配置 Telegram 儲存通道。請檢查設定。",
+    "success": "“{{name}}”上傳成功！",
+    "indexSaveFailed": "“{{name}}”的索引儲存失敗 — 重新整理驅動器。",
+    "failedFallback": "上傳失敗",
+    "failed": "無法上傳“{{name}}”：{{message}}",
+    "emptyFile": "“{{name}}”為空。 Telegram 不支援空檔案（0 位元組）。",
+    "exceedsFreeLimit": "「{{name}}」超過標準 Telegram 帳號約 2 GB 的單一檔案上傳上限（Telegram Premium 最高支援約 4 GB）。",
+    "exceedsPremiumLimit": "「{{name}}」超過 Telegram 約 4 GB 的單一檔案上傳上限。",
+    "duplicateSkipped": "此資料夾中已存在相同內容的「{{name}}」。",
+    "scanningFolders": "正在掃描資料夾…",
+    "scanFailed": "無法讀取拖放的檔案或資料夾。",
+    "nothingToUpload": "找不到可上傳的檔案或資料夾。",
+    "skippedUnreadable": "已略過 {{count}} 個無法讀取的項目。",
+    "folderTruncated": "大型資料夾已達掃描上限，部分項目已略過。",
+    "emptyFilesSkipped": "已略過 {{count}} 個空檔案（0 位元組，Telegram 不支援 0 位元組檔案）。"
+  },
+  "download": {
+    "cancelled": "下載已取消。",
+    "progress": "正在下載“{{name}}”... {{percent}}%",
+    "success": "“{{name}}”下載成功！",
+    "failed": "下載檔案失敗。請檢查許可權並重試。",
+    "errors": {
+      "mediaNotFound": "在 Telegram 上找不到目標檔案訊息或媒體。",
+      "mediaFailed": "無法下載媒體。"
+    },
+    "zipEmpty": "所選項目中找不到可下載的檔案。",
+    "zipSuccess": "已成功儲存「{{name}}」！",
+    "zipFailed": "建立 ZIP 壓縮檔失敗。"
+  },
+  "indexQueue": {
+    "rateLimitRetrying": "Telegram 速率限制 — 重試"
+  },
+  "storage": {
+    "saveFailed": "無法將檔案儲存到 {{path}}。請檢查儲存許可權。"
+  },
+  "relativeTime": {
+    "unknown": "未知",
+    "justNow": "現在",
+    "second_one": "{{count}}秒",
+    "second_other": "{{count}} 秒",
+    "minute_one": "{{count}} 分鐘",
+    "minute_other": "{{count}} 分鐘",
+    "hour_one": "{{count}} 小時",
+    "hour_other": "{{count}} 小時",
+    "day_one": "{{count}}天",
+    "day_other": "{{count}} 天",
+    "month_one": "{{count}} 個月",
+    "month_other": "{{count}} 個月",
+    "year_one": "{{count}} 年",
+    "year_other": "{{count}}年"
+  },
+  "indexLoad": {
+    "bannerTitle": "雲端硬碟索引暫時不可用",
+    "bannerBodyCached": "目前顯示本機快取檔案。索引將自動重新驗證——上傳已暫停，直到驗證成功。",
+    "bannerBodyEmpty": "TeleDrive 無法存取或驗證雲端硬碟索引。這通常是暫時性網路問題，請點選重試。",
+    "retry": "重試",
+    "retrying": "重試中...",
+    "changesPaused": "雲端硬碟索引尚未就緒。變更已暫停。",
+    "reason": {
+      "not_found": "無法從可用的頻道訊息組建索引。",
+      "partial_manifest": "最新索引不完整——部分區塊訊息可能遺失。",
+      "timeout": "Telegram 回應逾時，請檢查您的網路連線。",
+      "network": "無法連線至儲存頻道，請檢查您的網路連線。"
+    }
+  }
+}

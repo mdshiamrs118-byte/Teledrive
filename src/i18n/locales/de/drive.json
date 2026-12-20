@@ -1,0 +1,162 @@
+{
+  "logoAlt": "TeleDrive-Logo",
+  "actions": {
+    "close": "Schließen"
+  },
+  "splash": {
+    "connecting": "Mit Telegram verbinden..."
+  },
+  "nav": {
+    "myDrive": "Mein Laufwerk",
+    "recent": "Jüngste",
+    "starred": "Mit einem Stern versehen",
+    "archived": "Archiviert",
+    "trash": "Müll",
+    "backups": "Backups",
+    "settings": "Einstellungen"
+  },
+  "header": {
+    "switchToLight": "Wechseln Sie zum Lichtthema",
+    "switchToDark": "Wechseln Sie zum dunklen Thema",
+    "settings": "Einstellungen",
+    "searchPlaceholder": "In Drive suchen"
+  },
+  "indexQueue": {
+    "saveFailedTitle": "Indexspeicherung fehlgeschlagen – klicken Sie, um es erneut zu versuchen",
+    "liveSyncTitle": "Live-Synchronisierung mehrerer Geräte",
+    "backupSnapshotTitle": "Backup-Snapshot läuft",
+    "saveFailed": "Speichern fehlgeschlagen",
+    "retryingIn": "Wiederholen Sie den Vorgang in {{seconds}}s",
+    "synced": "Synchronisiert",
+    "backupInProgress": "Sicherung läuft",
+    "syncing": "Synchronisierung",
+    "retry": "Wiederholen"
+  },
+  "dropOverlay": {
+    "title": "Legen Sie Dateien ab, um sie auf „Mein Laufwerk“ hochzuladen",
+    "description": "Lassen Sie es los, um sofort mit dem Hochladen zu beginnen",
+    "titleWithFolders": "Dateien oder Ordner zum Hochladen ablegen"
+  },
+  "offlineBanner": "Sie sind derzeit offline. Einige Funktionen sind möglicherweise nicht verfügbar.",
+  "shortcuts": {
+    "title": "Tastaturkürzel",
+    "navigationGroup": "Navigation und Suche",
+    "focusSearch": "Fokussuche",
+    "focusSearchKeys": "/ oder {{modKey}}F",
+    "clearSelection": "Klare Auswahl / Unschärfe",
+    "scrollToTop": "Scrollen Sie nach oben",
+    "scrollToBottom": "Scrollen Sie nach unten",
+    "showHelp": "Hilfe zu Verknüpfungen anzeigen",
+    "selectionGroup": "Aktionen bei der Auswahl",
+    "selectAll": "Wählen Sie alle Elemente aus",
+    "moveToTrash": "In den Papierkorb verschieben",
+    "rename": "Element umbenennen",
+    "download": "Datei herunterladen"
+  },
+  "sidebar": {
+    "storage": "Lagerung",
+    "usedOfUnlimited": "<strong>{{size}}</strong> von Unbegrenzt verwendet",
+    "telegramCloudStorage": "Telegram-Cloud-Speicher"
+  },
+  "newMenu": {
+    "ariaLabel": "Neuer Artikel",
+    "new": "Neu",
+    "newFolder": "Neuer Ordner",
+    "fileUpload": "Datei-Upload",
+    "folderUpload": "Ordner hochladen"
+  },
+  "search": {
+    "placeholder": "In Drive suchen",
+    "matchingHeader": "Passende Dateien und Ordner",
+    "folder": "Ordner",
+    "fileIn": "Datei • {{location}}",
+    "noResults": "Keine passenden Dateien gefunden"
+  },
+  "upload": {
+    "failed_one": "{{count}} Upload fehlgeschlagen",
+    "failed_other": "{{count}} Uploads sind fehlgeschlagen",
+    "complete_one": "{{count}} Upload abgeschlossen",
+    "complete_other": "{{count}} Uploads abgeschlossen",
+    "uploadingItems_one": "{{count}} Artikel wird hochgeladen ({{percent}}%)",
+    "uploadingItems_other": "{{count}} Artikel werden hochgeladen ({{percent}} %)",
+    "expand": "Expandieren",
+    "collapse": "Zusammenbruch",
+    "close": "Schließen",
+    "queued": "In der Warteschlange",
+    "uploading": "Hochladen...",
+    "retry": "Upload wiederholen",
+    "remove": "Entfernen",
+    "retryAllFailed": "Fehlgeschlagene wiederholen ({{count}})"
+  },
+  "backup": {
+    "scanning": "Ordner scannen…",
+    "backingUp": "Sichern – {{uploaded}} / {{total}}",
+    "completeUploaded_one": "Sicherung abgeschlossen – {{count}} Datei hochgeladen",
+    "completeUploaded_other": "Sicherung abgeschlossen – {{count}} Dateien hochgeladen",
+    "completeNothingChanged": "Sicherung abgeschlossen – nichts hat sich geändert",
+    "cancelled": "Sicherung abgebrochen",
+    "failed": "Die Sicherung ist fehlgeschlagen",
+    "retryRateLimit": "Wiederholung: {{attempt}}/{{maxAttempts}} – Begrenzung der Telegrammrate, Wartezeit {{seconds}}s",
+    "retryNetwork": "Wiederholung {{attempt}}/{{maxAttempts}} – Netzwerkfehler, Wartezeit {{seconds}}s",
+    "readingFolders": "Ordnerinhalte von der Festplatte lesen",
+    "summaryUploaded_one": "{{count}} hochgeladen",
+    "summaryUploaded_other": "{{count}} hochgeladen",
+    "summaryUnchanged_one": "{{count}} unverändert",
+    "summaryUnchanged_other": "{{count}} unverändert",
+    "summaryFailed_one": "{{count}} fehlgeschlagen",
+    "summaryFailed_other": "{{count}} fehlgeschlagen",
+    "resumeAnytime": "Sie können jederzeit fortfahren.",
+    "dismiss": "Zurückweisen",
+    "partial": "Sicherung mit Warnungen abgeschlossen",
+    "summaryMissing_one": "{{count}} Ordner nicht verfügbar",
+    "summaryMissing_other": "{{count}} Ordner nicht verfügbar",
+    "cancel": "Sicherung abbrechen",
+    "phase": {
+      "connecting": "Verbindung zu Telegram wird hergestellt…",
+      "scanning": "Ordner werden durchsucht…",
+      "comparing": "Änderungen werden geprüft…",
+      "saving": "Backup-Katalog wird gespeichert…"
+    },
+    "comparingProgress": "{{processed}} von {{total}} Dateien geprüft",
+    "catalogRetry": "Telegram verlangt eine Pause – {{remaining}} bis zum nächsten Katalogversuch",
+    "fileTransfer": "Aktuelle Datei: {{percent}} % gesendet",
+    "waitingTelegram": "Warten auf Telegram bis {{time}} (noch {{remaining}}). Das Backup wird automatisch fortgesetzt.",
+    "summaryDeleted_one": "{{count}} von der Festplatte entfernt",
+    "summaryDeleted_other": "{{count}} von der Festplatte entfernt"
+  },
+  "errorBoundary": {
+    "title": "Etwas ist schief gelaufen",
+    "description": "Es ist ein unerwartetes Problem aufgetreten. Bitte laden Sie die Anwendung neu, um fortzufahren.",
+    "reload": "Anwendung neu laden"
+  },
+  "notFound": {
+    "title": "404 – Seite nicht gefunden",
+    "description": "Die gesuchte Seite existiert nicht.",
+    "goToMyDrive": "Gehen Sie zu „Mein Laufwerk“."
+  },
+  "transfers": {
+    "active_one": "{{count}} Übertragung läuft",
+    "active_other": "{{count}} Übertragungen laufen",
+    "complete_one": "{{count}} Übertragung abgeschlossen",
+    "complete_other": "{{count}} Übertragungen abgeschlossen",
+    "failed_one": "{{count}} Übertragung fehlgeschlagen",
+    "failed_other": "{{count}} Übertragungen fehlgeschlagen",
+    "downloads": "Downloads",
+    "uploads": "Uploads",
+    "pause": "Pausieren",
+    "resume": "Fortsetzen",
+    "cancel": "Download abbrechen",
+    "remove": "Entfernen",
+    "downloading": "Wird heruntergeladen",
+    "paused": "Pausiert",
+    "done": "Heruntergeladen",
+    "cancelled": "Abgebrochen",
+    "failedStatus": "Fehlgeschlagen",
+    "retry": "Download wiederholen",
+    "androidBatteryHint": "Uneingeschränkten Akku aktivieren für Hintergrund-Transfers",
+    "androidAllow": "Erlauben",
+    "batchActive": "Hochladen {{done}}/{{total}} ({{percent}}%)",
+    "uploadsBatchHeader": "Uploads ({{done}}/{{total}})",
+    "moreItems": "+{{count}} weitere Elemente in der Warteschlange"
+  }
+}

@@ -1,0 +1,871 @@
+import { getSecret, VAULT_KEY_CHANNEL_ID, channelIdKey } from "../lib/secure/vault";
+import { logger } from "@/lib/logger";
+import {
+  getErrorMessage,
+  normalizeFolderFullPath,
+  normalizeFolderPath,
+  validateFolderName,
+} from "@/lib/utils";
+import {
+  deleteTelegramMessage,
+  folderIdForPath,
+  findFoldersByPath,
+} from "../lib/storage/metadataStore";
+import {
+  applyFolderRename,
+  applyMoveItems,
+  isBackupTargetPath,
+  isFolderEntry as isFolder,
+  getFolderFullPath,
+  isSameOrDescendantPath,
+} from "../lib/files/folderOperations";
+import { useFileStore } from "../stores/fileStore";
+import { useAuthStore } from "../stores/authStore";
+import { TeleFile } from "../lib/types";
+import { toast } from "sonner";
+import { cacheFileOffline, removeOfflineCache } from "../lib/storage/offlineStorage";
+import {
+  clearDeletedMessages,
+  recordDeletedMessages,
+} from "../lib/storage/tombstones";
+import { isBackupItem } from "../lib/backup/visibility";
+import { getFileMessageIds } from "../lib/files/segmentHelpers";
+import { removeManifestEntriesByMessageIds } from "../lib/backup/manifest";
+import { logVaultState } from "../lib/runtime/bridge";
+import {
+  enqueueSave,
+  flushAllQueues,
+  retryQueue,
+  IndexRetryExhaustedError,
+} from "../lib/storage/indexQueue";
+import { IndexNotReadyError, isIndexReady } from "../lib/telegram/indexReadiness";
+import { useCallback, useMemo } from "react";
+import { logEvent } from "../lib/events";
+import i18n from "../i18n";
+import { useTranslation } from "react-i18next";
+
+
+/**
+ * ActionQueue — serializes offline-toggle operations (which touch local FS)
+ * so a single file can't have two concurrent download/remove flows.
+ *
+ * Index writes are no longer serialized here. The IndexQueue owns all
+ * index persistence and coalesces concurrent actions automatically.
+ */
+class ActionQueue {
+  private queue: (() => Promise<any>)[] = [];
+  private running = false;
+
+  async enqueue<T>(task: () => Promise<T>): Promise<T> {
+    return new Promise<T>((resolve, reject) => {
+      this.queue.push(async () => {
+        try {
+          const res = await task();
+          resolve(res);
+        } catch (err) {
+          reject(err);
+        }
+      });
+      this.process();
+    });
+  }
+
+  private async process() {
+    if (this.running) return;
+    this.running = true;
+    useFileStore.getState().setIsOperating(true);
+
+    try {
+      while (this.queue.length > 0) {
+        const task = this.queue.shift();
+        if (task) {
+          try {
+            await task();
+          } catch (err) {
+            logger.error("Error executing queued task:", err);
+          }
+        }
+      }
+    } finally {
+      this.running = false;
+      useFileStore.getState().setIsOperating(false);
+    }
+  }
+}
+
+const fileActionQueue = new ActionQueue();
+
+function matchesSingleFileOrSubtree(candidate: TeleFile, target: TeleFile): boolean {
+  if (candidate.id === target.id) return true;
+  if (!isFolder(target)) return false;
+  const folderPathPrefix = getFolderFullPath(target);
+  return (
+    (isFolder(candidate) && getFolderFullPath(candidate) === folderPathPrefix) ||
+    isSameOrDescendantPath(candidate.folderPath, folderPathPrefix)
+  );
+}
+
+function matchesBulkFilesOrSubtree(
+  candidate: TeleFile,
+  fileIdSet: Set<string>,
+  folderPrefixes: string[]
+): boolean {
+  if (fileIdSet.has(candidate.id)) return true;
+  if (folderPrefixes.length === 0) return false;
+  return folderPrefixes.some(
+    (prefix) =>
+      (isFolder(candidate) && getFolderFullPath(candidate) === prefix) ||
+      isSameOrDescendantPath(candidate.folderPath, prefix)
+  );
+}
+
+/**
+ * Push a snapshot of the current files array onto the rollback ring.
+ * Each call to `applyOptimistic` does this BEFORE mutating, so each action
+ * gets its own independent rollback target (replaces the old global
+ * `originalFilesBeforeOptimistic` which only worked for the first action).
+ */
+function pushSnapshotForRollback(): void {
+  useFileStore.getState().pushSnapshot();
+}
+
+/**
+ * Pop the most recent rollback snapshot and restore the files array to it.
+ * Called when an action's index save fails with a HARD error.
+ */
+/** Exported for tests: only the action that still owns the store may roll it back. */
+export function isCurrentOptimisticState(appliedFiles: TeleFile[]): boolean {
+  return useFileStore.getState().files === appliedFiles;
+}
+
+function rollbackToLastSnapshot(): boolean {
+  const snap = useFileStore.getState().popSnapshot();
+  if (!snap) return false;
+  useFileStore.getState().setFiles(snap);
+  return true;
+}
+
+/**
+ * Optimistically apply a new files array and persist it to Telegram.
+ *
+ * - Pushes a rollback snapshot BEFORE the optimistic update so each call
+ *   has its own independent rollback target.
+ * - Routes the persistence through the IndexQueue, which coalesces
+ *   concurrent calls into a single Telegram edit. Transient errors
+ *   (FLOOD_WAIT, timeout) stay optimistic and retry indefinitely; hard
+ *   errors trigger a rollback to the snapshot.
+ */
+async function applyOptimistic(
+  channelId: string,
+  nextFiles: TeleFile[],
+  options: { skipRollbackOnHardError?: boolean; eventType?: string; eventPayload?: Record<string, unknown> } = {}
+): Promise<void> {
+  const store = useFileStore.getState();
+
+  // Suppress writes unless discovery produced a complete index AND the initial
+  // bootstrap has finished applying it. A cached file list is NOT enough:
+  // persisting an optimistic state on top of unknown Telegram state can
+  // overwrite a newer index with a stale/partial one.
+  if (!isIndexReady() || !store.bootstrapComplete) {
+    await logVaultState(
+      `ACTION_SUPPRESSED_INDEX_NOT_READY state=${store.indexLoadState} files=${nextFiles.length}`
+    );
+    // Nothing was applied yet, so there is nothing to roll back. Popping a
+    // snapshot here would restore a *previous* action's state.
+    toast.error(i18n.t("files:actions.bootstrapPending"));
+    throw new IndexNotReadyError();
+  }
+
+  pushSnapshotForRollback();
+  store.setFiles(nextFiles);
+  // setFiles normalizes into a new array; remember the exact reference that
+  // this action applied so we only roll back our own optimistic state.
+  const appliedFiles = useFileStore.getState().files;
+  store.setSyncing(true);
+
+  try {
+    await enqueueSave(channelId, nextFiles);
+    // Commit succeeded (or is being transparently retried). Clear this
+    // snapshot from the ring — the optimistic state is now canonical.
+    useFileStore.getState().popSnapshot();
+    await logVaultState(`ACTION_OK files=${nextFiles.length}`);
+    // Audit-log this action. Fire-and-forget — failures never interrupt
+    // the user's flow. Caller passes `eventType` for known actions;
+    // falls back to a generic type for un-tagged callers (none today,
+    // but keeps the hook forward-compatible).
+    if (options.eventType) {
+      logEvent({
+        type: options.eventType,
+        payload: { fileCount: nextFiles.length, ...options.eventPayload },
+      });
+    }
+  } catch (err: unknown) {
+    // Retry exhaustion is not a hard failure: the state was intentionally
+    // kept and will be retried (60s timer / manual Retry). Never roll it back.
+    if (err instanceof IndexRetryExhaustedError) {
+      if (isCurrentOptimisticState(appliedFiles)) {
+        useFileStore.getState().popSnapshot();
+      }
+      await logVaultState(`ACTION_INDEX_STUCK kept=true: ${getErrorMessage(err, String(err))}`);
+      toast.warning(i18n.t("files:actions.indexStuck"));
+      return;
+    }
+    if (options.skipRollbackOnHardError) {
+      await logVaultState(`ACTION_HARD_ERR_NO_ROLLBACK: ${getErrorMessage(err, String(err))}`);
+      throw err;
+    }
+    // Only roll back if the store still holds *this* action's optimistic
+    // state. A newer action may already have applied its own state; rolling
+    // back then would clobber it.
+    const isCurrent = isCurrentOptimisticState(appliedFiles);
+    const rolled = isCurrent ? rollbackToLastSnapshot() : false;
+    await logVaultState(
+      `ACTION_HARD_ERR rolled=${rolled} current=${isCurrent}: ${getErrorMessage(err, String(err))}`
+    );
+    if (!isCurrent) throw err;
+    toast.error(
+      i18n.t("files:actions.saveFailed", { error: getErrorMessage(err, i18n.t("files:actions.unknownError")) })
+    );
+    throw err;
+  } finally {
+    useFileStore.getState().setSyncing(false);
+  }
+}
+
+function messageIdsFor(files: TeleFile[]): number[] {
+  return [...new Set(files.flatMap((f) => getFileMessageIds(f)))];
+}
+
+async function deleteRemoteResourcesForFiles(
+  channelId: string,
+  targets: TeleFile[],
+  logContext: string
+): Promise<void> {
+  await Promise.allSettled(targets.map((f) => removeOfflineCache(f.id)));
+  const msgIds = messageIdsFor(targets);
+  if (msgIds.length === 0) return;
+  await Promise.allSettled(
+    msgIds.map((msgId) =>
+      deleteTelegramMessage(channelId, msgId).catch((err) => {
+        logger.warn(
+          `[${logContext}] Could not delete message ${msgId}:`,
+          err?.message || err
+        );
+      })
+    )
+  );
+}
+
+/** Remove durable manifest rows for backup files the user deleted. */
+async function forgetDeletedBackupEntries(
+  channelId: string,
+  targets: TeleFile[],
+): Promise<void> {
+  const backupIds = messageIdsFor(targets.filter((f) => isBackupItem(f)));
+  if (backupIds.length === 0) return;
+  try {
+    await removeManifestEntriesByMessageIds(channelId, backupIds);
+  } catch (err) {
+    logger.warn("[useFileActions] Failed to prune backup manifest:", err);
+  }
+}
+
+/**
+ * Permanently removing entries must also stop the orphan scan and manifest
+ * merge from treating their still-existing Telegram messages as live files.
+ * Record local tombstones before the index commit; clear them again if the
+ * commit rolls the optimistic state back.
+ */
+async function applyDeletion(
+  channelId: string,
+  remainingFiles: TeleFile[],
+  targets: TeleFile[],
+  options: { eventType: string; eventPayload?: Record<string, unknown> },
+): Promise<void> {
+  const messageIds = messageIdsFor(targets);
+  recordDeletedMessages(channelId, messageIds);
+  try {
+    await applyOptimistic(channelId, remainingFiles, options);
+  } catch (err) {
+    const stillPresent = new Set(
+      messageIdsFor(useFileStore.getState().files),
+    );
+    clearDeletedMessages(
+      channelId,
+      messageIds.filter((id) => stillPresent.has(id)),
+    );
+    throw err;
+  }
+}
+
+if (typeof window !== "undefined") {
+  // Best-effort flush on tab close. The queue resolves any pending entries
+  // so callers don't hang. We don't try to await (browsers can't).
+  window.addEventListener("beforeunload", () => {
+    void flushAllQueues();
+  });
+
+  // Expose a tiny dev hook so the diagnostics page can force a retry.
+  (window as any).__teledriveRetryIndex = (channelId: string) =>
+    retryQueue(channelId);
+
+  // Emergency gate release. If bootstrap ever wedges past its safety nets
+  // (Tauri IPC deadlock, hung GramJS request, etc.), the user can open
+  // DevTools and run `__teledriveForceBootstrapComplete()` to flip the gate
+  // so drag/drop/rename/delete work again. This should never normally need
+  // to run — the dead-man switch in bootstrap.ts handles it — but it's a
+  // cheap last-resort escape hatch.
+  (window as any).__teledriveForceBootstrapComplete = () => {
+    useFileStore.getState().setBootstrapComplete(true);
+    useFileStore.getState().setIndexLoadState("ready");
+    logger.warn(
+      "[teledrive] bootstrapComplete and indexLoadState forced to ready via dev hook — gate bypassed"
+    );
+  };
+}
+
+export function useFileActions() {
+  const isOperating = useFileStore((state) => state.isOperating);
+  const currentFolder = useFileStore((state) => state.currentFolder);
+  const phoneNumber = useAuthStore((state) => state.phoneNumber);
+  const { t } = useTranslation("files");
+
+  const getChannelId = useCallback(async () => {
+    let cid: string | null = null;
+    if (phoneNumber) {
+      cid = await getSecret(channelIdKey(phoneNumber));
+    }
+    if (!cid) {
+      cid = await getSecret(VAULT_KEY_CHANNEL_ID);
+    }
+    if (!cid) {
+      toast.error(t("actions.channelNotInitialized"));
+      throw new Error("Channel ID missing");
+    }
+    return cid;
+  }, [phoneNumber, t]);
+
+  const createFolder = useCallback(async (name: string, parentPathOverride?: string): Promise<TeleFile | null> => {
+    const validation = validateFolderName(name);
+    if (!validation.ok) {
+      if (validation.reason === "slash") {
+        toast.error(t("actions.folder.invalidSlash"));
+      }
+      return null;
+    }
+    try {
+      const channelId = await getChannelId();
+      const cleanName = validation.name;
+
+      // No-op if a folder with the same full path already exists.
+      const files = useFileStore.getState().files;
+      const targetParent = normalizeFolderPath(parentPathOverride ?? currentFolder);
+      const newFullPath = normalizeFolderFullPath(targetParent, cleanName);
+      if (isBackupTargetPath(newFullPath)) {
+        toast.error(t("actions.folder.createFailed"));
+        return null;
+      }
+      if (findFoldersByPath(files, newFullPath).length > 0) {
+        toast.info(t("actions.folder.alreadyExists", { name: cleanName }));
+        return null;
+      }
+
+      const newFolder: TeleFile = {
+        id: folderIdForPath(newFullPath),
+        name: cleanName,
+        size: 0,
+        mime: "inode/directory",
+        folderPath: targetParent,
+        messageId: 0,
+        channelId,
+        uploadedAt: Date.now(),
+        starred: false,
+        trashed: false,
+      };
+
+      toast.success(t("actions.folder.created", { name: cleanName }));
+      await applyOptimistic(channelId, [...files, newFolder], { eventType: "folder.created", eventPayload: { name: cleanName } });
+      return newFolder;
+    } catch (err: unknown) {
+      logger.error("Failed to create folder:", err);
+      toast.error(getErrorMessage(err, t("actions.folder.createFailed")));
+      return null;
+    }
+  }, [currentFolder, getChannelId, t]);
+
+  const renameFile = useCallback(async (fileId: string, newName: string) => {
+    if (!newName.trim()) return;
+    try {
+      const channelId = await getChannelId();
+      const allFiles = useFileStore.getState().files;
+      const result = applyFolderRename(allFiles, fileId, newName);
+      if (!result.ok) {
+        if (result.reason === "no_change" || result.reason === "empty") return;
+        if (result.reason === "slash") {
+          toast.error(t("actions.folder.invalidSlash"));
+          return;
+        }
+        if (result.reason === "already_exists") {
+          toast.error(t("actions.folder.alreadyExists", { name: result.name }));
+          return;
+        }
+        if (result.reason === "backup_readonly") {
+          toast.error(t("actions.rename.failed"));
+          return;
+        }
+        throw new Error(t("actions.fileNotFound"));
+      }
+
+      toast.success(t("actions.rename.success"));
+      await applyOptimistic(channelId, result.files, {
+        eventType: "file.renamed",
+        eventPayload: { name: result.renamedFrom },
+      });
+    } catch (err: unknown) {
+      logger.error("Failed to rename:", err);
+      toast.error(getErrorMessage(err, t("actions.rename.failed")));
+    }
+  }, [getChannelId, t]);
+
+  const toggleStar = useCallback(async (file: TeleFile) => {
+    try {
+      const channelId = await getChannelId();
+      const allFiles = useFileStore.getState().files;
+      const currentFile = allFiles.find((f) => f.id === file.id);
+      const nextStarred = currentFile ? !currentFile.starred : !file.starred;
+
+      const updatedFiles = allFiles.map((f) =>
+        f.id === file.id ? { ...f, starred: nextStarred } : f
+      );
+
+      toast.success(nextStarred ? t("actions.star.added") : t("actions.star.removed"));
+      // skipRollbackOnHardError: star is a low-stakes metadata toggle. If the index
+      // queue hits a transient error it retries automatically; we never want the
+      // star to snap back on a timeout — the queue will eventually persist it.
+      await applyOptimistic(channelId, updatedFiles, {
+        eventType: nextStarred ? "file.starred" : "file.unstarred",
+        eventPayload: { name: file.name },
+        skipRollbackOnHardError: true,
+      });
+    } catch (err: unknown) {
+      logger.error("Failed to toggle star:", err);
+      toast.error(getErrorMessage(err, t("actions.star.failed")));
+    }
+  }, [getChannelId, t]);
+
+  const moveToTrash = useCallback(async (file: TeleFile) => {
+    try {
+      const channelId = await getChannelId();
+      const allFiles = useFileStore.getState().files;
+      const updatedFiles = allFiles.map((f) =>
+        matchesSingleFileOrSubtree(f, file) ? { ...f, trashed: true } : f
+      );
+
+      toast.success(t("actions.trash.moved", { name: file.name }));
+      await applyOptimistic(channelId, updatedFiles, { eventType: "file.trashed", eventPayload: { name: file.name } });
+    } catch (err: unknown) {
+      logger.error("Failed to move to trash:", err);
+      toast.error(getErrorMessage(err, t("actions.trash.moveFailed")));
+    }
+  }, [getChannelId, t]);
+
+  const restoreFromTrash = useCallback(async (file: TeleFile) => {
+    try {
+      const channelId = await getChannelId();
+      const allFiles = useFileStore.getState().files;
+      const updatedFiles = allFiles.map((f) =>
+        matchesSingleFileOrSubtree(f, file) ? { ...f, trashed: false } : f
+      );
+
+      toast.success(t("actions.trash.restored", { name: file.name }));
+      await applyOptimistic(channelId, updatedFiles, { eventType: "file.restored", eventPayload: { name: file.name } });
+    } catch (err: unknown) {
+      logger.error("Failed to restore from trash:", err);
+      toast.error(getErrorMessage(err, t("actions.trash.restoreFailed")));
+    }
+  }, [getChannelId, t]);
+
+  const archiveFile = useCallback(async (file: TeleFile) => {
+    try {
+      const channelId = await getChannelId();
+      const allFiles = useFileStore.getState().files;
+      const updatedFiles = allFiles.map((f) =>
+        matchesSingleFileOrSubtree(f, file) ? { ...f, archived: true, starred: false } : f
+      );
+
+      toast.success(t("actions.archive.archived", { name: file.name }));
+      await applyOptimistic(channelId, updatedFiles, { eventType: "file.archived", eventPayload: { name: file.name } });
+    } catch (err: unknown) {
+      logger.error("Failed to archive:", err);
+      toast.error(getErrorMessage(err, t("actions.archive.archiveFailed")));
+    }
+  }, [getChannelId, t]);
+
+  const unarchiveFile = useCallback(async (file: TeleFile) => {
+    try {
+      const channelId = await getChannelId();
+      const allFiles = useFileStore.getState().files;
+      const updatedFiles = allFiles.map((f) =>
+        matchesSingleFileOrSubtree(f, file) ? { ...f, archived: false } : f
+      );
+
+      toast.success(t("actions.archive.unarchived", { name: file.name }));
+      await applyOptimistic(channelId, updatedFiles, { eventType: "file.unarchived", eventPayload: { name: file.name } });
+    } catch (err: unknown) {
+      logger.error("Failed to unarchive:", err);
+      toast.error(getErrorMessage(err, t("actions.archive.unarchiveFailed")));
+    }
+  }, [getChannelId, t]);
+
+  const deletePermanently = useCallback(async (fileId: string) => {
+    try {
+      const channelId = await getChannelId();
+      const allFiles = useFileStore.getState().files;
+      const fileToDelete = allFiles.find((f) => f.id === fileId);
+      if (!fileToDelete) throw new Error(t("actions.fileNotFound"));
+
+      const targets = allFiles.filter((f) => matchesSingleFileOrSubtree(f, fileToDelete));
+      const active = allFiles.filter((f) => !matchesSingleFileOrSubtree(f, fileToDelete));
+
+      toast.success(t("actions.delete.success"));
+      await applyDeletion(channelId, active, targets, {
+        eventType: "file.deleted",
+        eventPayload: { fileId },
+      });
+      void forgetDeletedBackupEntries(channelId, targets);
+
+      // After the index commits, asynchronously delete offline caches and
+      // Telegram messages in the background. If the index save had failed,
+      // applyOptimistic would have rolled back and we'd never reach here.
+      void (async () => {
+        try {
+          await deleteRemoteResourcesForFiles(channelId, targets, "deletePermanently");
+          logEvent({ type: "file.deleted.acknowledged", payload: { fileId } });
+        } catch (err) {
+          logger.error("[deletePermanently] Background deletion error:", err);
+        }
+      })();
+    } catch (err: unknown) {
+      logger.error("Failed to delete permanently:", err);
+      toast.error(getErrorMessage(err, t("actions.delete.failed")));
+    }
+  }, [getChannelId, t]);
+
+  const emptyTrash = useCallback(async () => {
+    try {
+      const channelId = await getChannelId();
+      const allFiles = useFileStore.getState().files;
+      const trashed = allFiles.filter((f) => f.trashed);
+      const active = allFiles.filter((f) => !f.trashed);
+
+      if (trashed.length === 0) {
+        toast.info(t("actions.emptyTrash.alreadyEmpty"));
+        return;
+      }
+
+      toast.success(t("actions.emptyTrash.success", { count: trashed.length }));
+      await applyDeletion(channelId, active, trashed, {
+        eventType: "files.deleted",
+        eventPayload: { count: trashed.length },
+      });
+      void forgetDeletedBackupEntries(channelId, trashed);
+
+      // After the index commits, asynchronously clear cache & delete telegram messages in background
+      void (async () => {
+        try {
+          await deleteRemoteResourcesForFiles(channelId, trashed, "emptyTrash");
+        } catch (err) {
+          logger.error("[emptyTrash] Background deletion error:", err);
+        }
+      })();
+    } catch (err: unknown) {
+      logger.error("Failed to empty trash:", err);
+      toast.error(getErrorMessage(err, t("actions.emptyTrash.failed")));
+    }
+  }, [getChannelId, t]);
+
+  const moveMultipleToTrash = useCallback(async (fileIds: string[]) => {
+    if (fileIds.length === 0) return;
+    try {
+      const channelId = await getChannelId();
+      const files = useFileStore.getState().files;
+      const fileIdSet = new Set(fileIds);
+      const targetFiles = files.filter((f) => fileIdSet.has(f.id));
+
+      const folderPrefixes = targetFiles
+        .filter(isFolder)
+        .map(getFolderFullPath);
+
+      const updatedFiles = files.map((f) =>
+        matchesBulkFilesOrSubtree(f, fileIdSet, folderPrefixes) ? { ...f, trashed: true } : f
+      );
+
+      toast.success(t("actions.bulk.trashed", { count: fileIds.length }));
+      await applyOptimistic(channelId, updatedFiles, { eventType: "files.trashed", eventPayload: { count: fileIds.length } });
+    } catch (err: unknown) {
+      logger.error("Failed to move multiple to trash:", err);
+      toast.error(getErrorMessage(err, t("actions.bulk.trashFailed")));
+    }
+  }, [getChannelId, t]);
+
+  const restoreMultipleFromTrash = useCallback(async (fileIds: string[]) => {
+    if (fileIds.length === 0) return;
+    try {
+      const channelId = await getChannelId();
+      const files = useFileStore.getState().files;
+      const fileIdSet = new Set(fileIds);
+      const targetFiles = files.filter((f) => fileIdSet.has(f.id));
+
+      const folderPrefixes = targetFiles
+        .filter(isFolder)
+        .map(getFolderFullPath);
+
+      const updatedFiles = files.map((f) =>
+        matchesBulkFilesOrSubtree(f, fileIdSet, folderPrefixes) ? { ...f, trashed: false } : f
+      );
+
+      toast.success(t("actions.bulk.restored", { count: fileIds.length }));
+      await applyOptimistic(channelId, updatedFiles, { eventType: "files.restored", eventPayload: { count: fileIds.length } });
+    } catch (err: unknown) {
+      logger.error("Failed to restore multiple from trash:", err);
+      toast.error(getErrorMessage(err, t("actions.bulk.restoreFailed")));
+    }
+  }, [getChannelId, t]);
+
+  const deleteMultiplePermanently = useCallback(async (fileIds: string[]) => {
+    if (fileIds.length === 0) return;
+    try {
+      const channelId = await getChannelId();
+      const files = useFileStore.getState().files;
+      const fileIdSet = new Set(fileIds);
+      const targetFiles = files.filter((f) => fileIdSet.has(f.id));
+      
+      const folderPrefixes = targetFiles
+        .filter(isFolder)
+        .map(getFolderFullPath);
+
+      const targets = files.filter((f) =>
+        matchesBulkFilesOrSubtree(f, fileIdSet, folderPrefixes)
+      );
+      const active = files.filter(
+        (f) => !matchesBulkFilesOrSubtree(f, fileIdSet, folderPrefixes)
+      );
+
+      toast.success(t("actions.bulk.deleted", { count: fileIds.length }));
+      await applyDeletion(channelId, active, targets, {
+        eventType: "files.deleted",
+        eventPayload: { count: fileIds.length },
+      });
+      void forgetDeletedBackupEntries(channelId, targets);
+
+      // After the index commits, asynchronously clear cache & delete telegram messages in background
+      void (async () => {
+        try {
+          await deleteRemoteResourcesForFiles(channelId, targets, "deleteMultiplePermanently");
+        } catch (err) {
+          logger.error("[deleteMultiplePermanently] Background deletion error:", err);
+        }
+      })();
+    } catch (err: unknown) {
+      logger.error("Failed to delete multiple permanently:", err);
+      toast.error(getErrorMessage(err, t("actions.bulk.deleteFailed")));
+    }
+  }, [getChannelId, t]);
+
+  const archiveMultiple = useCallback(async (fileIds: string[]) => {
+    if (fileIds.length === 0) return;
+    try {
+      const channelId = await getChannelId();
+      const files = useFileStore.getState().files;
+      const fileIdSet = new Set(fileIds);
+      const targetFiles = files.filter((f) => fileIdSet.has(f.id));
+
+      const folderPrefixes = targetFiles
+        .filter(isFolder)
+        .map(getFolderFullPath);
+
+      const updatedFiles = files.map((f) =>
+        matchesBulkFilesOrSubtree(f, fileIdSet, folderPrefixes)
+          ? { ...f, archived: true, starred: false }
+          : f
+      );
+
+      toast.success(t("actions.bulk.archived", { count: fileIds.length }));
+      await applyOptimistic(channelId, updatedFiles, { eventType: "files.archived", eventPayload: { count: fileIds.length } });
+    } catch (err: unknown) {
+      logger.error("Failed to archive multiple:", err);
+      toast.error(getErrorMessage(err, t("actions.bulk.archiveFailed")));
+    }
+  }, [getChannelId, t]);
+
+  const starMultiple = useCallback(async (fileIds: string[]) => {
+    if (fileIds.length === 0) return;
+    try {
+      const channelId = await getChannelId();
+      const files = useFileStore.getState().files;
+      const fileIdSet = new Set(fileIds);
+      const targetFiles = files.filter((f) => fileIdSet.has(f.id));
+
+      const folderPrefixes = targetFiles
+        .filter(isFolder)
+        .map(getFolderFullPath);
+
+      const updatedFiles = files.map((f) =>
+        matchesBulkFilesOrSubtree(f, fileIdSet, folderPrefixes) && !f.trashed && !f.archived
+          ? { ...f, starred: true }
+          : f
+      );
+
+      toast.success(t("actions.bulk.starred", { count: fileIds.length }));
+      // skipRollbackOnHardError: same rationale as toggleStar — queue retries automatically.
+      await applyOptimistic(channelId, updatedFiles, {
+        eventType: "files.starred",
+        eventPayload: { count: fileIds.length },
+        skipRollbackOnHardError: true,
+      });
+    } catch (err: unknown) {
+      logger.error("Failed to star multiple:", err);
+      toast.error(getErrorMessage(err, t("actions.bulk.starFailed")));
+    }
+  }, [getChannelId, t]);
+
+  const unarchiveMultiple = useCallback(async (fileIds: string[]) => {
+    if (fileIds.length === 0) return;
+    try {
+      const channelId = await getChannelId();
+      const files = useFileStore.getState().files;
+      const fileIdSet = new Set(fileIds);
+      const targetFiles = files.filter((f) => fileIdSet.has(f.id));
+
+      const folderPrefixes = targetFiles
+        .filter(isFolder)
+        .map(getFolderFullPath);
+
+      const updatedFiles = files.map((f) =>
+        matchesBulkFilesOrSubtree(f, fileIdSet, folderPrefixes) ? { ...f, archived: false } : f
+      );
+
+      toast.success(t("actions.bulk.unarchived", { count: fileIds.length }));
+      await applyOptimistic(channelId, updatedFiles, { eventType: "files.unarchived", eventPayload: { count: fileIds.length } });
+    } catch (err: unknown) {
+      logger.error("Failed to unarchive multiple:", err);
+      toast.error(getErrorMessage(err, t("actions.bulk.unarchiveFailed")));
+    }
+  }, [getChannelId, t]);
+
+  const toggleOffline = useCallback(async (file: TeleFile) => {
+    return fileActionQueue.enqueue(async () => {
+      try {
+        const channelId = await getChannelId();
+        const allFiles = useFileStore.getState().files;
+        const currentFile = allFiles.find((f) => f.id === file.id);
+        const nextOffline = currentFile ? !currentFile.offline : !file.offline;
+
+        if (nextOffline) {
+          toast.info(t("actions.offline.downloading", { name: file.name }));
+          await cacheFileOffline(channelId, file.messageId, file.id, undefined, {
+            segments: file.segments,
+            enc: file.enc,
+            plainSize: file.enc?.plainSize ?? file.size,
+          });
+          toast.success(t("actions.offline.available", { name: file.name }));
+        } else {
+          await removeOfflineCache(file.id);
+          toast.success(t("actions.offline.unavailable", { name: file.name }));
+        }
+
+        // Update the offline flag through the same optimistic + queue path
+        // as every other action. This way a flood-wait on the index write
+        // doesn't block the user, and the toggle stays consistent with the
+        // visible files array.
+        const updatedFiles = useFileStore
+          .getState()
+          .files.map((f) =>
+            f.id === file.id ? { ...f, offline: nextOffline } : f
+          );
+        await applyOptimistic(channelId, updatedFiles, { eventType: "file.offlineToggled", eventPayload: { name: file.name, offline: nextOffline } });
+      } catch (err: unknown) {
+        logger.error("Failed to toggle offline availability:", err);
+        toast.error(getErrorMessage(err, t("actions.offline.failed")));
+      }
+    });
+  }, [getChannelId, t]);
+
+  const moveMultipleFilesOrFolders = useCallback(async (fileIds: string[], targetFolderPath: string): Promise<boolean> => {
+    if (fileIds.length === 0) return false;
+    try {
+      const channelId = await getChannelId();
+      const files = useFileStore.getState().files;
+      const result = applyMoveItems(files, fileIds, targetFolderPath);
+      if (!result.ok) {
+        switch (result.reason) {
+          case "nothing_to_move":
+            toast.info(t("actions.move.nothingToMove"));
+            return false;
+          case "already_in_folder":
+            toast.info(t("actions.move.alreadyInFolder"));
+            return false;
+          case "destination_missing":
+            throw new Error(t("actions.move.destinationMissing"));
+          case "into_itself":
+            throw new Error(t("actions.move.intoItself", { name: result.name }));
+          case "target_conflict":
+            throw new Error(t("actions.move.folderExists", { name: result.name }));
+          case "backup_readonly":
+            throw new Error(t("actions.move.backupReadonly"));
+        }
+      }
+
+      toast.success(t("actions.move.success", { count: result.movedCount }));
+      await applyOptimistic(channelId, result.files, {
+        eventType: "files.moved",
+        eventPayload: { count: result.movedCount, target: result.targetPath },
+      });
+      return true;
+    } catch (err: unknown) {
+      logger.error("Failed to move items:", err);
+      toast.error(getErrorMessage(err, t("actions.move.failed")));
+      return false;
+    }
+  }, [getChannelId, t]);
+
+  return useMemo(() => ({
+    isOperating,
+    createFolder,
+    renameFile,
+    toggleStar,
+    moveToTrash,
+    restoreFromTrash,
+    archiveFile,
+    unarchiveFile,
+    deletePermanently,
+    emptyTrash,
+    moveMultipleToTrash,
+    restoreMultipleFromTrash,
+    deleteMultiplePermanently,
+    starMultiple,
+    archiveMultiple,
+    unarchiveMultiple,
+    toggleOffline,
+    moveMultipleFilesOrFolders,
+  }), [
+    isOperating,
+    createFolder,
+    renameFile,
+    toggleStar,
+    moveToTrash,
+    restoreFromTrash,
+    archiveFile,
+    unarchiveFile,
+    deletePermanently,
+    emptyTrash,
+    moveMultipleToTrash,
+    restoreMultipleFromTrash,
+    deleteMultiplePermanently,
+    starMultiple,
+    archiveMultiple,
+    unarchiveMultiple,
+    toggleOffline,
+    moveMultipleFilesOrFolders,
+  ]);
+}

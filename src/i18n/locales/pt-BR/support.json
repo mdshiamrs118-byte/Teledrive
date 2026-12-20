@@ -1,0 +1,24 @@
+{
+  "starPrompt": {
+    "title": "Aproveitando o TeleDrive? ✨",
+    "description": "Se o TeleDrive economizou seu tempo ou custos de armazenamento, deixar uma ⭐ no GitHub ajuda mais pessoas a descobri-lo e mantém o projeto ativo.",
+    "starButton": "⭐ Dar uma estrela no GitHub",
+    "maybeLater": "Talvez mais tarde",
+    "dontAskAgain": "Não perguntar novamente"
+  },
+  "whatsNew": {
+    "title": "Novidades no TeleDrive",
+    "badge": "v{{version}}",
+    "features": [
+      "Bloqueio Biométrico e Cofre TDE1 — Touch ID, Windows Hello, PIN dinâmico, chaves isoladas por conta e criptografia zero-knowledge",
+      "Transferências >2/4 GB e Recuperação — Pontos de retomada, divisão automática em segmentos, deduplicação SHA-256 e índice resiliente",
+      "Inicialização Instantânea e Pipeline IPC — Trabalhadores adaptativos, streaming binário direto, cache IndexedDB e Catálogo v3",
+      "Visualização Universal e Miniaturas — DOCX, ODT, RTF, EPUB, XLSX/ODS, PPTX/ODP, ZIP/TAR, HTML e miniaturas de PDF/vídeo",
+      "Sincronização Multiplataforma e Proxy — Configuração de proxy SOCKS5/HTTP/MTProto, layout simétrico e suporte completo a 11 idiomas"
+    ],
+    "starCta": "Gostou da atualização? Deixe uma ⭐",
+    "starButton": "⭐ Dar uma estrela no GitHub",
+    "close": "Fechar",
+    "subtitle": "Destaques do TeleDrive v0.1.7"
+  }
+}

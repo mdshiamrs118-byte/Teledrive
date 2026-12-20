@@ -1,0 +1,93 @@
+{
+  "common": {
+    "unknownError": "不明なエラー"
+  },
+  "bootstrap": {
+    "status": {
+      "connecting": "テレグラムに接続しています...",
+      "verifyingChannel": "安全なストレージ チャネルを確認しています...",
+      "loadingIndex": "ファイルメタデータインデックスをロード中...",
+      "recoveryScan": "ファイルを検証しています (リカバリ スキャン)...",
+      "initializingView": "ローカル ストレージ ビューを初期化しています...",
+      "indexIncomplete": "ドライブのインデックスを確認できませんでした。変更は一時停止されています。"
+    }
+  },
+  "backup": {
+    "errors": {
+      "noFolders": "まず、「設定」→「デバイスバックアップ」で少なくとも 1 つのフォルダーを選択します。",
+      "channelNotReady": "ストレージ チャネルの準備ができていません。最初のログインを完了してください。",
+      "clientUnreachable": "Telegram クライアントに到達できません: {{message}}",
+      "walkerFailed": "ウォーカーが失敗しました: {{メッセージ}}",
+      "manifestCorrupt": "バックアップ マニフェストが壊れています - 確認されるまでアップロードを拒否します。",
+      "cancelled": "ユーザーによりキャンセルされました。",
+      "sessionExpired": "テレグラムセッションが期限切れになりました。 「設定」→「Telegram アカウント」でアカウントを再接続し、バックアップを再度実行します。",
+      "rateLimited": "Telegram から約 {{minutes}} 分間のアップロード停止を求められました。残りのファイルは後で再試行されます。"
+    }
+  },
+  "upload": {
+    "channelNotConfigured": "テレグラムストレージチャネルが設定されていません。設定を確認してください。",
+    "success": "「{{name}}」は正常にアップロードされました。",
+    "indexSaveFailed": "「{{name}}」のインデックス保存に失敗しました — ドライブを更新してください。",
+    "failedFallback": "アップロードに失敗しました",
+    "failed": "「{{name}}」をアップロードできませんでした: {{message}}",
+    "emptyFile": "「{{名前}}」は空です。空のファイル (0 バイト) は Telegram ではサポートされていません。",
+    "exceedsFreeLimit": "「{{name}}」は通常アカウントの Telegram アップロード上限（約 2 GB）を超えています（Telegram Premium は最大約 4 GB 対応）。",
+    "exceedsPremiumLimit": "「{{name}}」は Telegram の単一ファイル上限（約 4 GB）を超えています。",
+    "duplicateSkipped": "「{{name}}」は同じ内容で既にこのフォルダーに存在します。",
+    "scanningFolders": "フォルダーをスキャン中…",
+    "scanFailed": "ドロップされたファイルまたはフォルダーを読み取れませんでした。",
+    "nothingToUpload": "アップロード可能なファイルまたはフォルダーが見つかりません。",
+    "skippedUnreadable": "読み取れない {{count}} 件の項目をスキップしました。",
+    "folderTruncated": "大規模なフォルダー階層がスキャン上限に達したため、一部項目がスキップされました。",
+    "emptyFilesSkipped": "{{count}} 件の空ファイル (0 バイト) をスキップしました (Telegram は 0 バイトファイルをサポートしていません)。"
+  },
+  "download": {
+    "cancelled": "ダウンロードがキャンセルされました。",
+    "progress": "「{{name}}」をダウンロード中... {{percent}}%",
+    "success": "「{{name}}」は正常にダウンロードされました。",
+    "failed": "ファイルのダウンロードに失敗しました。権限を確認して再試行してください。",
+    "errors": {
+      "mediaNotFound": "ターゲット ファイル メッセージまたはメディアが Telegram 上に見つかりません。",
+      "mediaFailed": "メディアのダウンロードに失敗しました。"
+    },
+    "zipEmpty": "選択範囲にダウンロード可能なファイルが見つかりませんでした。",
+    "zipSuccess": "「{{name}}」を保存しました！",
+    "zipFailed": "ZIP アーカイブの作成に失敗しました。"
+  },
+  "indexQueue": {
+    "rateLimitRetrying": "テレグラムのレート制限 - 再試行中"
+  },
+  "storage": {
+    "saveFailed": "ファイルを {{path}} に保存できません。ストレージの権限を確認してください。"
+  },
+  "relativeTime": {
+    "unknown": "未知",
+    "justNow": "ちょうど今",
+    "second_one": "{{count}} 秒",
+    "second_other": "{{count}} 秒",
+    "minute_one": "{{count}}分",
+    "minute_other": "{{count}}分",
+    "hour_one": "{{count}}時間",
+    "hour_other": "{{count}} 時間",
+    "day_one": "{{count}} 日",
+    "day_other": "{{count}} 日",
+    "month_one": "{{count}} か月",
+    "month_other": "{{count}} か月",
+    "year_one": "{{count}}年",
+    "year_other": "{{count}}年"
+  },
+  "indexLoad": {
+    "bannerTitle": "ドライブインデックスが一時的に利用不可",
+    "bannerBodyCached": "キャッシュされたファイルを表示しています。インデックスは自動的に確認されます — 成功するまでアップロードは一時停止されます。",
+    "bannerBodyEmpty": "TeleDriveはドライブインデックスに到達または確認できませんでした。これは通常、一時的なネットワークの問題です。再試行をタップしてください。",
+    "retry": "再試行",
+    "retrying": "再試行中...",
+    "changesPaused": "ドライブインデックスの準備がまだできていません。変更は一時停止されています。",
+    "reason": {
+      "not_found": "利用可能なチャンネルメッセージからインデックスを組み立てられませんでした。",
+      "partial_manifest": "最新のインデックスが不完全です — チャンクメッセージが欠落している可能性があります。",
+      "timeout": "Telegramの応答に時間がかかりすぎました。接続を確認してください。",
+      "network": "ストレージチャンネルに到達できませんでした。インターネット接続を確認してください。"
+    }
+  }
+}

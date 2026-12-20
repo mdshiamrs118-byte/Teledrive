@@ -1,0 +1,24 @@
+{
+  "starPrompt": {
+    "title": "喜欢 TeleDrive 吗？ ✨",
+    "description": "如果 TeleDrive 为您节省了时间或存储成本，在 GitHub 上点亮一颗 ⭐ 可以让更多人发现它，并支持项目的持续发展。",
+    "starButton": "⭐ 在 GitHub 上点赞",
+    "maybeLater": "稍后再说",
+    "dontAskAgain": "不再提示"
+  },
+  "whatsNew": {
+    "title": "TeleDrive 最新动态",
+    "badge": "v{{version}}",
+    "features": [
+      "生物识别锁与 TDE1 安全保险库 — 支持 Touch ID、Windows Hello、动态 PIN 锁、独立多账号密钥隔离与零知识加密",
+      ">2/4 GB 断点续传与目录恢复 — 支持上传断点恢复、自动分段、SHA-256 秒传去重及强化频道索引恢复",
+      "极速冷启动与 Raw-IPC 并发流 — 自适应分块调度、二进制零开销 IPC、IndexedDB 本地缓存与 Catalog v3",
+      "全格式内置预览与网格缩略图 — 原生预览 DOCX、ODT、RTF、EPUB、XLSX/ODS、PPTX/ODP、ZIP/TAR、HTML 与 PDF/视频缩略图",
+      "多端同步、代理配置与界面优化 — 支持 SOCKS5/HTTP/MTProto 代理、开机自启及覆盖 11 种语言的响应式布局"
+    ],
+    "starCta": "喜欢这次更新吗？给我们一颗 ⭐ 吧",
+    "starButton": "⭐ 在 GitHub 上点赞",
+    "close": "关闭",
+    "subtitle": "TeleDrive v0.1.7 更新亮点"
+  }
+}

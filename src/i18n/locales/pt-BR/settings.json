@@ -1,0 +1,530 @@
+{
+  "page": {
+    "title": "Configurações",
+    "backToDrive": "Voltar ao Drive"
+  },
+  "nav": {
+    "account": "Conta do Telegram",
+    "backup": "Backup do dispositivo",
+    "appearance": "Aparência",
+    "language": "Idioma",
+    "storage": "Armazenamento",
+    "about": "Sobre",
+    "encryption": "Criptografia",
+    "security": "Security & App Lock",
+    "general": "Geral",
+    "network": "Rede e Proxy"
+  },
+  "language": {
+    "title": "Idioma",
+    "description": "Escolha o idioma usado na interface, nos menus e nas notificações do TeleDrive.",
+    "activeLanguage": "Idioma ativo",
+    "cardDescription": "Selecione seu idioma de preferência. As alterações são aplicadas imediatamente em todo o aplicativo.",
+    "callout": "<strong>Sincronização instantânea:</strong> o TeleDrive guarda a sua escolha de idioma localmente e a aplica automaticamente em todas as janelas e sessões."
+  },
+  "logout": {
+    "button": "Sair",
+    "title": "Sair",
+    "description": "Você vai sair da sua conta do Telegram. Seus arquivos continuarão seguros no seu canal de armazenamento.",
+    "cancel": "Cancelar",
+    "confirm": "Sair",
+    "loggingOut": "Saindo…"
+  },
+  "account": {
+    "title": "Conta do Telegram",
+    "description": "Gerencie as credenciais do Telegram conectadas e o canal de armazenamento em nuvem.",
+    "notConnected": {
+      "title": "Não conectado",
+      "description": "Conecte sua conta do Telegram para começar a guardar arquivos sem limite no seu canal de armazenamento privado.",
+      "connect": "Conectar conta do Telegram"
+    },
+    "activeSession": "Sessão ativa",
+    "connectedVia": "Conectado pelo cliente Telegram MTProto",
+    "disconnect": "Desconectar conta",
+    "channel": {
+      "title": "Canal de armazenamento ativo",
+      "description": "Seus arquivos, pastas e metadados ficam guardados com segurança neste canal privado.",
+      "name": "Nome do canal",
+      "id": "ID do canal no Telegram",
+      "loading": "Carregando...",
+      "copyId": "Copiar ID do canal"
+    },
+    "syncing": "Sincronizando...",
+    "syncNow": "Sincronizar agora",
+    "switchChannel": "Trocar canal",
+    "architecture": "<strong>Armazenamento em nuvem descentralizado:</strong> seus arquivos são enviados como documentos em mensagens diretamente para o seu canal privado do Telegram. O TeleDrive mantém um manifesto indexado fixado neste canal para que suas pastas e arquivos continuem sincronizados automaticamente.",
+    "switchDialog": {
+      "title": "Trocar canal de armazenamento",
+      "description": "Selecione outro canal privado do Telegram para guardar os arquivos do TeleDrive.",
+      "warning": "<strong>Atenção:</strong> trocar o canal de armazenamento redefine o cache local. O TeleDrive vai procurar um manifesto existente no canal selecionado ou criar um novo.",
+      "cancel": "Cancelar",
+      "confirm": "Confirmar",
+      "selectDescription": "Escolha um dos seus canais administrativos ou informe um ID de canal para compartilhar arquivos entre contas."
+    },
+    "toasts": {
+      "channelIdCopied": "ID do canal copiado para a área de transferência",
+      "syncSuccess": "Arquivos sincronizados com sucesso!",
+      "alreadyUpToDate": "Seu drive já está atualizado.",
+      "syncFailed": "Falha na sincronização",
+      "disconnected": "Conta do Telegram desconectada com sucesso.",
+      "disconnectFailed": "Não foi possível desconectar a conta.",
+      "channelReset": "Canal de armazenamento redefinido. Reinicie o app para mapeá-lo novamente.",
+      "channelResetFailed": "Não foi possível redefinir o canal de armazenamento.",
+      "transfersInProgress": "Aguarde a conclusão dos envios, downloads ou backups antes de trocar de conta.",
+      "switchedAccount": "Alternado para {{account}}",
+      "switchFailed": "Não foi possível alternar a conta do Telegram.",
+      "switchedAfterSignOut": "Desconectado e alternado para {{account}}",
+      "removedAccount": "{{account}} removida"
+    },
+    "accounts": {
+      "title": "Contas conectadas",
+      "description": "Adicione várias contas do Telegram e alterne entre seus canais com um clique.",
+      "add": "Adicionar conta",
+      "switch": "Alternar",
+      "switching": "Alternando…",
+      "remove": "Remover conta",
+      "removeShort": "Remover",
+      "sharedChannelTip": "Para compartilhar a mesma unidade entre duas contas (ex.: usar uma conta Premium para envios de 4 GB), torne ambas administradoras do mesmo canal e vincule-o em Trocar canal."
+    }
+  },
+  "backup": {
+    "title": "Backup do dispositivo",
+    "description": "Escolha pastas deste computador para espelhar automaticamente no seu canal de armazenamento privado do Telegram.",
+    "folders": {
+      "title": "Pastas de origem",
+      "saving": "salvando…",
+      "description": "As pastas são espelhadas na raiz de backup do dispositivo e mantidas em sincronia. As alterações são salvas automaticamente.",
+      "empty": "Nenhuma pasta adicionada ainda. Clique em “Adicionar pasta” abaixo.",
+      "add": "Adicionar pasta",
+      "pickerTitle": "Escolha uma pasta para fazer backup"
+    },
+    "excludes": {
+      "title": "Padrões de exclusão",
+      "description": "Padrões glob relativos a uma pasta de origem. Aceita <code>*</code>, <code>**</code> e <code>?</code>. Exemplos: <code>node_modules</code>, <code>*.tmp</code>.",
+      "empty": "Nenhuma exclusão. Tudo nas suas pastas de origem será incluído no backup.",
+      "placeholder": "ex.: *.tmp ou node_modules",
+      "add": "Adicionar"
+    },
+    "remove": "Remover {{item}}",
+    "cadence": {
+      "title": "Frequência do backup",
+      "active": "Ativo",
+      "description": "Com que frequência o TeleDrive deve verificar novamente suas pastas de origem. Só os arquivos alterados são enviados de novo.",
+      "off": "Desativado",
+      "onChange": "Ao detectar alterações",
+      "every6h": "A cada 6 horas",
+      "every12h": "A cada 12 horas",
+      "every24h": "A cada 24 horas"
+    },
+    "lastBackup": "Último backup:",
+    "lastBackupAgo": "há {{time}}",
+    "never": "Nunca",
+    "lastResult": {
+      "uploaded_one": "{{count}} enviado, ",
+      "uploaded_other": "{{count}} enviados, ",
+      "unchanged_one": "{{count}} sem alteração, ",
+      "unchanged_other": "{{count}} sem alteração, ",
+      "failed_one": "{{count}} com falha",
+      "failed_other": "{{count}} com falha",
+      "deleted_one": "{{count}} removido do disco",
+      "deleted_other": "{{count}} removidos do disco",
+      "uploaded_zero": "{{count}} enviados, ",
+      "unchanged_zero": "{{count}} sem alteração, ",
+      "failed_zero": "{{count}} com falha"
+    },
+    "progressHint": "Acompanhe o progresso no painel do canto inferior direito.",
+    "autoDelete": {
+      "title": "Excluir do disco após o backup",
+      "description": "Depois de cada backup, os arquivos das pastas de backup que já estão seguros no Telegram são excluídos deste computador. Só os arquivos dentro das pastas listadas acima são afetados, e um arquivo editado depois do envio fica no disco até ser enviado de novo.",
+      "activeWarning": "Ativado: os arquivos com backup estão sendo removidos deste computador. Restaure-os pelo TeleDrive quando precisar.",
+      "confirmTitle": "Excluir deste computador os arquivos com backup?",
+      "confirmBody": "A partir do próximo backup, todo arquivo destas pastas que já estiver no Telegram será excluído do seu disco. Isso não pode ser desfeito pelo TeleDrive: a única cópia restante será a do Telegram.",
+      "confirm": "Ativar e excluir",
+      "cancel": "Cancelar"
+    },
+    "waitingTelegram": "Aguardando o Telegram até {{time}} (faltam {{remaining}}). O backup continua sozinho.",
+    "manifestCorrupt": "O registro de backup deste dispositivo está danificado, por isso o backup está pausado.",
+    "rebuildManifest": "Reconstruir a partir do Telegram",
+    "rebuildManifestDone": "Registro reconstruído. Os arquivos que já estão no Telegram serão religados, sem novo envio.",
+    "rebuildManifestFailed": "Não foi possível reconstruir o registro de backup.",
+    "watch": {
+      "error": "A monitoração de pastas não está funcionando. As alterações serão vistas na verificação periódica.",
+      "degraded_one": "{{count}} pasta não está sendo monitorada (ausente ou inacessível). Nova tentativa a cada 5 minutos.",
+      "degraded_other": "{{count}} pastas não estão sendo monitoradas (ausentes ou inacessíveis). Nova tentativa a cada 5 minutos.",
+      "nextRetry": "Alguns arquivos falharam. Próxima tentativa automática às {{time}}."
+    },
+    "cancel": "Cancelar",
+    "running": "Fazendo backup…",
+    "runNow": "Fazer backup agora",
+    "howItWorks": "<strong>Como o backup funciona:</strong> o TeleDrive percorre as pastas escolhidas, compara com um manifesto local e envia apenas os arquivos novos ou alterados.",
+    "viewBackups": "Ver backups",
+    "toasts": {
+      "maxFolders_one": "No máximo {{count}} pasta de origem.",
+      "maxFolders_other": "No máximo {{count}} pastas de origem.",
+      "maxExcludes_one": "No máximo {{count}} padrão de exclusão.",
+      "maxExcludes_other": "No máximo {{count}} padrões de exclusão.",
+      "pickerFailed": "Não foi possível abrir o seletor de pastas",
+      "noFolders": "Escolha pelo menos uma pasta de origem primeiro",
+      "maxFolders_zero": "No máximo {{count}} pastas de origem.",
+      "maxExcludes_zero": "No máximo {{count}} padrões de exclusão."
+    },
+    "lastAttempt": "Última tentativa:",
+    "lastAttemptAgo": "há {{time}}",
+    "runStatus": {
+      "success": "Concluído com sucesso",
+      "partial": "Concluído com avisos",
+      "failed": "Falhou",
+      "cancelled": "Cancelado — continuará na próxima execução"
+    },
+    "missingRoots_one": "{{count}} pasta de origem indisponível. As outras pastas foram armazenadas em backup.",
+    "missingRoots_other": "{{count}} pastas de origem indisponíveis. As outras pastas foram armazenadas em backup.",
+    "editFolders": "Editar pastas"
+  },
+  "appearance": {
+    "title": "Aparência",
+    "description": "Personalize a aparência do layout e o tema de cores do TeleDrive.",
+    "themeMode": {
+      "title": "Tema",
+      "description": "Escolha se o TeleDrive usa a aparência clara, escura ou a mesma do sistema."
+    },
+    "themes": {
+      "light": {
+        "label": "Claro",
+        "description": "Tema claro, limpo e de alto contraste, com a tela do Google Drive"
+      },
+      "dark": {
+        "label": "Escuro",
+        "description": "Tema escuro elegante, otimizado para ambientes com pouca luz"
+      },
+      "system": {
+        "label": "Sistema",
+        "description": "Acompanha automaticamente a aparência do seu sistema operacional"
+      }
+    },
+    "callout": "<strong>Sincronização do tema:</strong> o TeleDrive usa os tokens de cor HSL do Google Drive nas superfícies clara (`#F8FAFD`) e escura (`#131314`), garantindo alto contraste e menos cansaço visual."
+  },
+  "storage": {
+    "title": "Armazenamento",
+    "description": "Acompanhe o espaço do seu armazenamento em nuvem no Telegram, os arquivos ativos e o que está na lixeira.",
+    "totalUsed": "Armazenamento total usado",
+    "calculating": "Calculando…",
+    "ofUnlimited": "de Ilimitado",
+    "unlimitedBadge": "Armazenamento em nuvem ilimitado",
+    "meterLabel": "Armazenamento no canal do Telegram (ilimitado)",
+    "stats": {
+      "files": "Arquivos armazenados",
+      "folders": "Pastas criadas",
+      "trash": "Itens na lixeira"
+    },
+    "recalculating": "Recalculando…",
+    "recalculate": "Recalcular armazenamento",
+    "info": {
+      "noLimit": "O Telegram não impõe limite ao volume total de dados armazenados em canais privados.",
+      "fileLimits": "Limite por arquivo: até <strong>2 GB</strong> por arquivo em contas comuns e até <strong>4 GB</strong> para assinantes do Telegram Premium."
+    },
+    "toasts": {
+      "channelNotInitialised": "O canal de armazenamento ainda não foi inicializado.",
+      "refreshed": "Armazenamento atualizado a partir do Telegram.",
+      "refreshFailed": "Não foi possível atualizar os dados de armazenamento.",
+      "indexIncomplete": "Não foi possível verificar um índice completo. Os arquivos em cache ainda são exibidos; alterações continuam pausadas."
+    },
+    "indexSave": {
+      "saving": "Salvando a lista de arquivos atualizada no Telegram…",
+      "retrying": "O Telegram está limitando a taxa de salvamento. Tentando novamente em {{seconds}}s. Seus arquivos estão seguros."
+    },
+    "recovery": {
+      "button": "Restaurar arquivos ausentes",
+      "title": "Recuperar arquivos",
+      "description": "Encontre arquivos ausentes verificando instantâneos antigos do índice e arquivos enviados ao seu canal. Seus arquivos atuais permanecem inalterados.",
+      "warning": "Os arquivos recuperados são adicionados ao seu drive atual — nada é excluído.",
+      "scanning": "Verificando o histórico do canal…",
+      "empty": "Nenhum arquivo recuperável foi encontrado.",
+      "epochUnknown": "Data desconhecida",
+      "channelFiles": "Arquivos encontrados no histórico do canal",
+      "selectAll": "Selecionar tudo",
+      "selectNone": "Desmarcar tudo",
+      "selectedCount": "{{selected}} de {{total}} selecionados",
+      "filesCount_one": "{{count}} arquivo",
+      "filesCount_other": "{{count}} arquivos",
+      "restore": "Adicionar selecionados ({{count}})",
+      "restoring": "Adicionando arquivos…",
+      "restored_one": "Adicionado {{count}} arquivo ao seu drive",
+      "restored_other": "Adicionados {{count}} arquivos ao seu drive",
+      "restoredPartial_one": "Adicionado {{count}} arquivo; {{skipped}} mensagem ausente foi ignorada",
+      "restoredPartial_other": "Adicionados {{count}} arquivos; {{skipped}} mensagens ausentes foram ignoradas",
+      "nothingNew": "Nada novo para adicionar — esses arquivos já estão no seu drive.",
+      "failed": "Não foi possível restaurar os arquivos",
+      "cancel": "Cancelar",
+      "scanningHint": "Procurando arquivos não indexados e snapshots antigos do catálogo no seu canal de armazenamento…",
+      "rateLimited": "Limite do Telegram atingido — tentando novamente em {{seconds}}s…"
+    },
+    "channel": {
+      "title": "Canal de armazenamento do Telegram",
+      "connectedId": "ID do canal conectado: {{id}}",
+      "switchButton": "Trocar canal",
+      "switchHint": "Se seus arquivos estiverem em outro canal TeleDrive ou canal personalizado, selecione abaixo ou cole o link, @usuario ou ID -100.",
+      "inputPlaceholder": "Cole link, @usuario ou ID -100",
+      "connectButton": "Conectar",
+      "loadingList": "Carregando seus canais do Telegram…",
+      "activeBadge": "Ativo",
+      "ownerBadge": "Dono",
+      "adminBadge": "Admin",
+      "switchedToast": "Canal alterado e arquivos sincronizados.",
+      "switchFailed": "Não foi possível trocar o canal de armazenamento."
+    }
+  },
+  "about": {
+    "title": "Sobre o TeleDrive",
+    "description": "Saiba mais sobre o aplicativo, as atualizações e o projeto de código aberto.",
+    "logoAlt": "Logotipo do TeleDrive",
+    "tagline": "Cliente de armazenamento em nuvem virtual baseado no Telegram",
+    "summary": "O TeleDrive é um cliente de drive na nuvem multiplataforma e de código aberto, movido pelo Telegram. Ele mapeia seu armazenamento de arquivos para um canal privado do Telegram e organiza seus arquivos em um drive virtual hierárquico, com pesquisa rápida, visualização e sincronização em tempo real.",
+    "starOnGithub": "Dar estrela no GitHub",
+    "githubRepository": "Repositório no GitHub",
+    "reportIssue": "Relatar um problema",
+    "watchDemo": "Assistir à demo",
+    "joinBeta": "Participar do beta",
+    "website": "Site oficial",
+    "architecture": "Arquitetura de armazenamento em nuvem baseada em canais",
+    "checkingUpdates": "Verificando atualizações...",
+    "checkUpdates": "Verificar atualizações",
+    "disclaimer": {
+      "title": "Aviso legal",
+      "body": "O TeleDrive é um aplicativo cliente independente e de código aberto, e não é afiliado, autorizado, mantido, patrocinado nem endossado pela Telegram FZ-LLC ou por qualquer uma de suas afiliadas."
+    },
+    "toasts": {
+      "openLinkFailed": "Não foi possível abrir o link.",
+      "upToDate": "Você está com a versão mais recente!",
+      "latestVersion": "O TeleDrive v{{version}} é a versão mais recente."
+    }
+  },
+  "encryption": {
+    "title": "Criptografia Zero-Knowledge (E2EE)",
+    "description": "Criptografe arquivos localmente com AES-256-GCM antes de sair do seu dispositivo.",
+    "setupTitle": "Defina sua frase secreta",
+    "setupHint": "O TeleDrive nunca envia ou armazena sua frase remotamente. Guarde um backup seguro.",
+    "newPassphrasePlaceholder": "Criar frase secreta (mín. 6 caracteres)",
+    "confirmPassphrasePlaceholder": "Confirmar frase secreta",
+    "passphrasePlaceholder": "Digite sua frase secreta",
+    "encryptNewByDefault": "Criptografar novos envios automaticamente",
+    "rememberOnDevice": "Lembrar chave com segurança neste dispositivo",
+    "enableButton": "Ativar Criptografia",
+    "statusUnlocked": "Cofre desbloqueado",
+    "statusLocked": "Cofre bloqueado",
+    "unlockedSubtitle": "Arquivos criptografados são descriptografados localmente na pré-visualização e download.",
+    "lockedSubtitle": "Digite sua frase secreta para abrir ou enviar arquivos criptografados.",
+    "lockButton": "Bloquear cofre",
+    "unlockButton": "Desbloquear",
+    "encryptNewTitle": "Criptografar novos envios",
+    "encryptNewHelp": "Novos arquivos usam envelope AES-256-GCM com nome anônimo no Telegram.",
+    "rememberTitle": "Lembrar chave neste dispositivo",
+    "rememberHelp": "Desbloqueia automaticamente o cofre ao abrir o TeleDrive.",
+    "on": "Ativado",
+    "off": "Desativado",
+    "disableButton": "Desativar criptografia local",
+    "disableConfirm": "Desativar",
+    "unlockDialog": {
+      "title": "Desbloquear Arquivos Criptografados",
+      "description": "Digite sua frase secreta E2EE para descriptografar este arquivo localmente."
+    },
+    "disableDialog": {
+      "title": "Desativar cofre de criptografia local?",
+      "description": "Arquivos já criptografados permanecerão protegidos e pedirão sua frase original ao abrir."
+    },
+    "errors": {
+      "tooShort": "A frase secreta deve ter pelo menos 6 caracteres.",
+      "mismatch": "As frases secretas não coincidem.",
+      "wrongPassphrase": "Frase secreta incorreta. Tente novamente.",
+      "setupFailed": "Falha ao configurar a criptografia.",
+      "unlockFailed": "Não foi possível desbloquear o cofre."
+    },
+    "toasts": {
+      "enabled": "Criptografia Zero-Knowledge ativada.",
+      "unlocked": "Cofre de criptografia desbloqueado.",
+      "locked": "Cofre de criptografia bloqueado.",
+      "disabled": "Configuração local de criptografia removida."
+    }
+  },
+  "security": {
+    "title": "Security & App Lock",
+    "description": "Protect TeleDrive on this device when you step away.",
+    "enableLock": "Enable App Lock",
+    "enableLockDesc": "Require authentication whenever TeleDrive is opened or idle.",
+    "methodHeader": "Unlock Method",
+    "methods": {
+      "biometricTitle": "Device Password & Biometrics",
+      "biometricDesc": "Unlock using Touch ID, Face ID, Windows Hello, or your computer login password. No new password to memorize.",
+      "biometricRecommended": "Recommended",
+      "customTitle": "Custom TeleDrive Passcode",
+      "customDesc": "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for TeleDrive.",
+      "changePasscode": "Change Passcode"
+    },
+    "cadenceHeader": "Locking Cadence",
+    "cadence": {
+      "title": "Auto-Lock Timeout",
+      "desc": "Automatically lock after a period of inactivity.",
+      "immediate": "Immediately when minimized",
+      "1m": "After 1 minute of inactivity",
+      "5m": "After 5 minutes of inactivity (Recommended)",
+      "15m": "After 15 minutes of inactivity",
+      "1h": "After 1 hour of inactivity",
+      "never": "Never (Only manual lock)"
+    },
+    "options": {
+      "lockOnMinimize": "Lock on Minimize",
+      "lockOnMinimizeDesc": "Lock immediately when the application window is minimized or hidden.",
+      "privacyShield": "Window Privacy Shield",
+      "privacyShieldDesc": "Obfuscate content preview in Mission Control, Alt-Tab, and mobile recents."
+    },
+    "shortcutHint": "Tip: You can quickly lock TeleDrive at any time by pressing Cmd+L (macOS) or Ctrl+L (Windows/Linux).",
+    "toasts": {
+      "enabled": "App lock enabled!",
+      "disabled": "App lock disabled.",
+      "switchedBio": "Using device credentials & biometrics.",
+      "passcodeSaved": "App lock passcode updated successfully!"
+    },
+    "dialog": {
+      "setTitle": "Set App Lock Passcode",
+      "changeTitle": "Change Passcode",
+      "pinHint": "Enter a 4-to-6 digit numeric PIN.",
+      "passphraseHint": "Enter a master passphrase.",
+      "currentPass": "Current Passcode",
+      "newPass": "New Passcode",
+      "confirmPass": "Confirm New Passcode",
+      "cancel": "Cancel",
+      "save": "Save Passcode"
+    },
+    "errors": {
+      "wrongCurrentPass": "Current passcode is incorrect.",
+      "pinFormat": "PIN must be between 4 and 6 digits.",
+      "passphraseLength": "Passphrase must be at least 6 characters.",
+      "mismatch": "Passcodes do not match.",
+      "saveFailed": "Failed to save new passcode."
+    },
+    "lockScreen": {
+      "title": "TeleDrive is Locked",
+      "lockedBadge": "Locked",
+      "touchId": "Unlock with Touch ID",
+      "faceId": "Unlock with Face ID",
+      "windowsHello": "Unlock with Windows Hello",
+      "deviceCreds": "Unlock with Device Password",
+      "biometricHint": "Touch your fingerprint sensor or enter your device password.",
+      "enterPassphrase": "Enter master passphrase",
+      "unlockBtn": "Unlock",
+      "wrongPin": "Incorrect PIN. Please try again.",
+      "wrongPasscode": "Incorrect passcode. Please try again.",
+      "cooldown": "Too many failed attempts. Try again in {{seconds}}s.",
+      "forgot": "Forgot passcode?",
+      "forgotTitle": "Forgot Your Passcode?",
+      "forgotDescription": "To protect your privacy, TeleDrive cannot recover a forgotten passcode. Resetting it will sign you out of this device and remove the lock. All your files and backups remain completely safe and untouched in your Telegram cloud.",
+      "cancel": "Cancel",
+      "resetAndLogout": "Sign Out & Reset Lock"
+    }
+  },
+  "general": {
+    "title": "Geral",
+    "description": "Configure como o TeleDrive inicia com o computador e opera na bandeja do sistema.",
+    "startup": {
+      "title": "Inicialização e Bandeja do Sistema",
+      "description": "Controle de forma independente a inicialização no login e a execução silenciosa na bandeja.",
+      "launchAtLogin": {
+        "title": "Iniciar no login",
+        "description": "Inicia o TeleDrive automaticamente ao entrar no sistema para manter backups agendados e sincronização ativos."
+      },
+      "startMinimized": {
+        "title": "Iniciar minimizado na bandeja",
+        "description": "Mantém a janela principal oculta na bandeja do sistema ao iniciar sem roubar foco da área de trabalho."
+      }
+    },
+    "callout": "<strong>Operação em Segundo Plano na Bandeja:</strong> Quando iniciado silenciosamente, o TeleDrive permanece ativo na bandeja executando backups e sincronização. Clique no ícone da bandeja ou abra o TeleDrive novamente para exibir a janela.",
+    "toasts": {
+      "launchAtLoginEnabled": "O TeleDrive iniciará automaticamente no login.",
+      "launchAtLoginDisabled": "TeleDrive removido da inicialização do sistema.",
+      "launchAtLoginFailed": "Não foi possível atualizar a inicialização no login.",
+      "startMinimizedEnabled": "O TeleDrive iniciará minimizado na bandeja do sistema.",
+      "startMinimizedDisabled": "O TeleDrive abrirá a janela principal ao iniciar.",
+      "startMinimizedFailed": "Não foi possível atualizar a preferência de janela inicial."
+    },
+    "android": {
+      "description": "Mantenha envios, downloads e backups funcionando de forma confiável em segundo plano.",
+      "cardTitle": "Transferências em segundo plano e bateria",
+      "cardDescription": "O Android pode pausar transferências ao trocar de app ou bloquear a tela, a menos que o modo de bateria irrestrita esteja ativado.",
+      "batteryTitle": "Atividade irrestrita em segundo plano",
+      "batteryDescription": "Isente o TeleDrive do modo Doze para continuar envios, downloads e backups com a tela desligada.",
+      "statusUnrestricted": "Irrestrito",
+      "statusOptimized": "Bateria otimizada",
+      "allowUnrestricted": "Permitir irrestrito",
+      "notificationsTitle": "Notificações do sistema",
+      "notificationsDescription": "Exibe o progresso em tempo real na barra de notificações do Android.",
+      "enableNotifications": "Ativar notificações",
+      "batteryGrantedToast": "A execução irrestrita em segundo plano já está ativada.",
+      "batterySettingsOpened": "Permita que o TeleDrive funcione em segundo plano sem restrições de bateria.",
+      "callout": "<strong>Serviço em primeiro plano:</strong> Transferências e backups ativos usam um serviço nativo do Android com bloqueio de Wi-Fi e CPU mesmo ao trocar de app."
+    },
+    "notifications": {
+      "title": "Notificações do sistema",
+      "sectionDescription": "Configure notificações do sistema para transferências e backups.",
+      "description": "Receba notificações nativas no Windows, macOS, Linux, Android e iOS quando transferências ou backups terminarem.",
+      "statusAllowed": "Permitidas",
+      "statusBlocked": "Bloqueadas",
+      "statusUnsupported": "Indisponível",
+      "statusPrompt": "Permissão necessária",
+      "allowBtn": "Permitir notificações",
+      "testBtn": "Testar notificação",
+      "enabledTitle": "Alertas de transferência e backup",
+      "enabledDescription": "Envia um alerta nativo quando envios, downloads ou backups agendados terminarem ou falharem.",
+      "backgroundOnlyTitle": "Notificar apenas em segundo plano",
+      "backgroundOnlyDescription": "Evita banners do sistema enquanto o TeleDrive estiver aberto e em foco.",
+      "testBody": "As notificações do sistema estão ativas neste dispositivo.",
+      "testSent": "Notificação de teste enviada ao dispositivo.",
+      "testFailed": "Não foi possível enviar a notificação de teste. Verifique as permissões do sistema.",
+      "permissionDeniedToast": "As notificações estão bloqueadas nas configurações do sistema."
+    }
+  },
+  "network": {
+    "title": "Rede e Proxy",
+    "dialogTitle": "Configurar Proxy do Telegram",
+    "description": "Configure um proxy MTProto, SOCKS5 ou HTTP quando conexões diretas ao Telegram estiverem bloqueadas.",
+    "autoFallbackNote": "Sem proxy personalizado, o TeleDrive alterna automaticamente entre WebSocket, MTProto TCP direto e proxies SOCKS5/HTTP do sistema.",
+    "desktopOnlyHint": "Túneis de proxy personalizados exigem o app nativo TeleDrive (Desktop, Android ou iOS).",
+    "status": {
+      "direct": "Rota Direta / Automática",
+      "testing": "Testando conexão com proxy…",
+      "connected": "Proxy {{protocol}} Ativo"
+    },
+    "linkInput": {
+      "label": "Conexão rápida por link de proxy",
+      "placeholder": "tg://proxy?server=...&port=...&secret=... ou t.me/proxy...",
+      "hint": "Suporta tg://proxy, t.me/proxy (MTProto incl. Fake-TLS), tg://socks, socks5:// e http://."
+    },
+    "manual": {
+      "toggle": "Configuração manual do servidor",
+      "protocol": "Tipo de proxy",
+      "host": "Servidor / Host",
+      "port": "Porta",
+      "secret": "Segredo MTProto",
+      "username": "Usuário (opcional)",
+      "password": "Senha (opcional)"
+    },
+    "actions": {
+      "paste": "Colar link do proxy",
+      "connect": "Testar e Conectar",
+      "testAndSave": "Testar e Salvar",
+      "useDirect": "Usar Direto",
+      "saveAnyway": "Salvar assim mesmo"
+    },
+    "toasts": {
+      "connectedWithLatency": "Proxy conectado ({{ms}} ms)",
+      "saved": "Configurações de proxy salvas",
+      "clipboardEmpty": "Cole um link de proxy no campo.",
+      "directRestored": "Conexão direta restaurada"
+    },
+    "errors": {
+      "linkRequired": "Cole um link de proxy primeiro.",
+      "invalidLink": "Link de proxy inválido.",
+      "invalidFields": "Verifique servidor, porta e segredo.",
+      "saveFailed": "Não foi possível aplicar o proxy.",
+      "clearFailed": "Não foi possível desativar o proxy."
+    }
+  }
+}

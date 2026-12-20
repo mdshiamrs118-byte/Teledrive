@@ -1,0 +1,525 @@
+{
+  "page": {
+    "title": "设置",
+    "backToDrive": "返回云盘"
+  },
+  "nav": {
+    "account": "电报账户",
+    "backup": "设备备份",
+    "appearance": "外貌",
+    "language": "语言",
+    "storage": "贮存",
+    "about": "关于",
+    "encryption": "端到端加密",
+    "security": "Security & App Lock",
+    "general": "常规",
+    "network": "网络与代理"
+  },
+  "language": {
+    "title": "语言",
+    "description": "选择在 TeleDrive 界面中使用的语言。",
+    "activeLanguage": "当前语言",
+    "cardDescription": "选择您偏好的语言。更改将立即在所有视图中生效。",
+    "callout": "<strong>即时同步:</strong> TeleDrive 会在本地保存您的语言选择，并自动应用于所有窗口与会话。"
+  },
+  "logout": {
+    "button": "退出",
+    "title": "退出",
+    "description": "您将退出 Telegram 帐户。您的文件将安全地保存在您的存储通道中。",
+    "cancel": "取消",
+    "confirm": "退出",
+    "loggingOut": "正在退出…"
+  },
+  "account": {
+    "title": "电报账户",
+    "description": "管理您连接的 Telegram 凭证和云存储通道。",
+    "notConnected": {
+      "title": "未连接",
+      "description": "连接您的 Telegram 帐户，开始在您的私人存储通道中存储无限的文件。",
+      "connect": "连接电报帐户"
+    },
+    "activeSession": "活动会话",
+    "connectedVia": "通过 Telegram MTProto 客户端连接",
+    "disconnect": "断开帐户",
+    "channel": {
+      "title": "活动存储通道",
+      "description": "您的文件、文件夹和元数据都安全地保存在这个私人通道中。",
+      "name": "频道名称",
+      "id": "电报频道 ID",
+      "loading": "加载中...",
+      "copyId": "复制频道 ID"
+    },
+    "syncing": "正在同步...",
+    "syncNow": "立即同步",
+    "switchChannel": "切换频道",
+    "architecture": "<strong>去中心化云存储</strong>：您的文件将作为消息文档直接上传到您的私人 Telegram 频道。 TeleDrive 维护固定在此通道中的索引清单，以便您的文件夹和文件自动保持同步。",
+    "switchDialog": {
+      "title": "切换存储通道",
+      "description": "选择用于 TeleDrive 文件的不同私人 Telegram 频道。",
+      "warning": "<strong>警告：</strong>切换存储通道会重置本地缓存。 TeleDrive 将在所选渠道中查找现有清单或创建新清单。",
+      "cancel": "取消",
+      "confirm": "确认",
+      "selectDescription": "选择一个您有管理权限的频道或输入频道 ID 以在多账号间共享文件。"
+    },
+    "toasts": {
+      "channelIdCopied": "通道 ID 已复制到剪贴板",
+      "syncSuccess": "文件同步成功！",
+      "alreadyUpToDate": "您的驱动器已经是最新的。",
+      "syncFailed": "同步失败",
+      "disconnected": "已成功断开 Telegram 帐户。",
+      "disconnectFailed": "无法断开帐户。",
+      "channelReset": "存储通道重置。重新启动应用程序以重新映射它。",
+      "channelResetFailed": "重置存储通道失败。",
+      "transfersInProgress": "请等待当前上传、下载或备份完成后再切换账号。",
+      "switchedAccount": "已切换至 {{account}}",
+      "switchFailed": "无法切换 Telegram 账号。",
+      "switchedAfterSignOut": "已退出并切换至 {{account}}",
+      "removedAccount": "已移除 {{account}}"
+    },
+    "accounts": {
+      "title": "已登录账号",
+      "description": "在同一应用中登录多个 Telegram 账号，一键切换账号及其云盘数据。",
+      "add": "添加账号",
+      "switch": "切换",
+      "switching": "切换中…",
+      "remove": "移除账号",
+      "removeShort": "移除",
+      "sharedChannelTip": "若要在两个账号之间共享同一个云盘频道（例如 Premium 账号上传 4 GB 大文件，普通账号浏览下载），请将两个账号设为同一私密频道的管理员并在此绑定该频道。"
+    }
+  },
+  "backup": {
+    "title": "设备备份",
+    "description": "选择此计算机上的文件夹以自动镜像到您的私人 Telegram 存储通道。",
+    "folders": {
+      "title": "源文件夹",
+      "saving": "保存…",
+      "description": "文件夹镜像在您的设备备份根目录下并保持同步。自动保存。",
+      "empty": "尚未添加文件夹。点击下面的“添加文件夹”。",
+      "add": "添加文件夹",
+      "pickerTitle": "选择要备份的文件夹"
+    },
+    "excludes": {
+      "title": "排除模式",
+      "description": "相对于源文件夹的全局模式。支持 <code>*</code>、<code>**</code> 和 <code>?</code>。示例：<code>node_modules</code>、<code>*.tmp</code>。",
+      "empty": "没有排除。源文件夹中的所有内容都将被备份。",
+      "placeholder": "例如*.tmp 或 node_modules",
+      "add": "添加"
+    },
+    "remove": "删除{{item}}",
+    "cadence": {
+      "title": "备份节奏",
+      "active": "积极的",
+      "description": "TeleDrive 应多久重新扫描一次源文件夹。仅重新上传更改的文件。",
+      "off": "离开",
+      "every6h": "每 6 小时",
+      "every12h": "每12小时一次",
+      "every24h": "每24小时一次",
+      "onChange": "文件更改时"
+    },
+    "lastBackup": "最后备份：",
+    "lastBackupAgo": "{{时间}}前",
+    "never": "绝不",
+    "lastResult": {
+      "uploaded_one": "已上传 {{count}} 个，",
+      "uploaded_other": "已上传 {{count}} 个，",
+      "unchanged_one": "{{count}} 不变，",
+      "unchanged_other": "{{count}} 不变，",
+      "failed_one": "{{count}} 失败",
+      "failed_other": "{{count}} 失败",
+      "deleted_one": "已从磁盘删除 {{count}} 个",
+      "deleted_other": "已从磁盘删除 {{count}} 个"
+    },
+    "progressHint": "查看右下角的进度面板。",
+    "cancel": "取消",
+    "running": "正在备份...",
+    "runNow": "立即运行备份",
+    "howItWorks": "<strong>备份的工作原理</strong>：TeleDrive 会遍历您选择的文件夹，与本地清单进行比较，并仅上传新的或更改的文件。",
+    "viewBackups": "查看备份",
+    "toasts": {
+      "maxFolders_one": "最多 {{count}} 个源文件夹。",
+      "maxFolders_other": "最多 {{count}} 个源文件夹。",
+      "maxExcludes_one": "最多排除 {{count}} 个模式。",
+      "maxExcludes_other": "最多排除 {{count}} 个模式。",
+      "pickerFailed": "无法打开文件夹选择器",
+      "noFolders": "首先至少选择一个源文件夹"
+    },
+    "lastAttempt": "上次尝试：",
+    "lastAttemptAgo": "{{time}}前",
+    "runStatus": {
+      "success": "成功",
+      "partial": "完成（存在警告）",
+      "failed": "失败",
+      "cancelled": "已取消 — 将在下次运行时恢复"
+    },
+    "missingRoots_one": "{{count}} 个源文件夹不可用。其他文件夹已备份。",
+    "missingRoots_other": "{{count}} 个源文件夹不可用。其他文件夹已备份。",
+    "editFolders": "编辑文件夹",
+    "autoDelete": {
+      "title": "备份后从磁盘删除",
+      "description": "每次备份后，备份文件夹中已安全保存在 Telegram 的文件会从这台电脑上删除。只影响上面列出的文件夹中的文件；上传后又被编辑的文件会保留，直到再次备份。",
+      "activeWarning": "已开启：已备份的文件正在从这台电脑上删除。需要时可通过 TeleDrive 恢复。",
+      "confirmTitle": "要从这台电脑上删除已备份的文件吗？",
+      "confirmBody": "从下次备份开始，这些文件夹中已在 Telegram 的每个文件都会从磁盘删除。TeleDrive 无法撤销：唯一剩下的副本将是 Telegram 中的那份。",
+      "confirm": "开启并删除",
+      "cancel": "取消"
+    },
+    "waitingTelegram": "等待 Telegram 至 {{time}}（剩余 {{remaining}}）。备份将自动继续。",
+    "manifestCorrupt": "此设备的备份记录已损坏，备份已暂停。",
+    "rebuildManifest": "从 Telegram 重建",
+    "rebuildManifestDone": "备份记录已重建。已在 Telegram 中的文件将重新关联，不会再次上传。",
+    "rebuildManifestFailed": "无法重建备份记录。",
+    "watch": {
+      "error": "文件夹监控不可用。更改将在定期扫描时被发现。",
+      "degraded_one": "{{count}} 个文件夹未被监控（不存在或无法访问）。每 5 分钟重试一次。",
+      "degraded_other": "{{count}} 个文件夹未被监控（不存在或无法访问）。每 5 分钟重试一次。",
+      "nextRetry": "部分文件失败。下次自动重试时间：{{time}}。"
+    }
+  },
+  "appearance": {
+    "title": "外貌",
+    "description": "自定义 TeleDrive 的布局外观和颜色主题。",
+    "themeMode": {
+      "title": "主题模式",
+      "description": "选择 TeleDrive 是否使用浅色、深色或系统自适应外观。"
+    },
+    "themes": {
+      "light": {
+        "label": "光",
+        "description": "干净、高对比度的浅色主题，带有 Google 云端硬盘画布"
+      },
+      "dark": {
+        "label": "黑暗的",
+        "description": "时尚的深色主题针对低光环境进行了优化"
+      },
+      "system": {
+        "label": "系统",
+        "description": "自动与您的操作系统外观同步"
+      }
+    },
+    "callout": "<strong>主题同步</strong>：TeleDrive 在浅色 (`#F8FAFD`) 和深色 (`#131314`) 表面上使用 Google Drive 精选的 HSL 颜色标记，确保高对比度并减少眼睛疲劳。"
+  },
+  "storage": {
+    "title": "贮存",
+    "description": "监控您的 Telegram 云存储空间、活动文件和垃圾保留情况。",
+    "totalUsed": "使用的总存储空间",
+    "calculating": "正在计算...",
+    "ofUnlimited": "无限的",
+    "unlimitedBadge": "无限云存储",
+    "meterLabel": "Telegram 频道存储（无限）",
+    "stats": {
+      "files": "已存储的文件",
+      "folders": "已创建文件夹",
+      "trash": "垃圾箱中的项目"
+    },
+    "recalculating": "正在重新计算...",
+    "recalculate": "重新计算存储空间",
+    "info": {
+      "noLimit": "Telegram 对私人频道中存储的累计数据量没有任何限制。",
+      "fileLimits": "单个文件限制：标准账户每个文件最多<strong>2 GB</strong>，Telegram Premium 订阅者最多<strong>4 GB</strong>。"
+    },
+    "toasts": {
+      "channelNotInitialised": "存储通道尚未初始化。",
+      "refreshed": "从 Telegram 刷新存储。",
+      "refreshFailed": "刷新存储数据失败。",
+      "indexIncomplete": "无法验证完整索引。仍会显示本地缓存的文件；修改操作保持暂停状态。"
+    },
+    "indexSave": {
+      "saving": "正在将更新后的文件列表保存至 Telegram…",
+      "retrying": "Telegram 正在对保存操作进行速率限制。将在 {{seconds}} 秒后自动重试。您的文件十分安全。"
+    },
+    "recovery": {
+      "button": "恢复缺失文件",
+      "title": "恢复文件",
+      "description": "通过检查频道中历史索引快照和已上传的文件，查找云盘中缺失的文件。您当前的文件将保持不变；恢复的文件将添加到云盘中。",
+      "warning": "恢复的文件将直接添加至您当前的云盘中 — 不会删除任何内容。历史快照中可能包含您后来删除或重命名的文件。",
+      "scanning": "正在扫描频道历史记录…",
+      "empty": "未找到可恢复的文件。",
+      "epochUnknown": "未知日期",
+      "channelFiles": "在频道历史记录中发现的文件",
+      "selectAll": "全选",
+      "selectNone": "取消全选",
+      "selectedCount": "已选择 {{selected}} / {{total}}",
+      "filesCount_one": "{{count}} 个文件",
+      "filesCount_other": "{{count}} 个文件",
+      "restore": "添加所选文件 ({{count}})",
+      "restoring": "正在添加文件…",
+      "restored_one": "已将 {{count}} 个文件添加到您的云盘",
+      "restored_other": "已将 {{count}} 个文件添加到您的云盘",
+      "restoredPartial_one": "已添加 {{count}} 个文件；跳过了 {{skipped}} 条缺失的消息",
+      "restoredPartial_other": "已添加 {{count}} 个文件；跳过了 {{skipped}} 条缺失的消息",
+      "nothingNew": "无需添加 — 这些文件已在您的云盘中。",
+      "failed": "无法恢复文件",
+      "cancel": "取消",
+      "scanningHint": "正在存储频道中查找未编入索引的文件和较早的目录快照…",
+      "rateLimited": "已达到 Telegram 速率限制 — {{seconds}}秒后重试…"
+    },
+    "channel": {
+      "title": "Telegram 存储频道",
+      "connectedId": "已连接频道 ID：{{id}}",
+      "switchButton": "切换频道",
+      "switchHint": "如果文件位于另一个 TeleDrive 频道或自定义频道，请在下方选择或粘贴频道链接、@用户名或 -100 ID。",
+      "inputPlaceholder": "粘贴链接、@用户名或 -100 ID",
+      "connectButton": "连接",
+      "loadingList": "正在加载你的 Telegram 频道…",
+      "activeBadge": "当前使用",
+      "ownerBadge": "创建者",
+      "adminBadge": "管理员",
+      "switchedToast": "已切换存储频道并同步文件。",
+      "switchFailed": "无法切换存储频道。"
+    }
+  },
+  "about": {
+    "title": "关于 TeleDrive",
+    "description": "了解有关应用程序、更新和开源项目的更多信息。",
+    "logoAlt": "电信标志",
+    "tagline": "由 Telegram 支持的虚拟云存储客户端",
+    "summary": "TeleDrive 是一款由 Telegram 提供支持的开源跨平台云驱动客户端。它将您的文件存储映射到私有 Telegram 频道，并将您的文件组织到虚拟分层驱动器中，并具有快速搜索、预览和实时同步功能。",
+    "starOnGithub": "在 GitHub 上给个 Star",
+    "githubRepository": "GitHub 存储库",
+    "reportIssue": "报告问题",
+    "watchDemo": "观看演示",
+    "joinBeta": "参与 Beta 测试",
+    "website": "官方网站",
+    "architecture": "基于通道的云存储架构",
+    "checkingUpdates": "正在检查更新...",
+    "checkUpdates": "检查更新",
+    "disclaimer": {
+      "title": "免责声明",
+      "body": "TeleDrive 是一款独立的开源客户端应用程序，不隶属于 Telegram FZ-LLC 或其任何附属公司，也不受其授权、维护、赞助或认可。"
+    },
+    "toasts": {
+      "openLinkFailed": "无法打开链接。",
+      "upToDate": "你是最新的！",
+      "latestVersion": "TeleDrive v{{version}} 是最新版本。"
+    }
+  },
+  "encryption": {
+    "title": "零知识端到端加密 (E2EE)",
+    "description": "文件在离开设备前于本地使用 AES-256-GCM 加密，Telegram 频道内无法查看明文。",
+    "setupTitle": "设置加密口令",
+    "setupHint": "TeleDrive 绝不会上传或保存您的口令。请妥善备份，丢失无法找回。",
+    "newPassphrasePlaceholder": "创建口令（至少 6 个字符）",
+    "confirmPassphrasePlaceholder": "确认口令",
+    "passphrasePlaceholder": "输入加密口令",
+    "encryptNewByDefault": "自动加密所有新上传的文件",
+    "rememberOnDevice": "在此设备上安全记住密钥",
+    "enableButton": "启用加密",
+    "statusUnlocked": "加密保险库已解锁",
+    "statusLocked": "加密保险库已锁定",
+    "unlockedSubtitle": "预览或下载已加密文件时将在本地透明解密。",
+    "lockedSubtitle": "输入口令以解锁或上传加密文件。",
+    "lockButton": "锁定保险库",
+    "unlockButton": "解锁",
+    "encryptNewTitle": "加密新上传内容",
+    "encryptNewHelp": "新文件将以 AES-256-GCM 封装并使用匿名文件名上传。",
+    "rememberTitle": "在此设备上记住密钥",
+    "rememberHelp": "启动 TeleDrive 时自动解锁您的加密保险库。",
+    "on": "已开启",
+    "off": "已关闭",
+    "disableButton": "清除本地加密配置",
+    "disableConfirm": "确认禁用",
+    "unlockDialog": {
+      "title": "解锁加密文件",
+      "description": "输入您的零知识 E2EE 口令以在本地解密此文件。"
+    },
+    "disableDialog": {
+      "title": "清除本地加密配置？",
+      "description": "Telegram 中已加密的文件仍会保持加密状态，打开时将提示输入原口令。"
+    },
+    "errors": {
+      "tooShort": "口令长度至少需要 6 个字符。",
+      "mismatch": "两次输入的口令不一致。",
+      "wrongPassphrase": "口令不正确，请重试。",
+      "setupFailed": "设置加密失败。",
+      "unlockFailed": "无法解锁加密保险库。"
+    },
+    "toasts": {
+      "enabled": "已为新上传启用零知识加密。",
+      "unlocked": "加密保险库已解锁。",
+      "locked": "加密保险库已锁定。",
+      "disabled": "已清除本地加密设置。"
+    }
+  },
+  "security": {
+    "title": "Security & App Lock",
+    "description": "Protect TeleDrive on this device when you step away.",
+    "enableLock": "Enable App Lock",
+    "enableLockDesc": "Require authentication whenever TeleDrive is opened or idle.",
+    "methodHeader": "Unlock Method",
+    "methods": {
+      "biometricTitle": "Device Password & Biometrics",
+      "biometricDesc": "Unlock using Touch ID, Face ID, Windows Hello, or your computer login password. No new password to memorize.",
+      "biometricRecommended": "Recommended",
+      "customTitle": "Custom TeleDrive Passcode",
+      "customDesc": "Set a dedicated 4–6 digit numeric PIN or alphanumeric password specifically for TeleDrive.",
+      "changePasscode": "Change Passcode"
+    },
+    "cadenceHeader": "Locking Cadence",
+    "cadence": {
+      "title": "Auto-Lock Timeout",
+      "desc": "Automatically lock after a period of inactivity.",
+      "immediate": "Immediately when minimized",
+      "1m": "After 1 minute of inactivity",
+      "5m": "After 5 minutes of inactivity (Recommended)",
+      "15m": "After 15 minutes of inactivity",
+      "1h": "After 1 hour of inactivity",
+      "never": "Never (Only manual lock)"
+    },
+    "options": {
+      "lockOnMinimize": "Lock on Minimize",
+      "lockOnMinimizeDesc": "Lock immediately when the application window is minimized or hidden.",
+      "privacyShield": "Window Privacy Shield",
+      "privacyShieldDesc": "Obfuscate content preview in Mission Control, Alt-Tab, and mobile recents."
+    },
+    "shortcutHint": "Tip: You can quickly lock TeleDrive at any time by pressing Cmd+L (macOS) or Ctrl+L (Windows/Linux).",
+    "toasts": {
+      "enabled": "App lock enabled!",
+      "disabled": "App lock disabled.",
+      "switchedBio": "Using device credentials & biometrics.",
+      "passcodeSaved": "App lock passcode updated successfully!"
+    },
+    "dialog": {
+      "setTitle": "Set App Lock Passcode",
+      "changeTitle": "Change Passcode",
+      "pinHint": "Enter a 4-to-6 digit numeric PIN.",
+      "passphraseHint": "Enter a master passphrase.",
+      "currentPass": "Current Passcode",
+      "newPass": "New Passcode",
+      "confirmPass": "Confirm New Passcode",
+      "cancel": "Cancel",
+      "save": "Save Passcode"
+    },
+    "errors": {
+      "wrongCurrentPass": "Current passcode is incorrect.",
+      "pinFormat": "PIN must be between 4 and 6 digits.",
+      "passphraseLength": "Passphrase must be at least 6 characters.",
+      "mismatch": "Passcodes do not match.",
+      "saveFailed": "Failed to save new passcode."
+    },
+    "lockScreen": {
+      "title": "TeleDrive is Locked",
+      "lockedBadge": "Locked",
+      "touchId": "Unlock with Touch ID",
+      "faceId": "Unlock with Face ID",
+      "windowsHello": "Unlock with Windows Hello",
+      "deviceCreds": "Unlock with Device Password",
+      "biometricHint": "Touch your fingerprint sensor or enter your device password.",
+      "enterPassphrase": "Enter master passphrase",
+      "unlockBtn": "Unlock",
+      "wrongPin": "Incorrect PIN. Please try again.",
+      "wrongPasscode": "Incorrect passcode. Please try again.",
+      "cooldown": "Too many failed attempts. Try again in {{seconds}}s.",
+      "forgot": "Forgot passcode?",
+      "forgotTitle": "Forgot Your Passcode?",
+      "forgotDescription": "To protect your privacy, TeleDrive cannot recover a forgotten passcode. Resetting it will sign you out of this device and remove the lock. All your files and backups remain completely safe and untouched in your Telegram cloud.",
+      "cancel": "Cancel",
+      "resetAndLogout": "Sign Out & Reset Lock"
+    }
+  },
+  "general": {
+    "title": "常规",
+    "description": "配置 TeleDrive 随系统开机启动及系统托盘后台运行方式。",
+    "startup": {
+      "title": "开机启动与系统托盘",
+      "description": "独立控制登录自启动和静默托盘启动行为。",
+      "launchAtLogin": {
+        "title": "开机时自动启动",
+        "description": "登录系统时自动在后台启动 TeleDrive，确保定时备份和文件夹同步持续运行。"
+      },
+      "startMinimized": {
+        "title": "启动时最小化到系统托盘",
+        "description": "启动时不弹出并抢占主窗口焦点，直接隐藏在系统托盘中安静运行。"
+      }
+    },
+    "callout": "<strong>后台托盘运行说明：</strong> 静默启动时，TeleDrive 会在系统托盘中保持定时备份与同步任务运行。单击托盘图标或再次打开 TeleDrive 即可唤起主窗口。",
+    "toasts": {
+      "launchAtLoginEnabled": "已设置开机登录时自动启动 TeleDrive。",
+      "launchAtLoginDisabled": "已从系统开机启动项中移除 TeleDrive。",
+      "launchAtLoginFailed": "无法更新开机自动启动设置。",
+      "startMinimizedEnabled": "TeleDrive 将在启动时直接最小化到系统托盘。",
+      "startMinimizedDisabled": "TeleDrive 将在启动时正常打开主窗口。",
+      "startMinimizedFailed": "无法更新启动窗口设置。"
+    },
+    "android": {
+      "description": "在后台稳定保持上传、下载和设备备份持续运行。",
+      "cardTitle": "后台传输与电池",
+      "cardDescription": "除非启用无限制电池模式，否则切换应用或锁屏时 Android 可能会暂停网络传输。",
+      "batteryTitle": "无限制后台活动",
+      "batteryDescription": "将 TeleDrive 排除在 Android Doze 之外，以便息屏时继续大文件传输与备份。",
+      "statusUnrestricted": "无限制",
+      "statusOptimized": "已优化电池",
+      "allowUnrestricted": "允许无限制",
+      "notificationsTitle": "系统传输通知",
+      "notificationsDescription": "在 Android 通知栏显示实时上传和下载进度并保持后台同步。",
+      "enableNotifications": "开启通知",
+      "batteryGrantedToast": "无限制后台运行已开启。",
+      "batterySettingsOpened": "请允许 TeleDrive 在不受电池限制的情况下后台运行。",
+      "callout": "<strong>前台传输服务：</strong> 进行中的上传、下载与备份通过带有 Wi-Fi 与 CPU 唤醒锁的 Android 原生前台服务运行，切出应用或锁屏后仍会继续。"
+    },
+    "notifications": {
+      "title": "系统通知",
+      "sectionDescription": "配置传输和设备备份的系统通知。",
+      "description": "当传输或备份完成时，在 Windows、macOS、Linux、Android 和 iOS 上接收系统原生通知。",
+      "statusAllowed": "已允许",
+      "statusBlocked": "已拦截",
+      "statusUnsupported": "不可用",
+      "statusPrompt": "需要权限",
+      "allowBtn": "允许通知",
+      "testBtn": "测试通知",
+      "enabledTitle": "传输与备份提醒",
+      "enabledDescription": "上传、下载或定时备份完成或出错时发送系统原生通知。",
+      "backgroundOnlyTitle": "仅在后台时通知",
+      "backgroundOnlyDescription": "TeleDrive 处于前台且获得焦点时跳过系统横幅，保持界面安静。",
+      "testBody": "此设备上的系统通知已激活。",
+      "testSent": "已向您的设备发送测试通知。",
+      "testFailed": "无法发送测试通知，请检查系统通知权限。",
+      "permissionDeniedToast": "系统设置中已屏蔽通知权限。"
+    }
+  },
+  "network": {
+    "title": "网络与代理",
+    "dialogTitle": "Telegram 代理设置",
+    "description": "当所在地区限制直接连接 Telegram 时，可配置 MTProto、SOCKS5 或 HTTP 代理。",
+    "autoFallbackNote": "未配置自定义代理时，TeleDrive 会在 Telegram WebSocket、直连 MTProto TCP 和系统 SOCKS5/HTTP 代理间自动回退。",
+    "desktopOnlyHint": "自定义代理隧道仅在原生 TeleDrive 应用（桌面端、Android、iOS）中受支持。",
+    "status": {
+      "direct": "直连 / 自动路由",
+      "testing": "正在测试代理连接…",
+      "connected": "{{protocol}} 代理已启用"
+    },
+    "linkInput": {
+      "label": "通过代理链接快速连接",
+      "placeholder": "tg://proxy?server=...&port=...&secret=... 或 t.me/proxy...",
+      "hint": "支持 tg://proxy、t.me/proxy（含 Fake-TLS）、tg://socks、socks5:// 和 http:// 链接。"
+    },
+    "manual": {
+      "toggle": "手动服务器配置",
+      "protocol": "代理类型",
+      "host": "服务器 / 主机名",
+      "port": "端口",
+      "secret": "MTProto 密钥 (Secret)",
+      "username": "用户名（可选）",
+      "password": "密码（可选）"
+    },
+    "actions": {
+      "paste": "粘贴代理链接",
+      "connect": "测试并连接",
+      "testAndSave": "测试并保存代理",
+      "useDirect": "使用直连",
+      "saveAnyway": "仍然保存"
+    },
+    "toasts": {
+      "connectedWithLatency": "代理已连接 ({{ms}} ms)",
+      "saved": "代理设置已保存",
+      "clipboardEmpty": "请在输入框中粘贴代理链接。",
+      "directRestored": "已恢复直连"
+    },
+    "errors": {
+      "linkRequired": "请先粘贴代理链接。",
+      "invalidLink": "代理链接格式无效。",
+      "invalidFields": "请检查服务器、端口和密钥。",
+      "saveFailed": "无法应用代理设置。",
+      "clearFailed": "无法停用代理。"
+    }
+  }
+}

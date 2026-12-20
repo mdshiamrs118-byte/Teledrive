@@ -1,0 +1,934 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* TeleDrive Privacy Shield for OS Task Switchers / Alt-Tab */
+html.teledrive-privacy-shield #root {
+  filter: blur(28px);
+  pointer-events: none;
+  transition: filter 0.15s ease-out;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+@theme inline {
+  --font-heading: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-surface: var(--surface);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --color-brand-50: #e8f0fe;
+  --color-brand-100: #d2e3fc;
+  --color-brand-200: #a8c7fa;
+  --color-brand-300: #7cacf8;
+  --color-brand-400: #4c8df6;
+  --color-brand-500: #0b57d0; /* Google Drive blue (#0B57D0 / #1A73E8) */
+  --color-brand-600: #0842a0;
+  --color-brand-700: #063177;
+  --color-brand-800: #042150;
+  --color-brand-900: #031535;
+  --color-brand-950: #010a1b;
+  --sidebar-width: var(--sidebar-width);
+}
+
+:root {
+  /* Google Drive Light Theme Tokens */
+  --background: #f8fafd;            /* Google Drive ambient canvas */
+  --foreground: #1f1f1f;            /* Google Material on-surface */
+  --surface: #ffffff;               /* File list container sheet */
+  --card: #ffffff;
+  --card-foreground: #1f1f1f;
+  --popover: #ffffff;
+  --popover-foreground: #1f1f1f;
+  --primary: #0b57d0;               /* Signature Google Drive blue */
+  --primary-foreground: #ffffff;
+  --secondary: #edf2fc;             /* Google Drive light pill / search */
+  --secondary-foreground: #041e49;
+  --muted: #f0f4f9;                 /* Soft neutral container */
+  --muted-foreground: #444746;      /* Material 3 on-surface-variant */
+  --accent: #c2e7ff;                /* Active navigation pill light blue */
+  --accent-foreground: #001d35;      /* Deep navy ink on active pill */
+  --destructive: #b3261e;
+  --border: #e0e3e7;
+  --input: #edf2fc;
+  --ring: #0b57d0;
+  --chart-1: #0b57d0;
+  --chart-2: #1e8e3e;
+  --chart-3: #f9ab00;
+  --chart-4: #d93025;
+  --chart-5: #a142f4;
+  --radius: 0.75rem;
+
+  --sidebar: #f8fafd;
+  --sidebar-foreground: #1f1f1f;
+  --sidebar-primary: #0b57d0;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #c2e7ff;
+  --sidebar-accent-foreground: #001d35;
+  --sidebar-border: transparent;
+  --sidebar-ring: #0b57d0;
+
+  --sidebar-width: 256px;
+  --topbar-height: 64px;
+  --mobile-nav-height: 56px;
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+}
+
+.platform-mobile {
+  --safe-area-top: max(env(safe-area-inset-top, 0px), 16px);
+  --safe-area-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --sidebar-width: 212px;
+  }
+}
+
+@media (max-height: 520px) {
+  :root {
+    --mobile-nav-height: 48px;
+  }
+}
+
+.dark {
+  /* AMOLED Black Dark Theme — true pitch black canvas with elevated dark shades */
+  --background: #000000;            /* True AMOLED black canvas */
+  --foreground: #e3e3e3;            /* Google Dark on-surface */
+  --surface: #0a0a0a;               /* File list container — barely elevated */
+  --card: #111214;                  /* Card surface */
+  --card-foreground: #e3e3e3;
+  --popover: #141518;               /* Popover / dropdown */
+  --popover-foreground: #e3e3e3;
+  --primary: #a8c7fa;               /* Google Blue Dark variant */
+  --primary-foreground: #003258;
+  --secondary: #141414;             /* Secondary surface (search pills, tags) */
+  --secondary-foreground: #c4c7c5;
+  --muted: #141414;                 /* Muted containers */
+  --muted-foreground: #8e918f;
+  --accent: #004a77;                /* Google active dark blue pill */
+  --accent-foreground: #c2e7ff;
+  --destructive: #f2b8b5;
+  --border: rgba(255, 255, 255, 0.09);  /* Crisp legible hairlines on AMOLED dark */
+  --input: #161719;
+  --ring: #a8c7fa;
+  --chart-1: #a8c7fa;
+  --chart-2: #81c995;
+  --chart-3: #fdd663;
+  --chart-4: #f28b82;
+  --chart-5: #d7aefb;
+
+  --sidebar: #000000;               /* Sidebar matches true black canvas */
+  --sidebar-foreground: #e3e3e3;
+  --sidebar-primary: #a8c7fa;
+  --sidebar-primary-foreground: #003258;
+  --sidebar-accent: #004a77;
+  --sidebar-accent-foreground: #c2e7ff;
+  --sidebar-border: transparent;
+  --sidebar-ring: #a8c7fa;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+
+  /* Google Drive subtle custom scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #dadce0;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #bdc1c6;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: #25272a;
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: #333539;
+  }
+
+  ::selection {
+    background: #c2e7ff;
+    color: #001d35;
+  }
+  .dark ::selection {
+    background: #004a77;
+    color: #c2e7ff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: inherit;
+  }
+
+  button:focus:not(:focus-visible),
+  [role="button"]:focus:not(:focus-visible) {
+    outline: none !important;
+  }
+}
+
+@keyframes slideUpFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up-fade {
+  animation: slideUpFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.99); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes indeterminateProgress {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.animate-indeterminate {
+  animation: indeterminateProgress 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes folderDropBadge {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) scale(0.72);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+.animate-folder-drop-badge {
+  animation: folderDropBadge 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom Drag and Drop helper: disable pointer events on children during drags to avoid relatedTarget null bugs in WebKit/Tauri */
+.dragging-active [data-folder-id] *,
+.dragging-active .pointer-events-none-children * {
+  pointer-events: none !important;
+}
+
+/* Enable native dragging in WebKit/Tauri and disable default dragging on images/SVGs */
+[draggable="true"] {
+  -webkit-user-drag: element !important;
+}
+
+img, svg {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+/* ==========================================================================
+   TeleDrive Rich Document & Markdown Engine Styling
+   ========================================================================== */
+.teledrive-markdown-body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.72;
+  word-break: break-word;
+}
+
+.teledrive-markdown-body h1 {
+  font-size: 2em;
+  font-weight: 700;
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.teledrive-markdown-body h1:first-child {
+  margin-top: 0;
+}
+
+.teledrive-markdown-body h2 {
+  font-size: 1.5em;
+  font-weight: 600;
+  margin-top: 1.4em;
+  margin-bottom: 0.5em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: -0.015em;
+  color: inherit;
+}
+
+.teledrive-markdown-body h3 {
+  font-size: 1.25em;
+  font-weight: 600;
+  margin-top: 1.2em;
+  margin-bottom: 0.4em;
+  color: inherit;
+}
+
+.teledrive-markdown-body h4,
+.teledrive-markdown-body h5,
+.teledrive-markdown-body h6 {
+  font-size: 1em;
+  font-weight: 600;
+  margin-top: 1em;
+  margin-bottom: 0.4em;
+  color: inherit;
+}
+
+.teledrive-markdown-body p {
+  margin-top: 0;
+  margin-bottom: 1.1em;
+}
+
+.teledrive-markdown-body ul {
+  list-style-type: disc;
+  margin-top: 0.4em;
+  margin-bottom: 1.1em;
+  padding-left: 1.75em;
+}
+
+.teledrive-markdown-body ol {
+  list-style-type: decimal;
+  margin-top: 0.4em;
+  margin-bottom: 1.1em;
+  padding-left: 1.75em;
+}
+
+.teledrive-markdown-body li {
+  margin-top: 0.25em;
+  margin-bottom: 0.25em;
+}
+
+.teledrive-markdown-body li > p {
+  margin-bottom: 0.4em;
+}
+
+.teledrive-markdown-body blockquote {
+  margin: 1.2em 0;
+  padding: 0.75em 1.25em;
+  border: 1px solid rgba(11, 87, 208, 0.16);
+  background: rgba(11, 87, 208, 0.035);
+  border-radius: 0.75rem;
+}
+:is(.dark) .teledrive-markdown-body blockquote {
+  border-color: rgba(168, 199, 250, 0.2);
+  background: rgba(168, 199, 250, 0.05);
+}
+
+.teledrive-markdown-body code {
+  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  padding: 0.2em 0.45em;
+  border-radius: 0.375rem;
+  background: rgba(100, 116, 139, 0.12);
+  border: 1px solid rgba(100, 116, 139, 0.2);
+}
+
+.teledrive-markdown-body pre {
+  margin: 1.3em 0;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  background: #f8fafd;
+  border: 1px solid var(--border);
+}
+:is(.dark) .teledrive-markdown-body pre {
+  background: #111214;
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+.teledrive-markdown-body pre code {
+  font-size: 0.9em;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.teledrive-markdown-body hr {
+  margin: 2em 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.teledrive-markdown-body table {
+  width: 100%;
+  margin: 1.4em 0;
+  border-collapse: collapse;
+  font-size: 0.92em;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.teledrive-markdown-body th {
+  padding: 0.65em 1em;
+  font-weight: 600;
+  text-align: left;
+  background: rgba(100, 116, 139, 0.08);
+  border: 1px solid var(--border);
+}
+
+.teledrive-markdown-body td {
+  padding: 0.6em 1em;
+  border: 1px solid var(--border);
+}
+
+.teledrive-markdown-body tr:nth-child(even) td {
+  background: rgba(100, 116, 139, 0.03);
+}
+
+.teledrive-markdown-body a {
+  color: #0b57d0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:is(.dark) .teledrive-markdown-body a {
+  color: #a8c7fa;
+}
+
+.teledrive-markdown-body img {
+  max-width: 100%;
+  border-radius: 0.5rem;
+  margin: 1em 0;
+}
+
+/* ==========================================================================
+   TeleDrive / Google Drive Impeccable Toast Notification System
+   ========================================================================== */
+
+[data-sonner-toaster] {
+  font-family: var(--font-sans) !important;
+  z-index: 99999 !important;
+}
+
+[data-sonner-toast].teledrive-toast {
+  padding: 12px 16px !important;
+  border-radius: 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: min(320px, calc(100vw - 24px)) !important;
+  max-width: min(440px, calc(100vw - 24px)) !important;
+  font-family: var(--font-sans) !important;
+  
+  /* Light mode: crisp porcelain card with glassmorphism and subtle elevation */
+  background: rgba(255, 255, 255, 0.98) !important;
+  border: 1px solid rgba(226, 232, 240, 0.95) !important;
+  box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.1),
+              0 4px 8px -2px rgba(15, 23, 42, 0.04),
+              0 0 0 1px rgba(0, 0, 0, 0.02) !important;
+  color: #1f1f1f !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Dark mode toast styling */
+:is(.dark) [data-sonner-toast].teledrive-toast,
+[data-sonner-toaster][data-sonner-theme="dark"] [data-sonner-toast].teledrive-toast {
+  background: rgba(30, 31, 32, 0.96) !important;
+  border: 1px solid rgba(60, 64, 67, 0.8) !important;
+  box-shadow: 0 14px 36px -4px rgba(0, 0, 0, 0.55),
+              0 6px 14px -2px rgba(0, 0, 0, 0.3),
+              0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+  color: #f1f3f4 !important;
+}
+
+/* Icon container reset so custom icon badge isn't crushed to 16px */
+[data-sonner-toast].teledrive-toast [data-icon] {
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+/* Toast content container */
+[data-sonner-toast].teledrive-toast [data-content] {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+/* Toast title typography */
+[data-sonner-toast].teledrive-toast .teledrive-toast-title,
+[data-sonner-toast].teledrive-toast [data-title] {
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  letter-spacing: -0.01em !important;
+  color: #1f1f1f !important;
+}
+
+:is(.dark) [data-sonner-toast].teledrive-toast .teledrive-toast-title,
+:is(.dark) [data-sonner-toast].teledrive-toast [data-title],
+[data-sonner-toaster][data-sonner-theme="dark"] [data-sonner-toast].teledrive-toast [data-title] {
+  color: #f1f3f4 !important;
+}
+
+/* Toast description typography with high contrast */
+[data-sonner-toast].teledrive-toast .teledrive-toast-description,
+[data-sonner-toast].teledrive-toast [data-description] {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+  color: #444746 !important;
+}
+
+:is(.dark) [data-sonner-toast].teledrive-toast .teledrive-toast-description,
+:is(.dark) [data-sonner-toast].teledrive-toast [data-description],
+[data-sonner-toaster][data-sonner-theme="dark"] [data-sonner-toast].teledrive-toast [data-description] {
+  color: #c4c7c5 !important;
+}
+
+/* Type-specific border glows */
+[data-sonner-toast][data-type="success"].teledrive-toast {
+  border-color: rgba(16, 185, 129, 0.4) !important;
+}
+:is(.dark) [data-sonner-toast][data-type="success"].teledrive-toast {
+  border-color: rgba(16, 185, 129, 0.45) !important;
+}
+
+[data-sonner-toast][data-type="error"].teledrive-toast {
+  border-color: rgba(239, 68, 68, 0.4) !important;
+}
+:is(.dark) [data-sonner-toast][data-type="error"].teledrive-toast {
+  border-color: rgba(239, 68, 68, 0.45) !important;
+}
+
+[data-sonner-toast][data-type="warning"].teledrive-toast {
+  border-color: rgba(245, 158, 11, 0.4) !important;
+}
+:is(.dark) [data-sonner-toast][data-type="warning"].teledrive-toast {
+  border-color: rgba(245, 158, 11, 0.45) !important;
+}
+
+[data-sonner-toast][data-type="info"].teledrive-toast,
+[data-sonner-toast][data-type="loading"].teledrive-toast {
+  border-color: rgba(11, 87, 208, 0.35) !important;
+}
+:is(.dark) [data-sonner-toast][data-type="info"].teledrive-toast,
+:is(.dark) [data-sonner-toast][data-type="loading"].teledrive-toast {
+  border-color: rgba(168, 199, 250, 0.4) !important;
+}
+
+/* Elegant close button */
+[data-sonner-toast].teledrive-toast [data-close-button] {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  left: auto !important;
+  transform: none !important;
+  height: 22px !important;
+  width: 22px !important;
+  border-radius: 9999px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: #747775 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 0.6;
+  transition: all 0.15s ease !important;
+  cursor: pointer !important;
+}
+
+[data-sonner-toast].teledrive-toast:hover [data-close-button] {
+  opacity: 1 !important;
+}
+
+[data-sonner-toast].teledrive-toast [data-close-button]:hover {
+  background: rgba(0, 0, 0, 0.06) !important;
+  color: #1f1f1f !important;
+}
+
+:is(.dark) [data-sonner-toast].teledrive-toast [data-close-button]:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+/* Button & Action styling */
+[data-sonner-toast].teledrive-toast [data-button] {
+  height: 28px !important;
+  padding: 0 12px !important;
+  border-radius: 9999px !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  background: #0b57d0 !important;
+  color: #ffffff !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease !important;
+}
+
+[data-sonner-toast].teledrive-toast [data-button]:hover {
+  background: #0842a0 !important;
+}
+
+:is(.dark) [data-sonner-toast].teledrive-toast [data-button] {
+  background: #a8c7fa !important;
+  color: #041e49 !important;
+}
+
+:is(.dark) [data-sonner-toast].teledrive-toast [data-button]:hover {
+  background: #d3e3fd !important;
+}
+
+/* ==========================================================================
+   Syntax Highlighting (Highlight.js) — Bundled Statically for Zero-Latency
+   Themes: GitHub Light (light mode) / One Dark Pro (dark mode)
+   ========================================================================== */
+
+/* Light Theme — GitHub Light */
+.hljs {
+  color: #24292f !important;
+  background: transparent !important;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #6e7781 !important;
+  font-style: italic !important;
+}
+
+.hljs-keyword,
+.hljs-selector-tag {
+  color: #cf222e !important;
+  font-weight: 600 !important;
+}
+
+.hljs-doctag,
+.hljs-formula {
+  color: #cf222e !important;
+}
+
+.hljs-section,
+.hljs-name,
+.hljs-deletion,
+.hljs-subst {
+  color: #82071e !important;
+}
+
+.hljs-literal {
+  color: #0550ae !important;
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-attribute,
+.hljs-meta-string {
+  color: #0a3069 !important;
+}
+
+.hljs-built_in,
+.hljs-class .hljs-title,
+.hljs-title,
+.hljs-title.function_,
+.hljs-title.class_ {
+  color: #8250df !important;
+  font-weight: 600 !important;
+}
+
+.hljs-attr,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-type,
+.hljs-selector-class,
+.hljs-selector-attr,
+.hljs-selector-pseudo,
+.hljs-number,
+.hljs-params {
+  color: #0550ae !important;
+}
+
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link,
+.hljs-meta,
+.hljs-selector-id {
+  color: #0a3069 !important;
+}
+
+.hljs-emphasis {
+  font-style: italic !important;
+}
+
+.hljs-strong {
+  font-weight: bold !important;
+}
+
+.hljs-link {
+  text-decoration: underline !important;
+}
+
+/* Dark Theme — One Dark Pro */
+:is(.dark) .hljs {
+  color: #abb2bf !important;
+  background: transparent !important;
+}
+
+:is(.dark) .hljs-comment,
+:is(.dark) .hljs-quote {
+  color: #5c6370 !important;
+  font-style: italic !important;
+}
+
+:is(.dark) .hljs-keyword,
+:is(.dark) .hljs-selector-tag {
+  color: #c678dd !important;
+  font-weight: 600 !important;
+}
+
+:is(.dark) .hljs-doctag,
+:is(.dark) .hljs-formula {
+  color: #c678dd !important;
+}
+
+:is(.dark) .hljs-section,
+:is(.dark) .hljs-name,
+:is(.dark) .hljs-deletion,
+:is(.dark) .hljs-subst {
+  color: #e06c75 !important;
+}
+
+:is(.dark) .hljs-literal {
+  color: #56b6c2 !important;
+}
+
+:is(.dark) .hljs-string,
+:is(.dark) .hljs-regexp,
+:is(.dark) .hljs-addition,
+:is(.dark) .hljs-attribute,
+:is(.dark) .hljs-meta-string {
+  color: #98c379 !important;
+}
+
+:is(.dark) .hljs-built_in,
+:is(.dark) .hljs-class .hljs-title,
+:is(.dark) .hljs-title,
+:is(.dark) .hljs-title.function_,
+:is(.dark) .hljs-title.class_ {
+  color: #e5c07b !important;
+  font-weight: 600 !important;
+}
+
+:is(.dark) .hljs-attr,
+:is(.dark) .hljs-variable,
+:is(.dark) .hljs-template-variable,
+:is(.dark) .hljs-type,
+:is(.dark) .hljs-selector-class,
+:is(.dark) .hljs-selector-attr,
+:is(.dark) .hljs-selector-pseudo,
+:is(.dark) .hljs-number,
+:is(.dark) .hljs-params {
+  color: #d19a66 !important;
+}
+
+:is(.dark) .hljs-symbol,
+:is(.dark) .hljs-bullet,
+:is(.dark) .hljs-link,
+:is(.dark) .hljs-meta,
+:is(.dark) .hljs-selector-id {
+  color: #61aeee !important;
+}
+
+:is(.dark) .hljs-emphasis {
+  font-style: italic !important;
+}
+
+:is(.dark) .hljs-strong {
+  font-weight: bold !important;
+}
+
+:is(.dark) .hljs-link {
+  text-decoration: underline !important;
+}
+
+/* ─── Static CodeMirror 6 Structural & AMOLED Surface Guard ──────────────────
+ * Ensures horizontal gutter + editor alignment, sticky gutter background, and
+ * monospace typography even before runtime style modules mount.
+ */
+.cm-editor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-family: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.cm-editor .cm-scroller {
+  display: flex !important;
+  align-items: flex-start !important;
+  flex-grow: 1;
+  height: 100%;
+  overflow: auto;
+  position: relative;
+  font-family: inherit;
+}
+
+.cm-editor .cm-gutters {
+  display: flex;
+  flex-shrink: 0;
+  height: 100%;
+  box-sizing: border-box;
+  position: sticky;
+  left: 0;
+  z-index: 200;
+  background-color: #f8fafd;
+  border-right: 1px solid #e2e8f0;
+  color: #64748b;
+  user-select: none;
+}
+
+.cm-editor .cm-gutter {
+  display: flex !important;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.cm-editor .cm-lineNumbers .cm-gutterElement {
+  box-sizing: border-box;
+  min-width: 3.5rem;
+  padding: 0 1rem 0 0.75rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cm-editor .cm-content {
+  flex-grow: 2;
+  flex-shrink: 0;
+  min-height: 100%;
+  padding: 16px 0 16px 12px;
+  outline: none;
+  white-space: pre;
+}
+
+.cm-editor .cm-lineWrapping {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.cm-editor .cm-line {
+  display: block;
+}
+
+:is(.dark) .cm-editor {
+  background-color: #000000;
+  color: #d4d8e0;
+}
+
+:is(.dark) .cm-editor .cm-scroller {
+  background-color: #000000;
+}
+
+:is(.dark) .cm-editor .cm-gutters {
+  background-color: #060709;
+  border-right-color: rgba(255, 255, 255, 0.06);
+  color: #6b7280;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
