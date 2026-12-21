@@ -5,6 +5,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
+import androidx.activity.OnBackPressedCallback
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -36,9 +37,22 @@ class MainActivity : TauriActivity() {
   private val mainHandler = Handler(Looper.getMainLooper())
   private val keepAliveRunnable = Runnable { assertWebViewAwake() }
 
+  // While Files-app access is on, "back" at the top level sends TeleDrive to the
+  // background instead of closing it, so the Telegram connection stays alive.
+  private val keepRunningBackCallback = object : OnBackPressedCallback(false) {
+    override fun handleOnBackPressed() {
+      val wv = DocumentsBridge.webView
+      if (wv != null && wv.canGoBack()) wv.goBack() else moveTaskToBack(true)
+    }
+  }
+
   override fun onCreate(savedInstanceState: Bundle?) {
     enableEdgeToEdge()
     super.onCreate(savedInstanceState)
+    onBackPressedDispatcher.addCallback(this, keepRunningBackCallback)
+    keepRunningBackCallback.isEnabled = getSharedPreferences(
+      TeleDriveDocumentsProvider.PREFS_NAME, Context.MODE_PRIVATE
+    ).getBoolean(TeleDriveDocumentsProvider.PREF_KEEP_RUNNING, false)
     setupNotificationChannels()
     requestNotificationPermission()
   }
@@ -232,6 +246,11 @@ class MainActivity : TauriActivity() {
           else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
           PackageManager.DONT_KILL_APP
         )
+        getSharedPreferences(TeleDriveDocumentsProvider.PREFS_NAME, Context.MODE_PRIVATE)
+          .edit()
+          .putBoolean(TeleDriveDocumentsProvider.PREF_KEEP_RUNNING, enabled)
+          .apply()
+        runOnUiThread { keepRunningBackCallback.isEnabled = enabled }
         contentResolver.notifyChange(DocumentsContract.buildRootsUri(authority()), null)
         true
       } catch (_: Exception) {
@@ -450,6 +469,15 @@ class MainActivity : TauriActivity() {
       ).apply {
         description = "General notifications and storage alerts"
       }
+      val fileAccessChannel = NotificationChannel(
+        TransferForegroundService.CHANNEL_FILE_ACCESS,
+        "File access (Files app)",
+        NotificationManager.IMPORTANCE_MIN
+      ).apply {
+        description = "Keeps TeleDrive available in the Files app. Silent, no status bar icon."
+        setShowBadge(false)
+      }
+      notificationManager?.createNotificationChannel(fileAccessChannel)
       notificationManager?.createNotificationChannel(transferChannel)
       notificationManager?.createNotificationChannel(alertsChannel)
     }

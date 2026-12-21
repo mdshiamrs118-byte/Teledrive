@@ -23,6 +23,7 @@ class TransferForegroundService : Service() {
   companion object {
     const val CHANNEL_TRANSFERS = "teledrive_transfers"
     const val CHANNEL_ALERTS = "teledrive_alerts"
+    const val CHANNEL_FILE_ACCESS = "teledrive_file_access"
     const val NOTIFICATION_ID = 4101
     const val COMPLETION_NOTIFICATION_ID = 4102
 
@@ -188,7 +189,8 @@ class TransferForegroundService : Service() {
       null
     }
 
-    return NotificationCompat.Builder(this, CHANNEL_TRANSFERS)
+    val quiet = kind == "files"
+    return NotificationCompat.Builder(this, if (quiet) CHANNEL_FILE_ACCESS else CHANNEL_TRANSFERS)
       .setSmallIcon(smallIcon)
       .apply {
         if (largeIcon != null) setLargeIcon(largeIcon)
@@ -203,10 +205,12 @@ class TransferForegroundService : Service() {
       .setOngoing(true)
       .setOnlyAlertOnce(true)
       .setSilent(true)
-      .setCategory(NotificationCompat.CATEGORY_PROGRESS)
-      .setPriority(NotificationCompat.PRIORITY_LOW)
+      .setCategory(if (quiet) NotificationCompat.CATEGORY_SERVICE else NotificationCompat.CATEGORY_PROGRESS)
+      .setPriority(if (quiet) NotificationCompat.PRIORITY_MIN else NotificationCompat.PRIORITY_LOW)
       .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
-      .setProgress(100, progress, indeterminate)
+      .apply {
+        if (!quiet) setProgress(100, progress, indeterminate)
+      }
       .setContentIntent(createLaunchPendingIntent(this))
       .build()
   }

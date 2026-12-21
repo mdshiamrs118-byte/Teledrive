@@ -208,7 +208,7 @@ class TeleDriveDocumentsProvider : DocumentsProvider() {
     }
     val ctx = context ?: throw FileNotFoundException("No context")
     val fileId = entry.id.removePrefix("f:")
-    val (requestId, result) = DocumentsBridge.openStream(fileId)
+    val (requestId, result) = DocumentsBridge.openStream(ctx, fileId)
     val storage = ctx.getSystemService(Context.STORAGE_SERVICE) as StorageManager
     return storage.openProxyFileDescriptor(
       ParcelFileDescriptor.MODE_READ_ONLY,
@@ -312,6 +312,7 @@ class TeleDriveDocumentsProvider : DocumentsProvider() {
     const val AUTHORITY_SUFFIX = ".documents"
     const val PREFS_NAME = "teledrive_native_prefs"
     const val PREF_INDEX_PATH = "docs_index_path"
+    const val PREF_KEEP_RUNNING = "docs_keep_running"
 
     private val DEFAULT_ROOT_PROJECTION = arrayOf(
       Root.COLUMN_ROOT_ID,

@@ -132,10 +132,24 @@ function installOpenHandlers(): () => void {
     }
   };
 
+  const inflight = new Set<string>();
+  const findFile = async (fileId: string): Promise<TeleFile | undefined> => {
+    // After a cold start the index may still be loading: wait a little for it.
+    for (let i = 0; i < 50; i++) {
+      const found = useFileStore.getState().files.find((f) => f.id === fileId);
+      if (found) return found;
+      await new Promise((r) => setTimeout(r, 500));
+    }
+    return undefined;
+  };
+
   window.__teledriveDocsOpen = (requestId, fileId) => {
+    // The native side re-sends the request until it gets an answer.
+    if (inflight.has(requestId) || openHandles.has(requestId)) return;
+    inflight.add(requestId);
     void (async () => {
       try {
-        const file = useFileStore.getState().files.find((f) => f.id === fileId);
+        const file = await findFile(fileId);
         if (!file) {
           reply(requestId, "", 0, "File not found in TeleDrive.");
           return;
@@ -224,7 +238,7 @@ export function startDocumentsProviderSync(): () => void {
       body: "Your files are available in the Files app",
       progress: 0,
       indeterminate: true,
-      kind: "sync",
+      kind: "files",
       summaryTitle: "",
       summaryBody: "",
     });
@@ -242,7 +256,7 @@ export function startDocumentsProviderSync(): () => void {
       body: "",
       progress: 0,
       indeterminate: true,
-      kind: "sync",
+      kind: "files",
       summaryTitle: "",
       summaryBody: "",
     });

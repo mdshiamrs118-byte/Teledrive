@@ -14,7 +14,7 @@ export type AndroidNotificationRequestOutcome =
   | "settings_opened"
   | "unsupported";
 
-export type AndroidTransferKind = "upload" | "download" | "backup" | "sync";
+export type AndroidTransferKind = "upload" | "download" | "backup" | "sync" | "files";
 
 export interface AndroidTransferBridge {
   updateTransferState?: (

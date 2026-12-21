@@ -19,6 +19,11 @@ import { Button } from "@/components/ui/button";
 import { getErrorMessage } from "@/lib/utils";
 import { toast } from "sonner";
 import { isDocumentsProviderSupported } from "@/lib/runtime/documentsProvider";
+import {
+  isAndroidIgnoringBatteryOptimizations,
+  requestAndroidIgnoreBatteryOptimizations,
+  subscribeAndroidBatteryOptimization,
+} from "@/lib/runtime/androidBackground";
 
 function formatBytes(bytes: number): string {
   if (!bytes || !isFinite(bytes) || bytes <= 0) return "0 Bytes";
@@ -39,6 +44,18 @@ export default function StorageSection() {
   const { t } = useTranslation("settings");
   const documentsProviderEnabled = useUIStore((st) => st.documentsProviderEnabled);
   const setDocumentsProviderEnabledPref = useUIStore((st) => st.setDocumentsProviderEnabled);
+  const [batteryUnrestricted, setBatteryUnrestricted] = useState<boolean>(() =>
+    isAndroidIgnoringBatteryOptimizations(),
+  );
+  useEffect(() => subscribeAndroidBatteryOptimization(setBatteryUnrestricted), []);
+  const handleToggleFilesApp = () => {
+    const next = !documentsProviderEnabled;
+    setDocumentsProviderEnabledPref(next);
+    // Without an unrestricted battery setting Android stops TeleDrive in the background.
+    if (next && !isAndroidIgnoringBatteryOptimizations()) {
+      requestAndroidIgnoreBatteryOptimizations();
+    }
+  };
   const files = useFileStore((state) => state.files);
   const setFiles = useFileStore((state) => state.setFiles);
   const indexQueueState = useFileStore((state) => state.indexQueueState);
@@ -521,16 +538,25 @@ export default function StorageSection() {
             <p className="text-xs text-muted-foreground leading-relaxed">
               {t(
                 "storage.filesApp.description",
-                "Browse and open your TeleDrive files from Android's Files app and other apps, like a cloud storage provider. TeleDrive must stay running in the background, so a notification is shown while this is on.",
+                "Browse and open your TeleDrive files from Android's Files app and other apps, like a cloud storage provider. TeleDrive keeps running in the background while this is on (a silent, minimized notification is required by Android). Use Back or Home to leave the app; swiping it away from recent apps stops file access.",
               )}
             </p>
+            {documentsProviderEnabled && !batteryUnrestricted && (
+              <button
+                type="button"
+                onClick={() => requestAndroidIgnoreBatteryOptimizations()}
+                className="mt-1 text-xs font-medium text-[#0B57D0] dark:text-[#8ab4f8] underline cursor-pointer"
+              >
+                {t("storage.filesApp.battery", "Allow unrestricted battery use (recommended)")}
+              </button>
+            )}
           </div>
           <button
             type="button"
             role="switch"
             aria-checked={documentsProviderEnabled}
             aria-label={t("storage.filesApp.title", "Show in the Files app")}
-            onClick={() => setDocumentsProviderEnabledPref(!documentsProviderEnabled)}
+            onClick={handleToggleFilesApp}
             className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
               documentsProviderEnabled ? "bg-[#0B57D0]" : "bg-slate-300 dark:bg-white/20"
             }`}
