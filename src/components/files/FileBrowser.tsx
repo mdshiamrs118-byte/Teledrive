@@ -1552,6 +1552,9 @@ export function FileBrowser({ folderPath = "/", mode = "drive", searchQuery = ""
   }, []);
 
 
+  const DOUBLE_TAP_WINDOW_MS = 280;
+  const pendingTapRef = useRef<{ id: string; timer: ReturnType<typeof setTimeout> } | null>(null);
+
   const handleItemDoubleClick = useCallback((file: TeleFile) => {
     if (suppressClickRef.current) return;
     const isDir = file.mime === "inode/directory" || file.mime === "application/x-directory";
@@ -1579,10 +1582,9 @@ export function FileBrowser({ folderPath = "/", mode = "drive", searchQuery = ""
       } else {
         navigate(buildDriveFolderRoute(fullPath));
       }
-    } else {
-      toastPreview(file);
     }
-  }, [clearSelection, navigate, toastPreview, mode]);
+    // Files: double tap/click selects (handled in handleItemClick), so nothing to do here.
+  }, [clearSelection, navigate, mode]);
 
   const handleItemClick = useCallback((e: React.MouseEvent, file: TeleFile) => {
     if (suppressClickRef.current) {
@@ -1599,8 +1601,27 @@ export function FileBrowser({ folderPath = "/", mode = "drive", searchQuery = ""
       handleItemDoubleClick(file);
       return;
     }
+    if (!isDir && selectedIds.length === 0 && !(e.ctrlKey || e.metaKey || e.shiftKey)) {
+      // Single tap opens the file; a quick second tap on the same file selects it instead.
+      const pending = pendingTapRef.current;
+      if (pending && pending.id === file.id) {
+        clearTimeout(pending.timer);
+        pendingTapRef.current = null;
+        toggleSelect(file.id);
+        return;
+      }
+      if (pending) clearTimeout(pending.timer);
+      pendingTapRef.current = {
+        id: file.id,
+        timer: setTimeout(() => {
+          pendingTapRef.current = null;
+          toastPreview(file);
+        }, DOUBLE_TAP_WINDOW_MS),
+      };
+      return;
+    }
     toggleSelect(file.id);
-  }, [showTouchAffordances, selectedIds.length, handleItemDoubleClick, toggleSelect]);
+  }, [showTouchAffordances, selectedIds.length, handleItemDoubleClick, toggleSelect, toastPreview]);
 
   // Dialog actions
   const handleCreateFolderSubmit = (e: React.FormEvent) => {

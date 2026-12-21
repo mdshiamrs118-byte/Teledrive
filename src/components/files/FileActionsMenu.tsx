@@ -9,6 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import {
   MoreVertical,
+  PlayCircle,
   Eye,
   Download,
   Edit2,
@@ -27,6 +28,19 @@ import { TeleFile } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { isEditableFile } from "@/lib/files/editableTypes";
 import { useTranslation } from "react-i18next";
+import { isExternalPlayerSupported, openFileInExternalPlayer } from "@/lib/telegram/externalPlayer";
+
+const STREAMABLE_EXT = new Set([
+  "mp4", "mkv", "webm", "mov", "avi", "m4v", "3gp", "ts", "flv", "wmv",
+  "mp3", "m4a", "aac", "ogg", "opus", "flac", "wav",
+]);
+
+function isStreamableMedia(file: TeleFile): boolean {
+  const mime = (file.mime || "").toLowerCase();
+  if (mime.startsWith("video/") || mime.startsWith("audio/")) return true;
+  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+  return STREAMABLE_EXT.has(ext);
+}
 
 interface FileActionsMenuProps {
   file: TeleFile;
@@ -98,6 +112,22 @@ export const FileActionsMenu = React.memo(function FileActionsMenu({
                   <Eye className="h-4 w-4 text-[#444746] dark:text-[#c4c7c5] shrink-0" strokeWidth={1.75} />
                   <span>{t("menu.preview")}</span>
                 </DropdownMenuItem>
+                {isStreamableMedia(file) && isExternalPlayerSupported() && (
+                  <DropdownMenuItem
+                    onClick={() => {
+                      const mime = (file.mime || "").toLowerCase();
+                      const kind = mime.startsWith("audio/") ? "audio/*" : "video/*";
+                      void openFileInExternalPlayer(
+                        file,
+                        mime.startsWith("video/") || mime.startsWith("audio/") ? mime : kind
+                      );
+                    }}
+                    className="flex items-center gap-2.5 px-3 py-2.5 sm:py-2 min-h-[40px] sm:min-h-0 text-xs font-medium cursor-pointer rounded-xl text-[#1f1f1f] dark:text-[#e3e3e3] hover:bg-[#f0f4f9] dark:hover:bg-[#1f2124]"
+                  >
+                    <PlayCircle className="h-4 w-4 text-[#444746] dark:text-[#c4c7c5] shrink-0" strokeWidth={1.75} />
+                    <span>{t("menu.streamInApp", "Stream in another app")}</span>
+                  </DropdownMenuItem>
+                )}
                 {onEdit && isEditableFile(file) && (
                   <DropdownMenuItem
                     onClick={() => onEdit(file)}

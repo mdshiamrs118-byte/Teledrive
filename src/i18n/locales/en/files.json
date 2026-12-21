@@ -1,6 +1,7 @@
 {
   "menu": {
     "preview": "Preview",
+    "streamInApp": "Stream in another app",
     "openInSystemApp": "Open in System App",
     "edit": "Edit",
     "download": "Download",
