@@ -113,6 +113,7 @@
     },
     "filters": {
       "all": "All",
+      "gallery": "Gallery",
       "documents": "Documents",
       "images": "Images",
       "videos": "Videos",

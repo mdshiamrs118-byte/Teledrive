@@ -46,6 +46,7 @@ import {
 import { TeleFile } from "@/lib/types";
 import { useFileStore } from "@/stores/fileStore";
 import { setPreviewSiblings } from "@/lib/files/previewNavigation";
+import { GalleryView } from "@/components/files/GalleryView";
 import { useUIStore } from "@/stores/uiStore";
 import { useFileActions } from "@/hooks/useFileActions";
 import { FileIcon } from "./FileIcon";
@@ -313,6 +314,8 @@ function getFileType(file: TeleFile, t: TFunction<"files">): string {
 function isDirectory(file: TeleFile): boolean {
   return file.mime === "inode/directory" || file.mime === "application/x-directory";
 }
+
+const EMPTY_GALLERY_FILES: TeleFile[] = [];
 
 // Stable empty array reference — used as a fallback for `indexedFiles` so
 // consumers (and React deps) see the SAME identity on every render instead
@@ -1189,7 +1192,7 @@ export function FileBrowser({ folderPath = "/", mode = "drive", searchQuery = ""
     }
 
     const visibleFiles =
-      filterType === "All"
+      filterType === "All" || filterType === "Gallery"
         ? filtered
         : filtered.filter((f) => !isDirectory(f) && getFileCategory(f.name, f.mime) === filterType);
 
@@ -1226,10 +1229,29 @@ export function FileBrowser({ folderPath = "/", mode = "drive", searchQuery = ""
     };
   }, [dedupedActiveFiles, activeSortBy, filterType, dateRangeFilter, sizeRangeFilter, indexedFiles, mode, searchQuery]);
 
+  // Gallery page: every image and video in the drive, newest first.
+  const galleryActive = filterType === "Gallery" && mode === "drive";
+  const galleryFiles = useMemo(() => {
+    if (!galleryActive) return EMPTY_GALLERY_FILES;
+    return files
+      .filter((f) => {
+        if (f.trashed || f.archived) return false;
+        if (f.mime === "inode/directory" || f.mime === "application/x-directory") return false;
+        const category = getFileCategory(f.name, f.mime);
+        return category === "Images" || category === "Videos";
+      })
+      .sort((a, b) => (b.uploadedAt || 0) - (a.uploadedAt || 0));
+  }, [galleryActive, files]);
+
+  // The Gallery chip only exists on the drive page; fall back to "All" elsewhere.
+  useEffect(() => {
+    if (filterType === "Gallery" && mode !== "drive") setFilterType("All");
+  }, [filterType, mode, setFilterType]);
+
   // Let the preview modal step through the images in the order shown here.
   useEffect(() => {
-    setPreviewSiblings(regularFiles);
-  }, [regularFiles]);
+    setPreviewSiblings(galleryActive ? galleryFiles : regularFiles);
+  }, [regularFiles, galleryActive, galleryFiles]);
 
   // Keep total display count ref fresh for the bounded scroll handler
   const totalDisplayCount =
@@ -1969,6 +1991,9 @@ export function FileBrowser({ folderPath = "/", mode = "drive", searchQuery = ""
         <div className="flex-1 min-w-0 flex flex-nowrap md:flex-wrap items-center gap-1.5 sm:gap-2 overflow-x-auto md:overflow-x-visible no-scrollbar scroll-smooth py-0.5">
           {[
             { value: "All", labelKey: "browser.filters.all" },
+            ...(mode === "drive"
+              ? [{ value: "Gallery", labelKey: "browser.filters.gallery" }]
+              : []),
             { value: "Documents", labelKey: "browser.filters.documents" },
             { value: "Images", labelKey: "browser.filters.images" },
             { value: "Videos", labelKey: "browser.filters.videos" },
@@ -2202,6 +2227,8 @@ export function FileBrowser({ folderPath = "/", mode = "drive", searchQuery = ""
             </div>
           ))}
         </div>
+      ) : galleryActive ? (
+        <GalleryView files={galleryFiles} onOpen={toastPreview} />
       ) : displayFiles.length === 0 ? (
         renderEmptyState()
       ) : viewMode === "grid" ? (
